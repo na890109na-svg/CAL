@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield on Cost Calculator (YoC) — Dividend Growth | DiviCalc</title>
+<meta name="description" content="Compare today's dividend yield with the yield on what you paid. Enter your average cost, dividend per share and growth rate to project your YoC in 5 and 10 years.">
+<link rel="canonical" href="https://divicalc.pages.dev/yield-on-cost.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="Yield on Cost Calculator (YoC)">
+<meta property="og:description" content="See what your dividend is worth against the price you actually paid — and where it goes in 5 and 10 years.">
+<meta property="og:url" content="https://divicalc.pages.dev/yield-on-cost.html">
+<meta property="og:image" content="https://divicalc.pages.dev/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Yield on Cost Calculator",
+      "url": "https://divicalc.pages.dev/yield-on-cost.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Calculate yield on cost from your average purchase price, the current dividend per share and a dividend growth rate, with 5-year and 10-year projections."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "DiviCalc", "item": "https://divicalc.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Yield on Cost", "item": "https://divicalc.pages.dev/yield-on-cost.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is yield on cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yield on cost is the annual dividend per share divided by the price you originally paid, expressed as a percentage. If you bought at $50 and the stock now pays $2.00 a share, your yield on cost is 4%. It measures the income return on your own money rather than on today's share price." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is yield on cost different from current yield?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend grows or as the share price rises above your purchase price. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a high yield on cost mean the investment did well?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not by itself. Yield on cost only counts income and ignores the capital gain, the dividends you already spent, and the return you could have earned elsewhere. A stock that doubled in price and grew its dividend looks excellent on yield on cost; a stock that halved and cut its dividend can still show a flattering figure if you bought very cheaply. Use it with total return, not instead of it." }
+        },
+        {
+          "@type": "Question",
+          "name": "What dividend growth rate should I use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the long-run growth of the dividend per share, not last year's figure. Broad dividend ETFs have grown payouts at high single digits to low double digits in good periods; mature utilities and REITs grow more slowly, and covered-call funds can be flat. A rate above 10% for twenty years is unusual and should be treated as a stress test, not a base case." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is yield on cost useful for comparing investments?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only within a position. Because it depends on your entry price, two investors holding the same stock can report very different yields on cost, and a new investment always looks worse on this measure than an old one. Compare candidates on current yield, dividend growth and total return — use yield on cost to track the income progress of a position you already own." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to yield on cost if the dividend is cut?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It falls immediately, in proportion to the cut, and the projection stops being meaningful. This calculator assumes a constant growth rate, so a dividend cut is not modelled. Re-run it with the new dividend per share and a lower growth rate after a cut." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal.html">Monthly Goal</a>
+      <a href="stock-average-calculator.html">Average Down</a>
+      <a href="yield-on-cost.html">Yield on Cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Yield on cost calculator</span>
+      <h1>What is your dividend paying on the price you actually paid?</h1>
+      <p class="lede">Yield on cost measures your dividend against your own purchase price instead of today's quote. Enter your average cost, the current dividend per share and a growth rate to see where that yield is heading.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>5 &amp; 10-year projection</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Income per 100 shares</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>No signup</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <div class="calc-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your position</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-cost">Your average cost per share</label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-cost" type="number" min="0" max="100000" step="0.5" value="50" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="in-price">Current share price</label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-price" type="number" min="0" max="100000" step="0.5" value="75" inputmode="decimal">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-dps">Annual dividend per share <span class="tag">current</span></label>
+            <div class="input-shell">
+              <span class="affix">$</span>
+              <input id="in-dps" type="number" min="0" max="1000" step="0.01" value="2" inputmode="decimal">
+            </div>
+            <p class="hint">Add up the last four quarterly payments if the fund pays quarterly.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-growth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-growth" type="number" min="0" max="40" step="0.5" value="6" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-growth-range" type="range" min="0" max="15" step="0.5" value="6" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Holding period</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="0" max="50" step="1" value="10" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="0" max="40" step="1" value="10" aria-label="Holding period slider">
+            </div>
+          </div>
+
+          <div class="callout">
+            <p><strong>Two yields, one position:</strong> current yield uses today's price and is the same for everyone holding the stock. Yield on cost uses your price and is yours alone — which is why long-term holders quote it.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label">Yield on cost today</div>
+            <div class="rh-value" id="out-yoc">0.00%</div>
+            <div class="rh-sub" id="out-yoc-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Current yield</div>
+              <div class="s-value" id="out-current">0.00%</div>
+              <div class="s-note" id="out-current-note">on today's price</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">YoC in 5 years</div>
+              <div class="s-value" id="out-yoc5">0.00%</div>
+              <div class="s-note" id="out-yoc5-note">dividend per share $0.00</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">YoC in 10 years</div>
+              <div class="s-value" id="out-yoc10">0.00%</div>
+              <div class="s-note" id="out-yoc10-note">dividend per share $0.00</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">Gain on your cost</div>
+              <div class="s-value" id="out-gain">0.0%</div>
+              <div class="s-note" id="out-gain-note">price vs your average</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><h3>Income check</h3><span class="sub">per 100 shares</span></div>
+          <div class="card-pad" style="padding-top:6px">
+            <ul class="milestone-list">
+              <li><span class="m-label">Income today</span><span class="m-val" id="out-income-now">$0</span></li>
+              <li><span class="m-label">Income at year <span id="out-income-year">10</span></span><span class="m-val" id="out-income-horizon">$0</span></li>
+              <li><span class="m-label">Dividends collected per share</span><span class="m-val" id="out-total-dps">$0</span></li>
+              <li><span class="m-label">Dividend doubles every</span><span class="m-val" id="out-doubling">—</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">Yield on cost vs. current yield</h2>
+        <span class="sub">dividend growth at a constant rate</span>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Yield on your cost</span>
+          <span class="lg dashed"><i></i> Yield on today's price</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Year by year</h2>
+        <span class="sub">dividend per share and both yields</span>
+      </div>
+      <div class="table-scroll" style="max-height:420px">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Dividend / share</th>
+              <th scope="col">Yield on cost</th>
+              <th scope="col">Yield on price</th>
+              <th scope="col">Income per 100 shares</th>
+            </tr>
+          </thead>
+          <tbody id="yoc-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">The “yield on price” column assumes the share price stays at today's level while the dividend grows. If the price also rises, the yield on price stays closer to flat and the yield on cost keeps climbing.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <section class="section">
+      <div class="article">
+        <h2>Yield on cost, in one sentence</h2>
+        <p>Yield on cost (YoC) is the annual dividend per share divided by the price you paid for the share. It answers a different question from the yield you see on a fund page: not "what does this pay relative to its price today?" but "what is this paying relative to what it cost me?". For someone who bought a dividend grower a decade ago, the two numbers can differ by a factor of three.</p>
+        <p>That gap is the whole point. Current yield is a snapshot of the market and identical for every holder. Yield on cost is a record of a decision, and it rises over time whenever the dividend per share grows faster than nothing at all — no additional purchases required, no action taken.</p>
+
+        <h2>The formulas</h2>
+        <div class="formula">
+<span class="c">// today</span>
+<span class="k">current_yield</span> = dividend_per_share ÷ current_price × 100
+<span class="k">yield_on_cost</span> = dividend_per_share ÷ average_cost × 100
+
+<span class="c">// in n years, growing the dividend at g</span>
+<span class="k">dps_n</span>          = dividend_per_share × (1 + g)^n
+<span class="k">yoc_n</span>          = dps_n ÷ average_cost × 100
+
+<span class="c">// dividends collected over n years, per share</span>
+<span class="k">total</span>          = dps × ((1 + g)^n − 1) ÷ g
+        </div>
+        <p>The last line only matters if you keep the shares. Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $26.36 per share, more than half of a $50 purchase price.</p>
+
+        <h2>A worked example</h2>
+        <p>You bought shares at an average cost of $50. The stock now trades at $75 and pays $2.00 a year, growing 6% annually:</p>
+        <ul>
+          <li>Current yield: $2.00 ÷ $75 = <strong id="ex-current">—</strong>. That is what a new buyer gets today.</li>
+          <li>Your yield on cost: $2.00 ÷ $50 = <strong id="ex-yoc">—</strong>, half again as high because you paid two-thirds of the current price.</li>
+          <li>In five years the dividend is about $2.68, so your YoC reaches <strong id="ex-yoc5">—</strong>; in ten years it is about $3.58 and your YoC is <strong id="ex-yoc10">—</strong>.</li>
+          <li>Across ten years you collect roughly <strong id="ex-total">—</strong> of dividends per share, and your capital gain is <strong id="ex-gain">—</strong>.</li>
+        </ul>
+        <p>Nothing in that list required a single decision after the purchase. The dividend grew because the company raised it, and the yield on cost rose as a mechanical consequence.</p>
+
+        <h2>Why income investors track it — and where it misleads</h2>
+        <p>The case for tracking YoC is behavioural as much as financial. It makes the income progress of a position visible, and it rewards the thing that actually matters in an income portfolio: growing cash flow per share. When a market fall cuts your portfolio value by 20%, your yield on cost does not move at all, which is a useful anchor against panic.</p>
+        <p>The case against it is that YoC is a one-sided measure. It ignores capital gains, ignores what you could have earned with the same money elsewhere, and it is trivially easy to make look impressive by holding something for a long time. A stock bought at $10 that pays $1 and now trades at $12 shows a 10% YoC and a 20% total return over the entire period — a mediocre investment with a beautiful headline. Conversely, a position bought at the top of a cycle can show a weak YoC while delivering a fine total return.</p>
+        <p>There is a subtler trap specific to the maths: because YoC uses a fixed denominator, a large enough holding period makes almost any growth rate look dramatic. A 6% growth rate turns a 4% YoC into 12.8% after twenty years. That is real cash, but it is not 12.8% on your money today — it is 12.8% on money you committed twenty years ago, which is exactly why it flatters old positions.</p>
+
+        <h2>How to use it well</h2>
+        <p>Track YoC per position and across the whole portfolio, once a year, next to total return. Watch the trend rather than the level: if your portfolio's YoC is rising faster than inflation, your income is genuinely growing in real terms. Use current yield when you are deciding what to buy today, and yield on cost when you are deciding what to keep. If a holding's YoC is high but its dividend growth has stalled, the number is a museum piece — the future cash flow is what pays next year's bills.</p>
+        <p>And remember that this calculator assumes the dividend grows at a constant rate forever. Real dividends rise in steps, pause in recessions, and sometimes get cut. Run the projection with a growth rate you would still believe in during a bad year, and treat the ten-year column as a scenario rather than a promise.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Yield on cost questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What is yield on cost?</summary>
+          <div class="a"><p>Yield on cost is the annual dividend per share divided by the price you originally paid, expressed as a percentage. If you bought at $50 and the stock now pays $2.00 a share, your yield on cost is 4%. It measures the income return on your own money rather than on today's share price.</p></div>
+        </details>
+        <details>
+          <summary>How is yield on cost different from current yield?</summary>
+          <div class="a"><p>Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend grows or as the share price rises above your purchase price. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago.</p></div>
+        </details>
+        <details>
+          <summary>Does a high yield on cost mean the investment did well?</summary>
+          <div class="a"><p>Not by itself. Yield on cost only counts income and ignores the capital gain, the dividends you already spent, and the return you could have earned elsewhere. A stock that doubled in price and grew its dividend looks excellent on yield on cost; a stock that halved and cut its dividend can still show a flattering figure if you bought very cheaply. Use it with total return, not instead of it.</p></div>
+        </details>
+        <details>
+          <summary>What dividend growth rate should I use?</summary>
+          <div class="a"><p>Use the long-run growth of the dividend per share, not last year's figure. Broad dividend ETFs have grown payouts at high single digits to low double digits in good periods; mature utilities and REITs grow more slowly, and covered-call funds can be flat. A rate above 10% for twenty years is unusual and should be treated as a stress test, not a base case.</p></div>
+        </details>
+        <details>
+          <summary>Is yield on cost useful for comparing investments?</summary>
+          <div class="a"><p>Only within a position. Because it depends on your entry price, two investors holding the same stock can report very different yields on cost, and a new investment always looks worse on this measure than an old one. Compare candidates on current yield, dividend growth and total return — use yield on cost to track the income progress of a position you already own.</p></div>
+        </details>
+        <details>
+          <summary>What happens to yield on cost if the dividend is cut?</summary>
+          <div class="a"><p>It falls immediately, in proportion to the cut, and the projection stops being meaningful. This calculator assumes a constant growth rate, so a dividend cut is not modelled. Re-run it with the new dividend per share and a lower growth rate after a cut.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="index.html">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>Project a whole portfolio with dividend growth, price growth and DRIP.</p>
+          <p class="small"><span class="arrow">→</span> Open the snowball calculator</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal.html">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Turn a monthly income target into a capital target and a timeline.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="stock-average-calculator.html">
+          <h3>Stock Average Down</h3>
+          <p>Lower your average cost and lift your yield on cost at the same time.</p>
+          <p class="small"><span class="arrow">→</span> Average your position</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="index.html">Dividend snowball</a>
+        <a href="monthly-dividend-goal.html">Monthly dividend goal</a>
+        <a href="stock-average-calculator.html">Average down</a>
+        <a href="yield-on-cost.html">Yield on cost</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about.html">About &amp; formulas</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-yoc.js"></script>
+</body>
+</html>

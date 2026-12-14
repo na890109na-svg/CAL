@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Advertising crawlers need access for AdSense to serve relevant ads.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://divicalc.pages.dev/sitemap.xml

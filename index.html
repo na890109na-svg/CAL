@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividend Snowball Calculator — DRIP &amp; SCHD | DiviCalc</title>
+<meta name="description" content="Free dividend snowball calculator: see how DRIP, monthly contributions and dividend growth compound your portfolio, with a DRIP vs no-DRIP chart and ETF presets.">
+<link rel="canonical" href="https://divicalc.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="Dividend Snowball Calculator — DRIP &amp; SCHD Compound Calculator">
+<meta property="og:description" content="See how reinvested dividends, monthly contributions and dividend growth compound your income. Free, instant, no signup.">
+<meta property="og:url" content="https://divicalc.pages.dev/">
+<meta property="og:image" content="https://divicalc.pages.dev/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dividend Snowball Calculator — DiviCalc">
+<meta name="twitter:description" content="Free DRIP and dividend growth calculator with a DRIP vs no-DRIP comparison chart.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://divicalc.pages.dev/#website",
+      "url": "https://divicalc.pages.dev/",
+      "name": "DiviCalc",
+      "description": "Free dividend and investment calculators — no signup, instant results.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Dividend Snowball Calculator",
+      "url": "https://divicalc.pages.dev/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Calculate dividend reinvestment growth with monthly contributions, dividend growth, share price growth and dividend taxes. Includes a DRIP vs no-DRIP comparison chart."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a dividend snowball calculator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It projects how a dividend portfolio grows when the dividends you receive are used to buy more shares. Each reinvested dividend buys shares that pay their own dividends, so income compounds instead of staying flat. This calculator models that loop month by month and shows your portfolio value, total dividends and final monthly income." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator reinvest dividends automatically?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only when DRIP is switched on. With DRIP on, after-tax dividends buy more shares at the current price every month. With DRIP off, dividends collect as cash and are added to your total wealth but never compound, which is exactly what the side-by-side comparison chart measures." }
+        },
+        {
+          "@type": "Question",
+          "name": "What dividend tax rate should I enter?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, which is commonly 15% under a treaty and 30% without one." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator grow the dividend yield over time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income is calculated from shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this for SCHD, VOO, JEPI, O or a single stock?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The four preset buttons fill in illustrative long-run assumptions for SCHD, JEPI, VOO and Realty Income (O), but you can type any yield, dividend growth and price growth you like. For a single stock, use its current dividend yield and your own expectation for dividend growth and price appreciation." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does share price growth change my dividend income?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not directly. Dividends are paid per share, so a rising share price does not raise the cash you receive. Price growth matters in two indirect ways: new contributions and reinvested dividends buy fewer shares at higher prices, and it decides what your portfolio is worth when you sell or measure it." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal.html">Monthly Goal</a>
+      <a href="stock-average-calculator.html">Average Down</a>
+      <a href="yield-on-cost.html">Yield on Cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Dividend snowball calculator</span>
+      <h1>See what reinvested dividends could do to your portfolio</h1>
+      <p class="lede">Model monthly contributions, dividend growth, share price growth and dividend taxes in one place — then compare a dividend reinvestment plan (DRIP) against taking the cash. Free, instant, no signup.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Runs in your browser</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>No account needed</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>DRIP vs no-DRIP chart</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <p class="field-label" id="presets-label">Quick presets <span class="tag">illustrative</span></p>
+          <div class="presets" role="group" aria-labelledby="presets-label">
+            <button type="button" class="preset" data-preset="schd" aria-pressed="true">
+              <span class="p-name">SCHD</span><span class="p-meta">3.5% yield · 10% div growth</span>
+            </button>
+            <button type="button" class="preset" data-preset="jepi" aria-pressed="false">
+              <span class="p-name">JEPI</span><span class="p-meta">7.5% yield · 3% div growth</span>
+            </button>
+            <button type="button" class="preset" data-preset="voo" aria-pressed="false">
+              <span class="p-name">VOO</span><span class="p-meta">1.3% yield · 8% div growth</span>
+            </button>
+            <button type="button" class="preset" data-preset="o" aria-pressed="false">
+              <span class="p-name">O · Realty Income</span><span class="p-meta">5.5% yield · 4% div growth</span>
+            </button>
+          </div>
+          <p class="hint" style="margin:-8px 0 18px">Presets are illustrative long-run assumptions, not live quotes. Always check the fund page for current figures.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">Annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.1" value="3.5" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="15" step="0.1" value="3.5" aria-label="Dividend yield slider">
+            <p class="hint">Current yield on the price you pay today — not the yield on your original cost.</p>
+          </div>
+
+          <div class="field">
+            <label for="in-divgrowth">Annual dividend growth rate</label>
+            <div class="input-shell">
+              <input id="in-divgrowth" type="number" min="0" max="50" step="0.5" value="10" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="10" aria-label="Dividend growth rate slider">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.5" value="6" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="6" aria-label="Share price growth slider">
+            </div>
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="15" aria-label="Dividend tax rate slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-years">Investment horizon</label>
+            <div class="input-shell">
+              <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+              <span class="affix suffix">years</span>
+            </div>
+            <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are shown after the tax rate you entered. “Monthly income” is that year's dividend income divided by 12, not a promise of monthly payouts — most US ETFs and stocks pay quarterly.</p>
+    </section>
+
+    <!-- AdSense placement: paste your ad unit here after approval. -->
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+        <h2>What the dividend snowball actually is</h2>
+        <p>A dividend snowball is the effect of using dividend income to buy more of the thing that pays the dividend. One share pays a dividend; that dividend buys a fraction of a new share; the new share pays its own dividend next quarter. On its own, a single reinvested dividend looks trivial — a few dollars. Over twenty or thirty years the loop changes the shape of a portfolio, because each reinvestment increases the share count that every future dividend is calculated on.</p>
+        <p>The second engine is dividend growth. Companies and funds that raise their payout each year increase the cash you receive per share without you doing anything. Combine a rising share count with a rising dividend per share and income can grow much faster than either effect alone — which is exactly why long-term income investors talk about the snowball rather than about yield.</p>
+        <p>This calculator models both engines month by month, because a yearly approximation drifts noticeably over a 20-year horizon. Your monthly contribution buys shares at that month's price, after-tax dividends buy shares when DRIP is on, and the dividend per share is stepped up once every twelve months by the growth rate you enter.</p>
+
+        <h2>How this calculator works</h2>
+        <p>We start every scenario from a notional share price of $100 so that the model is unit-independent: the results depend on your percentages, not on the price of any particular fund. From there, each month:</p>
+        <div class="formula">
+<span class="c">// monthly loop, t = 1 … years × 12</span>
+<span class="k">price</span>      = 100 × (1 + price_growth)^(t/12)
+<span class="k">dps</span>        = 100 × yield × (1 + dividend_growth)^(year − 1)
+<span class="k">dividend</span>   = shares × dps / 12
+<span class="k">net</span>        = dividend × (1 − tax_rate)
+<span class="k">shares</span>    += net / price           <span class="c">// only when DRIP is on</span>
+<span class="k">shares</span>    += contribution / price  <span class="c">// monthly deposit</span>
+<span class="k">value</span>     = shares × price          <span class="c">// plus cash when DRIP is off</span>
+        </div>
+        <p>Two consequences are worth knowing before you read the results. First, the yield you enter is applied to the current share price each year, so a growing dividend per share means a growing <em>yield on cost</em> — the number that makes old dividend holdings look so good. Second, when you switch DRIP off the calculator keeps your dividends as cash and adds them to total wealth, so the comparison isolates one thing only: whether the dividends were allowed to compound.</p>
+
+        <h2>A worked example</h2>
+        <p>Start with $10,000, add $500 a month, assume a 3.5% dividend yield growing 10% a year, share prices appreciating 6% a year, a 15% dividend tax and a 20-year horizon:</p>
+        <ul>
+          <li>You contribute <strong>$130,000</strong> in total ($10,000 up front plus 240 monthly deposits).</li>
+          <li>With DRIP on, the portfolio is projected at about <strong id="ex-final">—</strong> after 20 years, of which roughly <strong id="ex-divs">—</strong> is dividend income that was reinvested after tax.</li>
+          <li>By year 20 the portfolio is producing about <strong id="ex-monthly">—</strong> a month in dividends, up from <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead lands near <strong id="ex-nodrip">—</strong>, because those dividends never bought another share.</li>
+        </ul>
+        <p>Those figures come from the calculator above with its default inputs, so you can reproduce them by pressing <em>Reset</em>. Change any assumption and every number — chart, table and text — follows.</p>
+
+        <h2>Choosing assumptions you can defend</h2>
+        <p>The output is only as honest as the inputs. A few rules of thumb help:</p>
+        <ul>
+          <li><strong>Dividend yield</strong> should be today's trailing or forward yield, not the yield you once bought at. A fund yielding 1.3% is not going to pay 3.5% just because you want it to.</li>
+          <li><strong>Dividend growth</strong> above roughly 10% a year is aggressive for a broad index fund; high-yield funds such as covered-call products often grow their payout slowly or not at all. SCHD-style dividend ETFs have historically raised payouts at a high single-digit to low double-digit pace over long stretches, which is why the preset uses 10%.</li>
+          <li><strong>Share price growth</strong> is the assumption most likely to flatter a projection. A 6% long-run assumption is roughly the historical total-return ballpark for US large caps before inflation; 9–10% is optimistic, and a negative number is a legitimate stress test.</li>
+          <li><strong>Tax</strong> differs by account. In a US taxable account, qualified dividends are commonly taxed at 15%; inside an IRA or 401(k) the drag can be zero today; non-US investors typically face 15–30% US withholding on dividends before their own country's rules apply.</li>
+        </ul>
+
+        <h2>What the presets mean</h2>
+        <p>The four preset buttons exist to save typing, nothing more. <strong>SCHD</strong> (Schwab US Dividend Equity ETF) is a large-cap dividend fund with a yield in the mid-3% range and a record of double-digit payout growth. <strong>JEPI</strong> (JPMorgan Equity Premium Income ETF) writes options against a large-cap portfolio to produce a much higher distribution — around 7–8% — that grows slowly. <strong>VOO</strong> is the S&amp;P 500, so its yield is low (near 1.3%) but its dividend growth and price growth assumptions are the highest of the four. <strong>O</strong>, Realty Income, is a monthly-paying net-lease REIT with a yield near 5.5% and modest dividend growth; REIT distributions are usually taxed as ordinary income, so try a higher tax rate when you model it.</p>
+        <p>Presets are starting points for a conversation with yourself, not forecasts. Yields and distributions move, funds change strategy, and none of these numbers are quotes.</p>
+
+        <h2>How to use the answer</h2>
+        <p>Treat the projection as a range, not a number. Run the same plan with a 4% price growth and with an 8% price growth; run it at 15% tax and at 0%; switch DRIP off to see how much of the outcome depends on reinvesting. If the plan only works under your most optimistic assumptions, the plan is too thin. If it still produces meaningful income under the pessimistic ones, you have something worth keeping.</p>
+        <p>And keep the two questions separate. "Will this portfolio be worth more later?" is a total-return question. "Will this portfolio pay me more later?" is an income question. The dividend snowball answers the second one, which is why the final-year monthly income matters more here than the headline portfolio value.</p>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Dividend snowball questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What is a dividend snowball calculator?</summary>
+          <div class="a"><p>It projects how a dividend portfolio grows when the dividends you receive are used to buy more shares. Each reinvested dividend buys shares that pay their own dividends, so income compounds instead of staying flat. This calculator models that loop month by month and shows your portfolio value, total dividends and final monthly income.</p></div>
+        </details>
+        <details>
+          <summary>Does the calculator reinvest dividends automatically?</summary>
+          <div class="a"><p>Only when DRIP is switched on. With DRIP on, after-tax dividends buy more shares at the current price every month. With DRIP off, dividends collect as cash and are added to your total wealth but never compound — which is exactly what the side-by-side comparison chart measures.</p></div>
+        </details>
+        <details>
+          <summary>What dividend tax rate should I enter?</summary>
+          <div class="a"><p>For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, commonly 15% under a treaty and 30% without one.</p></div>
+        </details>
+        <details>
+          <summary>Why does the calculator grow the dividend yield over time?</summary>
+          <div class="a"><p>The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income equals shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost.</p></div>
+        </details>
+        <details>
+          <summary>Can I use this for SCHD, VOO, JEPI, O or a single stock?</summary>
+          <div class="a"><p>Yes. The four preset buttons fill in illustrative long-run assumptions for SCHD, JEPI, VOO and Realty Income (O), but you can type any yield, dividend growth and price growth you like. For a single stock, use its current dividend yield and your own expectation for dividend growth and price appreciation.</p></div>
+        </details>
+        <details>
+          <summary>Does share price growth change my dividend income?</summary>
+          <div class="a"><p>Not directly. Dividends are paid per share, so a rising share price does not raise the cash you receive. Price growth matters in two indirect ways: new contributions and reinvested dividends buy fewer shares at higher prices, and it decides what your portfolio is worth when you sell or measure it.</p></div>
+        </details>
+        <details>
+          <summary>Is this financial advice?</summary>
+          <div class="a"><p>No. DiviCalc is an educational calculator. It does not know your income, your tax situation, your time horizon or your risk tolerance, and projections are not predictions. Talk to a licensed professional before acting on a plan.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="monthly-dividend-goal.html">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Work backwards from the income you want: how much capital, and how many years.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="stock-average-calculator.html">
+          <h3>Stock Average Down</h3>
+          <p>Average your cost basis across up to four buys and see the gain you need to break even.</p>
+          <p class="small"><span class="arrow">→</span> Average your position</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost.html">
+          <h3>Yield on Cost</h3>
+          <p>Compare today's yield with the yield on what you actually paid, now and in ten years.</p>
+          <p class="small"><span class="arrow">→</span> Check your YoC</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="index.html">Dividend snowball</a>
+        <a href="monthly-dividend-goal.html">Monthly dividend goal</a>
+        <a href="stock-average-calculator.html">Average down</a>
+        <a href="yield-on-cost.html">Yield on cost</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about.html">About &amp; formulas</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-snowball.js"></script>
+</body>
+</html>

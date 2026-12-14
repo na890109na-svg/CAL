@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About DiviCalc — Formulas, Method and Disclaimer</title>
+<meta name="description" content="Who runs DiviCalc, exactly how each calculator's numbers are produced, the assumptions behind them, and our not-financial-advice disclaimer.">
+<link rel="canonical" href="https://divicalc.pages.dev/about.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="About DiviCalc — Formulas, Method and Disclaimer">
+<meta property="og:description" content="The formulas behind every DiviCalc calculator, the assumptions, and the disclaimer.">
+<meta property="og:url" content="https://divicalc.pages.dev/about.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://divicalc.pages.dev/about.html",
+  "name": "About DiviCalc",
+  "description": "The formulas, assumptions and disclaimer behind the DiviCalc dividend calculators.",
+  "inLanguage": "en",
+  "isPartOf": { "@type": "WebSite", "url": "https://divicalc.pages.dev/", "name": "DiviCalc" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal.html">Monthly Goal</a>
+      <a href="stock-average-calculator.html">Average Down</a>
+      <a href="yield-on-cost.html">Yield on Cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">About</span>
+      <h1>Free calculators, no black boxes</h1>
+      <p class="lede">DiviCalc is a small independent project: a set of dividend and investment calculators that run entirely in your browser, with the arithmetic written down where you can check it.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="card card-pad narrow-card" style="margin-bottom:22px">
+      <div class="article" style="max-width:none">
+        <h2 style="margin-top:0">What this site is</h2>
+        <p>DiviCalc provides four free calculators for dividend and long-term investors: a dividend snowball projector, a monthly income goal planner, a stock averaging-down calculator and a yield on cost calculator. All four share one calculation library, run locally in your browser, and need no account, no email address and no signup. There is no tracking pixel on the calculators and your inputs are never sent to a server.</p>
+        <p>The tagline says what we care about: <em>Free Dividend &amp; Investment Calculators — No Signup, Instant Results</em>. Every result updates as you type, and every assumption you can change is exposed on the page rather than hidden in a default.</p>
+
+        <h2>Who runs it</h2>
+        <p>DiviCalc is written and maintained by an individual developer — not a brokerage, fund manager, bank or registered investment adviser. It is funded by advertising. If a page ever carries an affiliate link or a sponsored placement, it will be labelled as such on that page.</p>
+        <p>Corrections are welcome and taken seriously. If a formula looks wrong, an assumption is unclear, or a page displays badly on your device, write to <a href="mailto:jbinan0109@gmail.com">jbinan0109@gmail.com</a> with the page name and, if possible, the numbers you entered.</p>
+
+        <h2>The formulas, in full</h2>
+        <p>Transparency is the point, so here is exactly what each calculator does. Every page also repeats its own formulas next to the calculator.</p>
+
+        <h3>1. Dividend snowball (with DRIP on or off)</h3>
+        <p>The model starts from a notional share price of $100 so results depend only on percentages. For each month <code>t</code> from 1 to <code>years × 12</code>:</p>
+        <div class="formula">
+price(t)      = 100 × (1 + price_growth)^(t/12)
+dps(year)     = 100 × yield × (1 + dividend_growth)^(year − 1)
+dividend(t)   = shares × dps / 12
+net(t)        = dividend(t) × (1 − tax_rate)
+shares       += net(t) / price(t)          <span class="c">// DRIP on only</span>
+shares       += contribution / price(t)    <span class="c">// monthly deposit</span>
+value(t)      = shares × price(t) + cash   <span class="c">// cash only when DRIP is off</span>
+        </div>
+        <p>Dividends are assumed to be paid monthly at one twelfth of the annual dividend per share. Most US funds pay quarterly; spreading the payout across twelve months changes the timing of reinvestment slightly but not the long-run result meaningfully. Taxes are applied to dividends only, not to price appreciation, because unrealised gains are not taxed annually in a taxable US account.</p>
+
+        <h3>2. Monthly dividend goal</h3>
+        <div class="formula">
+net_yield   = gross_yield × (1 − tax_rate)
+required    = (target_monthly × 12) ÷ net_yield
+r           = (1 + net_yield)^(1/12) − 1
+balance(m)  = balance(m−1) × (1 + r) + contribution
+        </div>
+        <p>The timeline assumes dividends are reinvested, share prices are flat and the yield does not change. It is the conservative case: price appreciation would shorten it, price declines lengthen it. The capital-required figure depends only on yield and tax.</p>
+
+        <h3>3. Stock average down</h3>
+        <div class="formula">
+total_cost    = Σ (shares_i × price_i)
+average       = total_cost ÷ Σ shares_i
+break_even_%  = (average ÷ current_price − 1) × 100
+shares_needed = shares × (average − target) ÷ (target − current_price)
+        </div>
+        <p>Cost basis excludes commissions, FX conversion costs and taxes. Share counts can be fractional; results are rounded only for display.</p>
+
+        <h3>4. Yield on cost</h3>
+        <div class="formula">
+current_yield = dps ÷ current_price × 100
+yield_on_cost = dps ÷ average_cost × 100
+dps(n)        = dps × (1 + growth)^n
+yoc(n)        = dps(n) ÷ average_cost × 100
+total_divs(n) = dps × ((1 + growth)^n − 1) ÷ growth
+        </div>
+        <p>The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
+
+        <h2>What the numbers are not</h2>
+        <p>Every output is a hypothetical projection produced from the inputs you supply. It is not a forecast of any fund, stock or market, and it is not a promise of future income. Where a page names a fund — SCHD, JEPI, VOO, Realty Income — the preset fills in illustrative long-run assumptions so you do not have to type them; those figures are not live quotes, may be out of date, and are not a recommendation to buy or sell anything.</p>
+        <p>Three assumptions are almost always wrong in some direction: that the dividend growth rate stays constant, that the share price growth rate stays constant, and that the tax rate applies uniformly to every distribution. Real portfolios have cuts, specials, fee changes, currency effects and tax-law changes. Use the calculators to compare scenarios and to understand mechanisms, not to predict outcomes.</p>
+
+        <h2>Disclaimer — not financial advice</h2>
+        <div class="callout warn">
+          <p><strong>DiviCalc is for educational and informational purposes only.</strong> Nothing on this site is investment, financial, tax or legal advice, or a recommendation, offer or solicitation to buy or sell any security. DiviCalc is not a registered investment adviser, broker-dealer or tax professional in any jurisdiction.</p>
+          <p>Investing involves risk, including the possible loss of all principal. Dividends are not guaranteed and can be reduced or suspended. Past performance and hypothetical results do not predict future returns. Tax treatment depends on your circumstances and may change.</p>
+          <p>Before making any investment decision, consult a licensed professional who knows your full financial situation, and read the relevant fund prospectus or company filings. You are solely responsible for your own decisions.</p>
+        </div>
+
+        <h2>Technical notes</h2>
+        <p>The site is static HTML, CSS and plain JavaScript with no build step and no framework. Charts are drawn as inline SVG by a small library written for this site. Calculations are performed in JavaScript using double-precision floating point; displayed figures are rounded, and intermediate values are not. The calculation library is covered by an automated unit test suite that checks each formula against closed-form results.</p>
+        <p>Your inputs may be remembered in your browser's local storage so a returning visit starts from your own numbers. That data stays on your device and is never transmitted. Clearing site data removes it. See the <a href="privacy.html">privacy policy</a> for details.</p>
+        <p class="small muted">Last updated: 14 December 2026.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">Calculators</p>
+        <h2 id="rel-title">Start here</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="index.html">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>The main calculator: compounding, DRIP and dividend growth.</p>
+          <p class="small"><span class="arrow">→</span> Open</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal.html">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Capital required for a target monthly income, plus a timeline.</p>
+          <p class="small"><span class="arrow">→</span> Open</p>
+        </a>
+        <a class="rel-card" href="stock-average-calculator.html">
+          <h3>Stock Average Down</h3>
+          <p>New cost basis, break-even price and target-average solver.</p>
+          <p class="small"><span class="arrow">→</span> Open</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost.html">
+          <h3>Yield on Cost</h3>
+          <p>Your dividend against your own purchase price.</p>
+          <p class="small"><span class="arrow">→</span> Open</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="index.html">Dividend snowball</a>
+        <a href="monthly-dividend-goal.html">Monthly dividend goal</a>
+        <a href="stock-average-calculator.html">Average down</a>
+        <a href="yield-on-cost.html">Yield on cost</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about.html">About &amp; formulas</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

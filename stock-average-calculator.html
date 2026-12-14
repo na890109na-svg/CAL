@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Average Down Calculator — Break-Even Price | DiviCalc</title>
+<meta name="description" content="Average down your cost basis across up to four buys. See the new average price, total invested, the rise needed to break even and a target-average solver.">
+<link rel="canonical" href="https://divicalc.pages.dev/stock-average-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="Stock Average Down Calculator">
+<meta property="og:description" content="Average your cost basis across multiple buys and see the exact rise you need to break even.">
+<meta property="og:url" content="https://divicalc.pages.dev/stock-average-calculator.html">
+<meta property="og:image" content="https://divicalc.pages.dev/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Stock Average Down Calculator",
+      "url": "https://divicalc.pages.dev/stock-average-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Calculate the new average share price after averaging down, the total capital invested, the percentage rise needed to break even and the shares required to reach a target average."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "DiviCalc", "item": "https://divicalc.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Stock Average Down", "item": "https://divicalc.pages.dev/stock-average-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the average share price calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the shares in each buy by the price you paid, add those amounts to get the total cost, then divide by the total number of shares. Buying 100 shares at $100 and 100 shares at $50 costs $15,000 for 200 shares, so the average is $75 — not the $75 that a simple average of the two prices would also give here, but very different once the share counts differ." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the break-even rise percentage mean?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is the percentage the share price has to gain from its current level to reach your average cost, which is the price at which the position shows neither profit nor loss before fees and taxes. If your average is $75 and the stock trades at $50, it needs to rise 50% to break even." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is averaging down a good idea?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It lowers the price needed to break even, but only by adding more money to a position that has already fallen. If the business is intact and the fall is sentiment, averaging down can be rational. If the thesis broke — lost contracts, dividend cuts, accounting trouble — averaging down usually converts a small loss into a large one. The calculator shows the arithmetic, not the judgement." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many shares do I need to reach a target average price?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use shares needed = current shares × (current average − target average) ÷ (target average − current price). With 100 shares at an average of $100, a $50 share price and a target average of $80, that is 100 × 20 ÷ 30, or about 67 shares." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do commissions and taxes change the average?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They do. Broker commissions and currency conversion fees are real cost, so adding them to the total cost raises the true average. Taxes matter when you close the position, not when you average, which is why the calculator works on cost basis before tax." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does averaging down affect my dividend income?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It raises the yield on your cost because you paid less per share for the same dividend per share. Buy more at a lower price and your yield on cost rises even though the company's yield on the current price is unchanged. Our yield on cost calculator shows the difference." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal.html">Monthly Goal</a>
+      <a href="stock-average-calculator.html">Average Down</a>
+      <a href="yield-on-cost.html">Yield on Cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Cost basis calculator</span>
+      <h1>Stock average down calculator</h1>
+      <p class="lede">Add your existing position and up to three more buys. See the new average price, the capital you will have committed, and the exact rise the stock needs to get you back to break-even.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Up to 4 buys</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Break-even price</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Target-average solver</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <div class="calc-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your buys</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="lot-row" style="margin-bottom:8px">
+            <span></span>
+            <span class="lot-head">Shares</span>
+            <span class="lot-head">Price paid per share</span>
+            <span></span>
+          </div>
+          <div id="lots"></div>
+
+          <div class="btn-row" style="margin:4px 0 20px">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-add-buy">+ Add another buy</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
+          </div>
+
+          <div class="field">
+            <label for="in-price">Current share price <span class="tag">for break-even</span></label>
+            <div class="input-shell">
+              <span class="affix">$</span>
+              <input id="in-price" type="number" min="0" max="1000000" step="0.5" value="78" inputmode="decimal">
+            </div>
+            <p class="hint">The price the stock trades at now — used to calculate how far it must rise to reach your average.</p>
+          </div>
+
+          <div class="callout">
+            <p><strong>How it works:</strong> total cost ÷ total shares = average price. Every extra buy changes both numbers, which is why the average drifts toward the price you paid most recently.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label">New average price</div>
+            <div class="rh-value" id="out-average">$0.00</div>
+            <div class="rh-sub" id="out-average-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total shares</div>
+              <div class="s-value" id="out-shares">0</div>
+              <div class="s-note" id="out-shares-note">added 0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">Total invested</div>
+              <div class="s-value" id="out-cost">$0</div>
+              <div class="s-note" id="out-cost-note">in cost basis</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Rise to break even</div>
+              <div class="s-value" id="out-breakeven">—</div>
+              <div class="s-note" id="out-breakeven-note">from current price</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">Unrealised P/L</div>
+              <div class="s-value" id="out-pl">$0</div>
+              <div class="s-note" id="out-pl-note">at current price</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:16px">
+          <h3 style="font-size:0.98rem;margin-bottom:8px">Reach a target average</h3>
+          <div class="field">
+            <label for="in-target-avg">Target average price</label>
+            <div class="input-shell">
+              <span class="affix">$</span>
+              <input id="in-target-avg" type="number" min="0" max="100000" step="0.5" value="85" inputmode="decimal">
+            </div>
+          </div>
+          <p class="small" id="out-target" style="margin:0;color:var(--muted)">—</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">Average price after each buy</h2>
+        <span class="sub">step down toward the current price</span>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Average cost basis</span>
+          <span class="lg dashed"><i></i> Current share price</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Buy-by-buy breakdown</h2>
+        <span class="sub">cumulative cost basis</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Buy</th>
+              <th scope="col">Shares</th>
+              <th scope="col">Price</th>
+              <th scope="col">Cost</th>
+              <th scope="col">Total shares</th>
+              <th scope="col">Average after</th>
+            </tr>
+          </thead>
+          <tbody id="legs-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are the amounts you actually paid per share. Broker commissions and FX fees are not included — add them to the price yourself if you want a fully loaded average.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <section class="section">
+      <div class="article">
+        <h2>What averaging down does to your cost basis</h2>
+        <p>Averaging down means buying more of a stock you already own after the price has fallen, so that your average purchase price moves closer to the current price. It does not make you money by itself, and it does not reduce the loss you have already taken. What it does is mechanical and easy to see: it changes the price at which the whole position becomes profitable again.</p>
+        <p>This calculator answers four questions at once. What is my average price after this additional buy? How much money will I have committed in total? How far does the stock have to rise from here to reach that average? And how many shares would it take to pull the average down to a specific target I have in mind?</p>
+
+        <h2>The formula</h2>
+        <div class="formula">
+<span class="c">// weighted average cost</span>
+<span class="k">total_cost</span> = Σ (shares_i × price_i)
+<span class="k">total_shares</span> = Σ shares_i
+<span class="k">average</span> = total_cost ÷ total_shares
+
+<span class="c">// rise needed to break even from the current price</span>
+<span class="k">break_even_%</span> = (average ÷ current_price − 1) × 100
+
+<span class="c">// shares needed to hit a target average (reverse solve)</span>
+<span class="k">shares_needed</span> = shares × (average − target) ÷ (target − current_price)
+        </div>
+        <p>The reverse solve only has an answer when the target sits between the current price and your existing average. If you ask for a target below the current price, no amount of buying gets you there — the stock is already above it.</p>
+
+        <h2>A worked example</h2>
+        <p>You own 100 shares bought at $100 and the stock is now $78. You buy 50 more shares at $78:</p>
+        <ul>
+          <li>Cost basis: 100 × $100 + 50 × $78 = $10,000 + $3,900 = <strong>$13,900</strong>.</li>
+          <li>Shares: 150, so the new average is $13,900 ÷ 150 = <strong>$92.67</strong>, down from $100.</li>
+          <li>The stock now needs to rise from $78 to $92.67 — about <strong>18.8%</strong> — instead of the 28.2% it needed before.</li>
+          <li>You committed <strong>$3,900</strong> of new money, and the position's unrealised loss at $78 is about <strong>−$2,200</strong>.</li>
+        </ul>
+        <p>Notice what the extra buy did and did not do. It cut the required recovery from 28% to 19% — meaningful — but it also increased the position size, so a further 10% fall now costs more in dollars than it would have before. Averaging down trades a lower break-even for a larger exposure. That trade is the whole decision.</p>
+
+        <h2>When averaging down works, and when it does not</h2>
+        <p>The arithmetic is neutral; the outcome depends entirely on why the stock fell. If the fall is sentiment, a broad market drawdown, a rate scare or a single bad quarter that does not damage the business, adding at a lower price can be the best decision an income investor makes — you end up with more shares, a lower cost basis and a higher yield on cost. If the fall reflects something structural — a dividend cut, lost contracts, a balance sheet that no longer works, an accounting problem — averaging down generally makes a small mistake into a large one.</p>
+        <p>Three practical rules keep the arithmetic honest. First, decide the maximum dollar amount you are willing to put into the position before you start averaging, and never raise it mid-fall. Second, keep single-position exposure under a share of the portfolio you can name, typically somewhere between 5% and 10%. Third, write down what would prove you wrong. If you cannot state the condition that would make you sell, you are not averaging down — you are avoiding a decision.</p>
+
+        <h2>Why dividend investors care about the average</h2>
+        <p>Your average cost sets your yield on cost. Buy the same dividend at a lower price and every dollar of income is a larger percentage of what you paid, which is why long-term dividend holders watch the average so closely. Averaging down from $100 to $92.67 with a $5 annual dividend lifts yield on cost from 5.0% to 5.4% without the company changing anything.</p>
+        <p>That number is satisfying, but it is not the goal. The goal is total return, and the money you add at $78 could have bought something else. Compare the expected return of the extra buy against your next-best idea before you press it — the calculator cannot do that comparison for you, but it makes the cost of the decision visible.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Averaging down questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How is the average share price calculated?</summary>
+          <div class="a"><p>Multiply the shares in each buy by the price you paid, add those amounts to get the total cost, then divide by the total number of shares. Buying 100 shares at $100 and 100 shares at $50 costs $15,000 for 200 shares, so the average is $75. Share counts matter: 100 shares at $100 plus 10 shares at $50 gives an average of $95.45.</p></div>
+        </details>
+        <details>
+          <summary>What does the break-even rise percentage mean?</summary>
+          <div class="a"><p>It is the percentage the share price has to gain from its current level to reach your average cost — the price at which the position shows neither profit nor loss before fees and taxes. If your average is $75 and the stock trades at $50, it needs to rise 50% to break even.</p></div>
+        </details>
+        <details>
+          <summary>Is averaging down a good idea?</summary>
+          <div class="a"><p>It lowers the price needed to break even, but only by adding more money to a position that has already fallen. If the business is intact and the fall is sentiment, averaging down can be rational. If the thesis broke — lost contracts, dividend cuts, accounting trouble — averaging down usually converts a small loss into a large one. The calculator shows the arithmetic, not the judgement.</p></div>
+        </details>
+        <details>
+          <summary>How many shares do I need to reach a target average price?</summary>
+          <div class="a"><p>Use shares needed = current shares × (current average − target average) ÷ (target average − current price). With 100 shares at an average of $100, a $50 share price and a target average of $80, that is 100 × 20 ÷ 30, or about 67 shares.</p></div>
+        </details>
+        <details>
+          <summary>Do commissions and taxes change the average?</summary>
+          <div class="a"><p>They do. Broker commissions and currency conversion fees are real cost, so adding them to the total cost raises the true average. Taxes matter when you close the position, not when you average, which is why the calculator works on cost basis before tax.</p></div>
+        </details>
+        <details>
+          <summary>Does averaging down affect my dividend income?</summary>
+          <div class="a"><p>It raises the yield on your cost because you paid less per share for the same dividend per share. Buy more at a lower price and your yield on cost rises even though the company's yield on the current price is unchanged. Our yield on cost calculator shows the difference.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="index.html">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>Project a portfolio forward with dividend growth, price growth and DRIP.</p>
+          <p class="small"><span class="arrow">→</span> Open the snowball calculator</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal.html">
+          <h3>Monthly Dividend Goal</h3>
+          <p>How much capital produces the income you want, and how long it takes.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost.html">
+          <h3>Yield on Cost</h3>
+          <p>Turn a lower average into a higher yield on the money you actually paid.</p>
+          <p class="small"><span class="arrow">→</span> Check your YoC</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="index.html">Dividend snowball</a>
+        <a href="monthly-dividend-goal.html">Monthly dividend goal</a>
+        <a href="stock-average-calculator.html">Average down</a>
+        <a href="yield-on-cost.html">Yield on cost</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about.html">About &amp; formulas</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-average.js"></script>
+</body>
+</html>
