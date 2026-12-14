@@ -292,7 +292,7 @@
         "Dividends (after tax): " + C.fmtMoney(a.totalDividendsNet),
         "Final-year monthly income: " + C.fmtMoney(a.finalYearMonthlyNet),
         "No-DRIP alternative: " + C.fmtMoney(last.dripOff.finalValue),
-        "https://divicalc.pages.dev/"
+        "https://webcalchub.com/"
       ].join("\n");
 
       var btn = D.getElementById("btn-copy");

@@ -8,4 +8,4 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
-Sitemap: https://divicalc.pages.dev/sitemap.xml
+Sitemap: https://webcalchub.com/sitemap.xml

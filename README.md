@@ -51,9 +51,10 @@ this repository so the deployment stays a pure static bundle.
 
 ## Before going live
 
-1. Replace every `https://divicalc.pages.dev` with the real domain — in the seven HTML
-   files (`<link rel="canonical">`, `og:url`, `og:image`, JSON-LD `@id`/`url`), in
-   `sitemap.xml`, and in `robots.txt`.
+1. Custom domain is live: `https://webcalchub.com` (Cloudflare Registrar, connected to this
+   Pages project). Canonicals, `og:url`/`og:image`, JSON-LD `@id`/`url`, `sitemap.xml` and
+   `robots.txt` all point at it. If the domain ever changes, replace `https://webcalchub.com`
+   in the seven HTML files, in `sitemap.xml`, and in `robots.txt`.
 2. Paste the AdSense script tag in each page's `<head>` and replace the
    `<div class="ad-slot">` placeholders with real ad units once the account is approved.
 3. Submit `sitemap.xml` in Google Search Console after the first deploy.
