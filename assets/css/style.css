@@ -442,6 +442,47 @@ input[type="range"]::-moz-range-thumb {
 .rel-card p { font-size: 0.84rem; color: var(--muted); margin: 0; }
 .rel-card .arrow { color: var(--emerald); font-weight: 700; }
 
+/* ------------------------------------------------ ticker hub (index) cards */
+
+.tick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+.tick-card {
+  display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px 15px; text-decoration: none; transition: all 0.15s;
+}
+.tick-card:hover { border-color: var(--emerald); box-shadow: var(--shadow); text-decoration: none; transform: translateY(-1px); }
+.tick-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.tick-sym { font-size: 1.02rem; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+.tick-yield { font-size: 0.88rem; font-weight: 700; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+.tick-name { display: block; font-size: 0.82rem; color: var(--muted); margin: 0 0 8px; line-height: 1.35; min-height: 2.2em; }
+.tick-meta { display: block; font-size: 0.7rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+/* ----------------------------------------------------- ticker snapshot bar */
+
+.snapshot {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 16px 20px 14px; margin-bottom: 22px;
+}
+.snap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 14px 20px; }
+.snap .s-label {
+  display: block; font-size: 0.72rem; color: var(--muted-2); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.snap .s-value {
+  display: block; font-size: 1.16rem; font-weight: 700; color: var(--navy);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.3;
+}
+.snap .s-note { display: block; font-size: 0.72rem; color: var(--muted-2); }
+.snapshot .snap-source { font-size: 0.72rem; color: var(--muted-2); margin: 12px 0 0; max-width: 90ch; }
+.snapshot .snap-source a { color: var(--muted); text-decoration: underline; }
+
+/* assumption table inside prose */
+.article .table-scroll {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  margin: 0 0 18px;
+}
+.article .data-table th, .article .data-table td { white-space: normal; }
+.article .data-table td:not(:first-child), .article .data-table th:not(:first-child) { text-align: left; }
+
 /* adsense placeholder */
 .ad-slot {
   display: grid; place-items: center; gap: 4px;

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIVO Dividend Calculator — 6.8% Monthly Income | DiviCalc</title>
+<meta name="description" content="Free DIVO dividend calculator: a 6.83% monthly distribution from a covered-call income fund, with variable payouts, DRIP and tax modelled over time.">
+<link rel="canonical" href="https://webcalchub.com/divo-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="DIVO Dividend Calculator — 6.8% Monthly Income | DiviCalc">
+<meta property="og:description" content="Free DIVO dividend calculator: a 6.83% monthly distribution from a covered-call income fund, with variable payouts, DRIP and tax modelled over time.">
+<meta property="og:url" content="https://webcalchub.com/divo-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DIVO dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free DIVO dividend calculator: a 6.83% monthly distribution from a covered-call income fund, with variable payouts, DRIP and tax modelled over time.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "DIVO Dividend Calculator",
+      "url": "https://webcalchub.com/divo-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free DIVO dividend calculator: a 6.83% monthly distribution from a covered-call income fund, with variable payouts, DRIP and tax modelled over time."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DIVO dividend calculator",
+          "item": "https://webcalchub.com/divo-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in DIVO pay a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 6.83% trailing yield of Dec 14, 2026 and a $43.80 share price, $10,000 buys about 228 shares and pays roughly $683 a year before tax — about $57 a month, or around $44 a month after a 22% tax rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did DIVO's distribution jump 44%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the distribution is built from option premium plus stock dividends and realised gains, which change with market conditions. A year with more volatility or more gains can produce a much larger payout than the year before — and a quieter year can pay less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DIVO safer than a covered-call index fund like QYLD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It has a lower beta (0.63) and only writes calls on part of the portfolio, so it keeps more upside and has historically fallen less in downturns. It is still an equity fund, though: in a sharp selloff it falls, and the 0.56% fee is a drag either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is DIVO taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, the option premium and short-term gains in the distribution are generally ordinary income, while the stock dividends can be qualified — so no single rate fits. The preset uses 22%. Non-US investors should check withholding, which can differ by component."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DIVO grow its payout over time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not steadily. The trailing year's distribution was up 44% on the previous one, but earlier years moved differently in both directions. A 2% long-run growth assumption is a middle case; anything above 5% assumes a permanently higher volatility regime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is DIVO's 0.56% fee worth paying for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Active management of which holdings are covered and when, plus a deliberately lower-volatility portfolio. Whether that is worth eight times SCHD's fee is a judgement about implementation, not about yield — the calculator shows the return, the fee shows what you keep."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">DIVO dividend calculator</span>
+      <h1>DIVO dividend calculator: monthly income with less of the swing</h1>
+      <p class="lede">DIVO holds a concentrated portfolio of dividend payers and writes calls on part of it, paying out about 6.8% a month at a time. Model the income — and note that the payout moves year to year.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>6.83% trailing yield</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Monthly distributions</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Beta 0.63</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="DIVO snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$43.80</span><span class="s-note">close Dec 14, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$2.99</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">6.83%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12× a year</span></div>
+          <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$7.7B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">Holdings / beta</span><span class="s-value">43 · 0.63</span><span class="s-note">partial call overlay</span></div>
+      </div>
+      <p class="snap-source">Trailing figures from <a href="https://stockanalysis.com/etf/divo/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence), checked Dec 15, 2026, and the issuer's own page. Yields move with price, so confirm the current figure before you act on it.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your DIVO plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">DIVO annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="6.83" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="15" step="0.05" value="6.83" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 6.83% trailing yield at $43.80 (Dec 14, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="2" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="2" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="4.5" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="4.5" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="22" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="22" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to DIVO preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in DIVO pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 14, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the share price and trailing payout above, and the tax rate in your plan. It is arithmetic, not a forecast — the price and the payout both move.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in DIVO</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">DIVO</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's dividend income divided by twelve, not a promise of twelve payments — DIVO pays monthly.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+        <h2>What DIVO pays right now</h2>
+        <p>DIVO is the Amplify CWP Enhanced Dividend Income ETF, an actively managed fund of about 43 large-cap dividend stocks that writes covered calls on a portion of the portfolio. It charges 0.56%, holds about $7.7 billion, and has a 0.63 beta — meaningfully less market risk than a pure equity fund.</p>
+        <p>The trailing twelve months paid <strong>$2.99</strong> against a <strong>$43.80</strong> price on Dec 14, 2026: a <strong>6.83%</strong> yield, monthly. On $10,000 that is about $683 a year before tax, roughly $57 a month. Recent monthly payments have been about $0.18 to $0.19.</p>
+        <p>The fund's year-over-year distribution growth shows +44.1% for 2026, which is the least useful number on this page. DIVO's distributions depend on how much option premium and realised gain the managers generate, so they swing sharply between years. The calculator defaults to 2% growth, not 44%.</p>
+
+        <h2>How the DIVO preset is built</h2>
+        <p>The preset assumes 2% distribution growth, 4.5% price growth and 22% tax. DIVO's partial overlay means it keeps more upside than a full covered-call fund, so its price assumption can sit above QYLD's — but the distributions are option-dependent, so growth stays low.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dividend yield</td><td>6.83%</td><td>Trailing 12-month payout ÷ share price on Dec 14, 2026</td></tr>
+              <tr><td>Dividend growth</td><td>2% a year</td><td>2% — distributions are option premium plus dividends and vary sharply by year (+44% in 2026 is not a trend)</td></tr>
+              <tr><td>Share price growth</td><td>4.5% a year</td><td>4.5% — a partial call overlay keeps more upside than a full covered-call fund</td></tr>
+              <tr><td>Dividend tax</td><td>22%</td><td>22% — option premium and short-term gains are generally ordinary income</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Three of those four are assumptions, and they are the reason a projection is a range rather than a number. The yield is the only input taken directly from the market; the other three are yours to argue with, and every field in the calculator above can be changed.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset's yield, dividend growth, price growth and tax:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax dividend income that was used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>Watch the difference between the DRIP-on and DRIP-off figures: for a fund with a modest price-growth assumption like this, reinvesting the distribution is what keeps the balance from standing still.</p>
+        <p>Every figure in that list is computed by the calculator above with the preset inputs, so pressing <em>Reset to DIVO preset</em> reproduces them exactly. Change one input and the prose follows the calculator, which is the point of putting the numbers in the model rather than typing them into the text.</p>
+
+        <h2>Partial overlays, and why the payout moves</h2>
+        <p>DIVO's managers write calls on roughly half the portfolio at a time and rotate which holdings are covered. That is structurally different from QYLD, which writes at-the-money index calls on everything and therefore caps the whole portfolio's upside every month. DIVO keeps the other half's appreciation and can pick where to sell volatility.</p>
+        <p>The cost of that flexibility is variability. Because the distribution is a mix of stock dividends, option premium and realised gains, the amount changes every month and the annual total can jump or fall by a third or more. Planning a fixed spending need against a variable payout is the practical risk here, not the fund's yield level.</p>
+        <p>The 0.56% fee is also worth pricing. It is roughly eight times SCHD's, and over twenty years the fee drag on a 6-7% return is measured in tens of thousands of dollars on a six-figure balance. The calculator shows the return; the fee tells you how much of it you keep.</p>
+
+        <h2>What would change the DIVO answer</h2>
+        <p>The distribution is the first thing to stress. Set the yield to 5% and to 4% — a calm market with little premium to collect — and see whether the monthly income still covers what you wanted it for. A 6.83% trailing figure earned in a volatile year is not a floor.</p>
+        <p>Then test the price assumption. A 4.5% base case is reasonable for a partial overlay, but set 2% and 6% and notice how much of the projected value depends on it. For a fund whose selling point is lower volatility, the middle of that range is the honest place to sit.</p>
+        <p>Finally, compare the same contribution in SCHD and in DIVO. The yield difference is large, but the dividend-growth and fee differences narrow the twenty-year gap considerably — and the calculator lets you set both funds at assumptions you would actually defend.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 15, 2026 that will be different by the time you read them, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">DIVO dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in DIVO pay a month?</summary>
+          <div class="a"><p>At the 6.83% trailing yield of Dec 14, 2026 and a $43.80 share price, $10,000 buys about 228 shares and pays roughly $683 a year before tax — about $57 a month, or around $44 a month after a 22% tax rate.</p></div>
+        </details>
+        <details>
+          <summary>Why did DIVO's distribution jump 44%?</summary>
+          <div class="a"><p>Because the distribution is built from option premium plus stock dividends and realised gains, which change with market conditions. A year with more volatility or more gains can produce a much larger payout than the year before — and a quieter year can pay less.</p></div>
+        </details>
+        <details>
+          <summary>Is DIVO safer than a covered-call index fund like QYLD?</summary>
+          <div class="a"><p>It has a lower beta (0.63) and only writes calls on part of the portfolio, so it keeps more upside and has historically fallen less in downturns. It is still an equity fund, though: in a sharp selloff it falls, and the 0.56% fee is a drag either way.</p></div>
+        </details>
+        <details>
+          <summary>How is DIVO taxed?</summary>
+          <div class="a"><p>For US taxpayers, the option premium and short-term gains in the distribution are generally ordinary income, while the stock dividends can be qualified — so no single rate fits. The preset uses 22%. Non-US investors should check withholding, which can differ by component.</p></div>
+        </details>
+        <details>
+          <summary>Does DIVO grow its payout over time?</summary>
+          <div class="a"><p>Not steadily. The trailing year's distribution was up 44% on the previous one, but earlier years moved differently in both directions. A 2% long-run growth assumption is a middle case; anything above 5% assumes a permanently higher volatility regime.</p></div>
+        </details>
+        <details>
+          <summary>What is DIVO's 0.56% fee worth paying for?</summary>
+          <div class="a"><p>Active management of which holdings are covered and when, plus a deliberately lower-volatility portfolio. Whether that is worth eight times SCHD's fee is a judgement about implementation, not about yield — the calculator shows the return, the fee shows what you keep.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="./">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>Run any yield, growth rate or horizon — the general-purpose snowball calculator.</p>
+          <p class="small"><span class="arrow">→</span> Open the snowball calculator</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Work backwards from the income you want to the capital it takes.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost">
+          <h3>Yield on Cost</h3>
+          <p>See what today's dividend is worth against the price you paid for it.</p>
+          <p class="small"><span class="arrow">→</span> Check your YoC</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "DIVO", "key": "divo", "slug": "divo-dividend-calculator", "yieldPct": 6.83, "divGrowthPct": 2, "priceGrowthPct": 4.5, "taxPct": 22, "price": 43.8, "perShare": 2.99, "paymentsPerYear": 12, "frequency": "Monthly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>

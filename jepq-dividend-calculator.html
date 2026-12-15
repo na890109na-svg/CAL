@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEPQ Dividend Calculator — 13% Monthly Yield and DRIP | DiviCalc</title>
+<meta name="description" content="Free JEPQ dividend calculator: model a 13.5% monthly distribution from a Nasdaq-100 covered-call fund, with distribution growth, price growth and tax.">
+<link rel="canonical" href="https://webcalchub.com/jepq-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="JEPQ Dividend Calculator — 13% Monthly Yield and DRIP | DiviCalc">
+<meta property="og:description" content="Free JEPQ dividend calculator: model a 13.5% monthly distribution from a Nasdaq-100 covered-call fund, with distribution growth, price growth and tax.">
+<meta property="og:url" content="https://webcalchub.com/jepq-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JEPQ dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free JEPQ dividend calculator: model a 13.5% monthly distribution from a Nasdaq-100 covered-call fund, with distribution growth, price growth and tax.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JEPQ Dividend Calculator",
+      "url": "https://webcalchub.com/jepq-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free JEPQ dividend calculator: model a 13.5% monthly distribution from a Nasdaq-100 covered-call fund, with distribution growth, price growth and tax."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JEPQ dividend calculator",
+          "item": "https://webcalchub.com/jepq-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in JEPQ pay a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 13.47% trailing yield of Dec 14, 2026, $10,000 pays about $1,347 a year before tax — roughly $112 a month, or about $88 a month after a 22% tax rate. The actual monthly payment moves with option premium: recent months ranged from about $0.47 to $0.70 per share."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is JEPQ's yield higher than JEPI's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JEPQ writes options on the Nasdaq-100, which is more volatile than the S&P 500, so the premium it collects is larger. It also has a higher beta (0.85 versus 0.52), which means bigger swings in both the distribution and the share price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does JEPQ grow its dividend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in the way a dividend-growth fund does. The distribution is option premium plus the portfolio's dividends, so it rises in volatile markets and falls in calm ones. The +17.2% year-over-year figure for 2026 reflects a strong premium year, not a policy of annual increases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I live off a 13.47% distribution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can spend it, but you should plan for it to fall. The distribution is a trailing figure; in a calm market the same fund might distribute 8-10%. Model the plan at 9% and see whether it still covers your spending before relying on the 13.47% number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is JEPQ taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, most of JEPQ's distribution has been ordinary income taxed at marginal rates, with some short-term gains — the preset uses 22%. Non-US investors typically face 30% US withholding unless a treaty lowers it, then their own country's tax on top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between JEPQ and QYLD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both write Nasdaq-100 calls and pay monthly, but JEPQ is actively managed with a partial overlay (so it keeps more upside) and QYLD writes at-the-money index calls on the whole portfolio (so it caps more upside and yields slightly less today). QYLD's 12.81% is the older, more mechanical version of the same trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">JEPQ dividend calculator</span>
+      <h1>JEPQ dividend calculator: projecting a 13% monthly distribution</h1>
+      <p class="lede">JEPQ pairs a Nasdaq-100 portfolio with a call-writing overlay and pays out about 13.5% a year in monthly instalments. Here is what that does to income over time — and why the recent growth rate of the payout is not a forecast.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>13.47% trailing yield</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Monthly distributions</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Beta 0.85</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="JEPQ snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$52.24</span><span class="s-note">close Dec 14, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$7.04</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">13.47%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12× a year</span></div>
+          <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$40.7B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">Beta / holdings</span><span class="s-value">0.85 · 112</span><span class="s-note">Nasdaq-100 + options</span></div>
+      </div>
+      <p class="snap-source">Trailing figures from <a href="https://stockanalysis.com/etf/jepq/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence), checked Dec 15, 2026, and the issuer's own page. Yields move with price, so confirm the current figure before you act on it.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your JEPQ plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">JEPQ annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="13.47" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="15" step="0.05" value="13.47" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 13.47% trailing yield at $52.24 (Dec 14, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="2" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="2" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="4" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="4" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="22" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="22" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to JEPQ preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in JEPQ pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 14, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the share price and trailing payout above, and the tax rate in your plan. It is arithmetic, not a forecast — the price and the payout both move.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in JEPQ</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">JEPQ</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's dividend income divided by twelve, not a promise of twelve payments — JEPQ pays monthly.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+        <h2>What JEPQ pays right now</h2>
+        <p>JEPQ is the JPMorgan Nasdaq Equity Premium Income ETF: 112 holdings drawn from the Nasdaq-100, plus an options overlay that sells calls against the index. It charges 0.35%, holds about $41 billion, and has a 0.85 beta — noticeably more equity risk than its S&amp;P-based sibling JEPI.</p>
+        <p>The trailing twelve months paid <strong>$7.04</strong> a share against a <strong>$52.24</strong> price on Dec 14, 2026: a <strong>13.47%</strong> yield, monthly. On $10,000 that is about $1,347 a year before tax, roughly $112 a month. Monthly payments have swung between about $0.47 and $0.70 over the past year.</p>
+        <p>The single most misleading number on any JEPQ page is the year-over-year distribution growth figure. It shows +17.2% for 2026 — a real number, produced by a volatile year for option premium, not a payout policy that raises your income 17% a year. The calculator defaults to 2% growth for that reason.</p>
+
+        <h2>How the JEPQ preset is built</h2>
+        <p>The preset assumes the distribution grows slowly (2%), the price grows faster than JEPI's because the underlying index does (4%), and tax sits at 22% because option premium is generally ordinary income. None of these is a forecast; all three are editable, and the table below records why each default was chosen.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dividend yield</td><td>13.47%</td><td>Trailing 12-month payout ÷ share price on Dec 14, 2026</td></tr>
+              <tr><td>Dividend growth</td><td>2% a year</td><td>2% — the payout tracks volatility; +17% in 2026 was a strong premium year, not a growth rate</td></tr>
+              <tr><td>Share price growth</td><td>4% a year</td><td>4% — above JEPI because the Nasdaq-100 base grows faster, but still capped by the call overlay</td></tr>
+              <tr><td>Dividend tax</td><td>22%</td><td>22% — option premium is generally taxed as ordinary income</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Three of those four are assumptions, and they are the reason a projection is a range rather than a number. The yield is the only input taken directly from the market; the other three are yours to argue with, and every field in the calculator above can be changed.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset's yield, dividend growth, price growth and tax:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax dividend income that was used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>With a 13.47% starting yield, this projection is dominated by the distribution rather than by growth: almost half the final value in the worked example is dividends that were reinvested, and the DRIP-on and DRIP-off outcomes diverge more than for any other fund on this site.</p>
+        <p>Every figure in that list is computed by the calculator above with the preset inputs, so pressing <em>Reset to JEPQ preset</em> reproduces them exactly. Change one input and the prose follows the calculator, which is the point of putting the numbers in the model rather than typing them into the text.</p>
+
+        <h2>The 13.47% is not a 13.47% total return</h2>
+        <p>A covered-call fund's distribution and its total return are different numbers, and confusing them is the most expensive mistake in this corner of the market. The distribution is cash paid out; the total return is that cash plus the change in share price. JEPQ distributes a lot of option premium, and a portfolio that pays out everything it earns has nothing left over to grow the share price.</p>
+        <p>Nasdaq-100 exposure changes the shape of that trade. The index JEPQ writes against is more volatile than the S&amp;P 500, which means richer premium in turbulent months and a bigger give-up in strong rallies. It also means deeper drawdowns: a 0.85 beta fund can fall a fifth in a bad quarter while still paying its distribution.</p>
+        <p>So read the projection in two layers. The projected value line assumes 4% price growth and 2% distribution growth, which is a middle case, not the fund's best year. The income line — the one that matters if you are spending the distributions — is far less sensitive to price and much more sensitive to what volatility does to premium.</p>
+
+        <h2>What would change the JEPQ answer</h2>
+        <p>Start with the yield. Set it to 9% — a quiet-market year — and then to 6%, which is where a low-volatility regime with a weaker Nasdaq would leave it. A plan that needs 13.47% every year for twenty years is a plan built on the best year the fund has had.</p>
+        <p>Then set price growth to 0% and to 7%. At 0% you are assuming the overlay consumes all the index's appreciation, which is pessimistic but not absurd for a fund that pays out everything. At 7% you are assuming it captures most of a strong equity market, which contradicts the strategy.</p>
+        <p>The tax field deserves the same treatment. At 22% the after-tax income is about four fifths of the gross; at 15% — if your situation puts the distribution in the qualified bucket, which is not the norm — it is about seven eighths. That difference compounds to a large amount over twenty years.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 15, 2026 that will be different by the time you read them, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">JEPQ dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in JEPQ pay a month?</summary>
+          <div class="a"><p>At the 13.47% trailing yield of Dec 14, 2026, $10,000 pays about $1,347 a year before tax — roughly $112 a month, or about $88 a month after a 22% tax rate. The actual monthly payment moves with option premium: recent months ranged from about $0.47 to $0.70 per share.</p></div>
+        </details>
+        <details>
+          <summary>Why is JEPQ's yield higher than JEPI's?</summary>
+          <div class="a"><p>JEPQ writes options on the Nasdaq-100, which is more volatile than the S&amp;P 500, so the premium it collects is larger. It also has a higher beta (0.85 versus 0.52), which means bigger swings in both the distribution and the share price.</p></div>
+        </details>
+        <details>
+          <summary>Does JEPQ grow its dividend?</summary>
+          <div class="a"><p>Not in the way a dividend-growth fund does. The distribution is option premium plus the portfolio's dividends, so it rises in volatile markets and falls in calm ones. The +17.2% year-over-year figure for 2026 reflects a strong premium year, not a policy of annual increases.</p></div>
+        </details>
+        <details>
+          <summary>Can I live off a 13.47% distribution?</summary>
+          <div class="a"><p>You can spend it, but you should plan for it to fall. The distribution is a trailing figure; in a calm market the same fund might distribute 8-10%. Model the plan at 9% and see whether it still covers your spending before relying on the 13.47% number.</p></div>
+        </details>
+        <details>
+          <summary>How is JEPQ taxed?</summary>
+          <div class="a"><p>For US taxpayers, most of JEPQ's distribution has been ordinary income taxed at marginal rates, with some short-term gains — the preset uses 22%. Non-US investors typically face 30% US withholding unless a treaty lowers it, then their own country's tax on top.</p></div>
+        </details>
+        <details>
+          <summary>What is the difference between JEPQ and QYLD?</summary>
+          <div class="a"><p>Both write Nasdaq-100 calls and pay monthly, but JEPQ is actively managed with a partial overlay (so it keeps more upside) and QYLD writes at-the-money index calls on the whole portfolio (so it caps more upside and yields slightly less today). QYLD's 12.81% is the older, more mechanical version of the same trade.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="./">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>Run any yield, growth rate or horizon — the general-purpose snowball calculator.</p>
+          <p class="small"><span class="arrow">→</span> Open the snowball calculator</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Work backwards from the income you want to the capital it takes.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost">
+          <h3>Yield on Cost</h3>
+          <p>See what today's dividend is worth against the price you paid for it.</p>
+          <p class="small"><span class="arrow">→</span> Check your YoC</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq", "slug": "jepq-dividend-calculator", "yieldPct": 13.47, "divGrowthPct": 2, "priceGrowthPct": 4, "taxPct": 22, "price": 52.24, "perShare": 7.04, "paymentsPerYear": 12, "frequency": "Monthly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>

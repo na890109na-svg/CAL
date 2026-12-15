@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPYD Dividend Calculator — 4.4% Yield and DRIP | DiviCalc</title>
+<meta name="description" content="Free SPYD dividend calculator: an equal-weight high-dividend S&P 500 fund yielding 4.36%, quarterly, with DRIP, growth and tax modelled over time.">
+<link rel="canonical" href="https://webcalchub.com/spyd-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="SPYD Dividend Calculator — 4.4% Yield and DRIP | DiviCalc">
+<meta property="og:description" content="Free SPYD dividend calculator: an equal-weight high-dividend S&P 500 fund yielding 4.36%, quarterly, with DRIP, growth and tax modelled over time.">
+<meta property="og:url" content="https://webcalchub.com/spyd-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPYD dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free SPYD dividend calculator: an equal-weight high-dividend S&P 500 fund yielding 4.36%, quarterly, with DRIP, growth and tax modelled over time.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SPYD Dividend Calculator",
+      "url": "https://webcalchub.com/spyd-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free SPYD dividend calculator: an equal-weight high-dividend S&P 500 fund yielding 4.36%, quarterly, with DRIP, growth and tax modelled over time."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SPYD dividend calculator",
+          "item": "https://webcalchub.com/spyd-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in SPYD pay a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 4.36% trailing yield of Dec 14, 2026 and a $47.24 share price, $10,000 buys about 212 shares and pays roughly $436 a year before tax — about $371 after a 15% rate, or around $93 a quarter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is SPYD different from SCHD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SPYD holds the 80 highest-yielding S&P 500 stocks in equal weights, which means more utilities, REITs and financials and a higher yield. SCHD screens for dividend quality and growth as well as yield, holds about a hundred stocks and yields less. SPYD pays more now; SCHD's payout tends to grow faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does equal weighting mean for SPYD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each of the 80 holdings starts at the same 1.25% weight and the fund rebalances back to that, so no single mega-cap dominates. It spreads concentration across the 80 names, but it does not spread it across sectors — the highest-yielding sectors dominate the fund by construction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SPYD pay monthly or quarterly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly, usually with ex-dates in March, June, September and December. The per-payment amounts vary because the fund's holdings pay on different schedules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SPYD's 4.36% yield sustainable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The fund's 68.7% aggregate payout ratio suggests the dividends it collects are broadly covered by earnings, but a yield-selected index can hold a company through a dividend cut. Treat the yield as current, not guaranteed, and stress-test the projection at a lower one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is SPYD taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, most SPYD distributions are qualified dividends taxed at 0%, 15% or 20% — the preset uses 15%. Distributions from the fund's REIT holdings can be ordinary income instead. Non-US investors usually face 15% US withholding with a treaty or 30% without."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">SPYD dividend calculator</span>
+      <h1>SPYD dividend calculator: equal-weight high yield, projected</h1>
+      <p class="lede">SPYD takes the 80 highest-yielding S&amp;P 500 stocks and weights them equally — 4.36% yield for 0.07% a year. See what that income builds into with dividends reinvested.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>4.36% trailing yield</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Quarterly distributions</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Equal-weight 80 stocks</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="SPYD snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$47.24</span><span class="s-note">close Dec 14, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$2.06</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">4.36%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
+          <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$7.7B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">Holdings</span><span class="s-value">80</span><span class="s-note">equal weight</span></div>
+      </div>
+      <p class="snap-source">Trailing figures from <a href="https://stockanalysis.com/etf/spyd/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence), checked Dec 15, 2026, and the issuer's own page. Yields move with price, so confirm the current figure before you act on it.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your SPYD plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">SPYD annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="4.36" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="15" step="0.05" value="4.36" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 4.36% trailing yield at $47.24 (Dec 14, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="4" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="4" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="4" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="4" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="15" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to SPYD preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in SPYD pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 14, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the share price and trailing payout above, and the tax rate in your plan. It is arithmetic, not a forecast — the price and the payout both move.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in SPYD</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">SPYD</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's dividend income divided by twelve, not a promise of twelve payments — SPYD pays quarterly.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+        <h2>What SPYD pays right now</h2>
+        <p>SPYD is the State Street SPDR Portfolio S&amp;P 500 High Dividend ETF. It holds the 80 highest-yielding members of the S&amp;P 500 in equal weights, rebalances back to equal, and charges 0.07% a year. Equal weighting is the distinguishing feature: it stops the biggest companies from dominating the yield, and it tilts the fund toward mid-sized utilities, REITs, energy and financials.</p>
+        <p>The trailing twelve months paid <strong>$2.06</strong> against a <strong>$47.24</strong> price on Dec 14, 2026 — a <strong>4.36%</strong> yield, quarterly. On $10,000 that is about $436 a year before tax, roughly $371 after a 15% rate, or about $93 a quarter.</p>
+        <p>The yield sits between SCHD (3.14%) and the monthly covered-call funds. What you get for the extra yield over SCHD is a more concentrated sector bet and slower dividend growth; what you give up is the dividend-quality screen that keeps weaker payers out.</p>
+
+        <h2>How the SPYD preset is built</h2>
+        <p>The preset uses 4% dividend growth and 4% price growth — lower than SCHD's on both counts, because a screen that selects on yield alone tends to capture mature, slower-growing businesses and the sectors that dominate at any moment. Tax is 15%, the qualified-dividend rate SPYD's distributions normally receive.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dividend yield</td><td>4.36%</td><td>Trailing 12-month payout ÷ share price on Dec 14, 2026</td></tr>
+              <tr><td>Dividend growth</td><td>4% a year</td><td>4% — the trailing year grew 5.4%; the high-yield screen means less growth than a quality-screen fund</td></tr>
+              <tr><td>Share price growth</td><td>4% a year</td><td>4% — value- and sector-tilted holdings, so a lower total-return assumption than the broad market</td></tr>
+              <tr><td>Dividend tax</td><td>15%</td><td>15% — qualified dividends for US taxpayers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Three of those four are assumptions, and they are the reason a projection is a range rather than a number. The yield is the only input taken directly from the market; the other three are yours to argue with, and every field in the calculator above can be changed.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset's yield, dividend growth, price growth and tax:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax dividend income that was used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>The 4.36% starting yield does most of the early work here, but the 4% dividend growth is what keeps the income line rising in the later years. Drop the growth assumption to 2% and see how much flatter the last decade looks.</p>
+        <p>Every figure in that list is computed by the calculator above with the preset inputs, so pressing <em>Reset to SPYD preset</em> reproduces them exactly. Change one input and the prose follows the calculator, which is the point of putting the numbers in the model rather than typing them into the text.</p>
+
+        <h2>The bet behind an equal-weight high-yield fund</h2>
+        <p>Selecting on yield alone selects for whatever is cheap and paying out today. Sometimes that is a durable utility or REIT trading below its history; sometimes it is a company whose price has fallen because the dividend is about to be cut. Equal weighting spreads that risk across 80 names but does not remove it, which is why SPYD's sector mix matters more than its yield.</p>
+        <p>The equal-weight structure also creates a rebalancing effect: winners are trimmed and laggards topped up every time the index rebalances. That has historically added a little to returns in choppy markets and hurt in strong momentum years, and it is a different engine from dividend growth.</p>
+        <p>Compared directly with SCHD, SPYD usually shows a higher yield, a lower price-to-earnings ratio, more utilities and REITs, and a lower dividend-growth rate. Which is better depends on whether you are buying the income or the growth of the income — and the calculator's two growth fields are exactly where you answer that question for yourself.</p>
+
+        <h2>What would change the SPYD answer</h2>
+        <p>Sector concentration is the risk the calculator cannot show. If utilities and REITs fall out of favour together — usually when rates rise — the price assumption of 4% can be wrong for several years at once while the dividend keeps being paid. Model 0% price growth to see the income-only case.</p>
+        <p>Dividend growth deserves the same treatment. A yield-selected index can hold a company right through a cut, and a cut hits the income line directly. Set growth to 2% to approximate a fund whose payouts stall, and check whether the plan still meets your goal.</p>
+        <p>Finally, compare the same contributions here and in SCHD at the same price-growth assumption. The difference in final value is almost entirely the difference in yield and dividend growth, which makes the choice between them unusually easy to reason about.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 15, 2026 that will be different by the time you read them, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">SPYD dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in SPYD pay a year?</summary>
+          <div class="a"><p>At the 4.36% trailing yield of Dec 14, 2026 and a $47.24 share price, $10,000 buys about 212 shares and pays roughly $436 a year before tax — about $371 after a 15% rate, or around $93 a quarter.</p></div>
+        </details>
+        <details>
+          <summary>How is SPYD different from SCHD?</summary>
+          <div class="a"><p>SPYD holds the 80 highest-yielding S&amp;P 500 stocks in equal weights, which means more utilities, REITs and financials and a higher yield. SCHD screens for dividend quality and growth as well as yield, holds about a hundred stocks and yields less. SPYD pays more now; SCHD's payout tends to grow faster.</p></div>
+        </details>
+        <details>
+          <summary>What does equal weighting mean for SPYD?</summary>
+          <div class="a"><p>Each of the 80 holdings starts at the same 1.25% weight and the fund rebalances back to that, so no single mega-cap dominates. It spreads concentration across the 80 names, but it does not spread it across sectors — the highest-yielding sectors dominate the fund by construction.</p></div>
+        </details>
+        <details>
+          <summary>Does SPYD pay monthly or quarterly?</summary>
+          <div class="a"><p>Quarterly, usually with ex-dates in March, June, September and December. The per-payment amounts vary because the fund's holdings pay on different schedules.</p></div>
+        </details>
+        <details>
+          <summary>Is SPYD's 4.36% yield sustainable?</summary>
+          <div class="a"><p>The fund's 68.7% aggregate payout ratio suggests the dividends it collects are broadly covered by earnings, but a yield-selected index can hold a company through a dividend cut. Treat the yield as current, not guaranteed, and stress-test the projection at a lower one.</p></div>
+        </details>
+        <details>
+          <summary>How is SPYD taxed?</summary>
+          <div class="a"><p>For US taxpayers, most SPYD distributions are qualified dividends taxed at 0%, 15% or 20% — the preset uses 15%. Distributions from the fund's REIT holdings can be ordinary income instead. Non-US investors usually face 15% US withholding with a treaty or 30% without.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="./">
+          <h3>Dividend Snowball &amp; SCHD</h3>
+          <p>Run any yield, growth rate or horizon — the general-purpose snowball calculator.</p>
+          <p class="small"><span class="arrow">→</span> Open the snowball calculator</p>
+        </a>
+        <a class="rel-card" href="monthly-dividend-goal">
+          <h3>Monthly Dividend Goal</h3>
+          <p>Work backwards from the income you want to the capital it takes.</p>
+          <p class="small"><span class="arrow">→</span> Calculate your goal</p>
+        </a>
+        <a class="rel-card" href="yield-on-cost">
+          <h3>Yield on Cost</h3>
+          <p>See what today's dividend is worth against the price you paid for it.</p>
+          <p class="small"><span class="arrow">→</span> Check your YoC</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "SPYD", "key": "spyd", "slug": "spyd-dividend-calculator", "yieldPct": 4.36, "divGrowthPct": 4, "priceGrowthPct": 4, "taxPct": 15, "price": 47.24, "perShare": 2.06, "paymentsPerYear": 4, "frequency": "Quarterly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>
