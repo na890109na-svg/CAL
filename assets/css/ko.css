@@ -1,0 +1,84 @@
+/* ==========================================================================
+   DiviCalc — /ko/ layer
+   Korean typography on top of the shared design system (style.css), plus the
+   payout cards that only the Korean pages use.
+   Inter stays first in the stack so figures keep the site's look; Hangul
+   falls through to the OS Korean face (Pretendard if installed, then
+   Apple SD Gothic Neo / Noto Sans KR / Malgun Gothic).
+   ========================================================================== */
+
+html[lang="ko"] {
+  --font: "Inter", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+          "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
+}
+
+html[lang="ko"] body { line-height: 1.68; }
+html[lang="ko"] h1 { line-height: 1.32; letter-spacing: -0.022em; }
+html[lang="ko"] h2 { line-height: 1.4; letter-spacing: -0.015em; }
+html[lang="ko"] h3 { line-height: 1.45; letter-spacing: -0.01em; }
+
+/* Korean breaks between 어절, not inside them. */
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3,
+html[lang="ko"] .article p,
+html[lang="ko"] .article li,
+html[lang="ko"] .faq .a p,
+html[lang="ko"] .lede,
+html[lang="ko"] .callout p,
+html[lang="ko"] .rel-card p,
+html[lang="ko"] .tick-name {
+  word-break: keep-all;
+}
+
+html[lang="ko"] .brand small { letter-spacing: 0.06em; }
+html[lang="ko"] .tick-meta { font-size: 0.78rem; }
+html[lang="ko"] .hint { word-break: keep-all; }
+
+/* ------------------------------------------------------------ 실수령액 카드 */
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+.pay-card { border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.pay-card.hl { border-color: var(--emerald-line); background: linear-gradient(180deg, #f4fdf8, #fff 60%); }
+
+.pay-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin: 0 0 4px; color: var(--muted); font-size: 0.86rem;
+}
+.pay-head strong { color: var(--navy); font-size: 1.06rem; letter-spacing: -0.01em; }
+.pay-head .tag { flex: none; }
+
+.pay-hero {
+  font-size: 1.72rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--emerald-dark); line-height: 1.25; margin: 2px 0 2px;
+}
+.pay-hero small { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+.pay-rows { margin: 12px 0 0; padding: 0; }
+.pay-rows > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-top: 1px dashed var(--line);
+  font-size: 0.88rem; color: var(--muted);
+}
+.pay-rows > div:first-child { border-top: none; }
+.pay-rows b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.pay-rows b.hl { color: var(--emerald-dark); }
+
+/* 연도별 표의 원화 숫자는 폭이 일정해야 읽힌다. */
+html[lang="ko"] .data-table td, html[lang="ko"] .data-table th { font-variant-numeric: tabular-nums; }
+
+/* 계산기 입력칸의 원화 접두·접미 표기 */
+html[lang="ko"] .input-shell .affix { font-weight: 700; color: var(--navy-600); }
+
+/* 상단 언어 전환 스타일은 style.css에 있다 (영문 페이지도 같은 클래스를 쓴다). */
+
+@media (max-width: 860px) {
+  .pay-grid { grid-template-columns: 1fr; padding: 14px; }
+  .pay-hero { font-size: 1.55rem; }
+}

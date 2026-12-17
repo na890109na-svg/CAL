@@ -605,8 +605,30 @@ input[type="range"]::-moz-range-thumb {
   .hero h1 { font-size: 1.9rem; }
 }
 
+/* --------------------------------------------------------------------------
+   Language switch (EN | 한국어) — shared by the English and Korean pages
+   -------------------------------------------------------------------------- */
+.lang-switch {
+  display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none;
+}
+.lang-switch a,
+.lang-switch span.on {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 11px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: none;
+  white-space: nowrap;
+}
+.lang-switch a:hover { border-color: var(--emerald); color: var(--emerald-dark); text-decoration: none; }
+.lang-switch span.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.lang-switch + .site-nav { margin-left: 8px; }
+
+@media (max-width: 860px) {
+  .lang-switch { gap: 4px; }
+  .lang-switch a, .lang-switch span.on { height: 28px; padding: 0 9px; font-size: 0.76rem; }
+}
+
 @media print {
-  .site-header, .site-footer, .ad-slot, .chart-toolbar, .presets { display: none; }
+  .site-header, .site-footer, .ad-slot, .chart-toolbar, .presets, .lang-switch { display: none; }
   body { background: #fff; }
   .card { box-shadow: none; }
 }
