@@ -113,15 +113,33 @@ shares_needed = shares × (average − target) ÷ (target − current_price)
         <p>Cost basis excludes commissions, FX conversion costs and taxes. Share counts can be fractional; results are rounded only for display.</p>
 
         <h3>4. Yield on cost</h3>
-        <div class="formula">
-current_yield = dps ÷ current_price × 100
-yield_on_cost = dps ÷ average_cost × 100
-dps(n)        = dps × (1 + growth)^n
-yoc(n)        = dps(n) ÷ average_cost × 100
-total_divs(n) = dps × (1 + growth) × ((1 + growth)^n − 1) ÷ growth
-(if growth = 0: total_divs(n) = dps × n)
+        <div class="math-card">
+          <div class="math-part">
+            <p class="math-part-label">Today</p>
+            <div class="math-line"><span class="m-name">Current yield</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS</span><span class="m-den">P<sub>0</sub></span></span><span class="m-op">×</span><span>100</span></div>
+            <div class="math-line"><span class="m-name">Yield on cost</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS</span><span class="m-den">C</span></span><span class="m-op">×</span><span>100</span></div>
+          </div>
+          <div class="math-part">
+            <p class="math-part-label">After n years, at growth g</p>
+            <div class="math-line"><span class="m-name">DPS<sub>n</sub></span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span>(1 + <span class="m-var">g</span>)<sup><span class="m-var">n</span></sup></span></div>
+            <div class="math-line"><span class="m-name">Yield on cost</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS<sub>n</sub></span><span class="m-den">C</span></span><span class="m-op">×</span><span>100</span></div>
+          </div>
+          <div class="math-part">
+            <p class="math-part-label">Total dividends, Year 1 to Year n, per share</p>
+            <div class="math-line"><span class="m-name">Total</span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span>(1 + <span class="m-var">g</span>)</span><span class="m-op">×</span><span class="m-frac"><span class="m-num">(1 + <span class="m-var">g</span>)<sup><span class="m-var">n</span></sup> − 1</span><span class="m-den"><span class="m-var">g</span></span></span></div>
+            <div class="math-line"><span class="m-name">Total at <span class="m-var">g</span> = 0</span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span class="m-var">n</span></div>
+            <p class="m-note">Year 1 pays DPS × (1 + g) — the grown dividend, not today's DPS — so the sum runs from Year 1 to Year n.</p>
+          </div>
+          <dl class="math-legend">
+            <div><dt>DPS</dt><dd>current annual dividend per share</dd></div>
+            <div><dt>DPS<sub>n</sub></dt><dd>dividend per share in year n</dd></div>
+            <div><dt>P<sub>0</sub></dt><dd>current share price</dd></div>
+            <div><dt>C</dt><dd>your average cost per share</dd></div>
+            <div><dt>g</dt><dd>annual dividend growth (0.06 = 6%)</dd></div>
+            <div><dt>n</dt><dd>years held</dd></div>
+          </dl>
         </div>
-        <p><code>total_divs(n)</code> sums the payments for Year 1 through Year n as shown in the year-by-year table, where Year 1 is <code>dps × (1 + growth)</code> rather than today's <code>dps</code>. The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
+        <p><code>DPS<sub>n</sub></code> and <code>Total</code> are the two formulas the calculator runs: the dividend per share in year n, and the sum of the Year 1 to Year n payments shown in the year-by-year table, where Year 1 pays <code>DPS × (1 + g)</code> rather than today's <code>DPS</code> (that is the extra (1 + g) in the total). At <code>g = 0</code> the closed form has a zero denominator, so the calculator simply adds <code>DPS × n</code>. The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
 
         <h2>What the numbers are not</h2>
         <p>Every output is a hypothetical projection produced from the inputs you supply. It is not a forecast of any fund, stock or market, and it is not a promise of future income. Where a page names a fund — SCHD, JEPI, VOO, Realty Income — the preset fills in that fund's latest price and trailing distribution from the data file above, plus illustrative long-run growth assumptions, so you do not have to type them. Even the market figures are a last close rather than a live quote and go out of date as soon as prices move, and none of it is a recommendation to buy or sell anything.</p>

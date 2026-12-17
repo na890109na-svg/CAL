@@ -71,7 +71,7 @@
         <p>Prices, trailing twelve-month distributions and currency rates are pulled from the public Yahoo Finance chart endpoint by <code>tools/update_market_data.py</code> and written to a single JSON file that every page reads on load. Values are range-checked, and a quote that fails a check keeps the previous value rather than showing a wrong one. Cross-checks are made against issuer disclosures and stockanalysis.com. All of it can be delayed by a day, stale over a holiday, or simply wrong at the source. Yield figures move every day as the price moves.</p>
 
         <h2>4. Tax rates are general, not personal</h2>
-        <p>The site applies a single flat rate to distributions. For Korean residents that default is 15.4% (14% income tax plus 1.4% local income tax, with the 15% US withholding credited); for Japanese residents it is 28.285% in a taxable account (10% US withholding plus Japan's 20.315% on the remaining 90%) or 10% under the new NISA growth quota. Real liabilities depend on your account type, residence, other income, filing choices, surtaxes and social-insurance interactions — none of which the model knows about. Confirm with a qualified professional before acting.</p>
+        <p>The site applies a single flat rate to distributions. For Korean residents that default is 15.4% (14% income tax plus 1.4% local income tax, with the 15% US withholding credited); for Japanese residents it is 28.284% in a taxable account (10% US withholding plus Japan's 20.315% on the remaining 90%) or 10% under the new NISA growth quota. Real liabilities depend on your account type, residence, other income, filing choices, surtaxes and social-insurance interactions — none of which the model knows about. Confirm with a qualified professional before acting.</p>
 
         <h2>5. Currency</h2>
         <p>The calculators convert at a single rate for the day the rate was fetched. A Korean or Japanese investor holding US assets carries currency risk on top of market risk: a stronger won or yen reduces the local-currency value of the same dollar distribution. The model does not simulate future exchange-rate paths.</p>
@@ -86,7 +86,7 @@
         <div lang="ja">
         <p>当サイトの計算結果は、入力した前提（利回り・分配金の成長率・株価の上昇率・税率・為替・期間）から計算した仮定の数値です。特定の商品の推奨や売買の勧誘ではなく、将来の運用成果を予測するものでもありません。入力が変われば結果も変わります。</p>
         <p>株価・分配金・為替は公開データ（Yahoo Finance、運用会社の公告、stockanalysis.com）を基に毎日更新していますが、遅延・欠損・誤りがあり得ます。利回りは株価の変動で毎日変わります。</p>
-        <p>税金は単一の率で計算しています。日本居住者の場合、特定口座（源泉徴収あり）は米国10%＋日本20.315%（米国源泉後の90%に対して）で実効28.285%、新NISA（成長投資枠）は米国10%のみです。実際の税負担は口座区分・他の所得・申告方法などで変わるため、納税前に税理士または証券会社の案内でご確認ください。為替変動による円換算額の増減も、この計算機は織り込んでいません。</p>
+        <p>税金は単一の率で計算しています。日本居住者の場合、特定口座（源泉徴収あり）は米国10%＋日本20.315%（米国源泉後の90%に対して）で実効28.284%、新NISA（成長投資枠）は米国10%のみです。実際の税負担は口座区分・他の所得・申告方法などで変わるため、納税前に税理士または証券会社の案内でご確認ください。為替変動による円換算額の増減も、この計算機は織り込んでいません。</p>
         <p>分配金は利息ではありません。減配・無配・元本の払い戻し（タコ足配当）があり得ますし、カバードコール型は上昇余地を放棄し、リートやBDCは金利と信用環境に敏感です。過去の分配実績は将来の支払いを保証しません。本サイトの利用によって生じたいかなる損害についても、運営者は責任を負いません。</p>
         </div>
 

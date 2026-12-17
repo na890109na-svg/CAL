@@ -10,7 +10,7 @@ Serves the site, loads all 11 Japanese pages in headless Chromium and asserts:
   * zero console errors and zero HTTP >= 400 on every page
   * the calculator renders 円 results, the chart and the 20-row table
   * the 100万円 / 1,000万円 cards match the same model in Python
-  * the three tax presets (新NISA 10% / 特定口座 28.285% / 税引前 0%) change the numbers
+  * the three tax presets (新NISA 10% / 特定口座 28.284% / 税引前 0%) change the numbers
   * the ドル円 rate comes from market-data.json and moves shares, not the yen payout
   * the DRIP switch, the money inputs and the reset button work
   * the hub presets work and the comparison table has ten rows
@@ -152,11 +152,11 @@ def main():
                       page.inner_text("#p100-net"))
 
                 # 特定口座に戻す
-                page.click('[data-tax="28.285"]')
+                page.click('[data-tax="28.284"]')
                 page.wait_for_timeout(300)
                 check(f"{label}: 特定口座に戻ると元の手取り", page.inner_text("#out-divs") == before,
                       page.inner_text("#out-divs"))
-                check(f"{label}: 28.285 が入力欄に反映", page.input_value("#in-tax") == "28.285", page.input_value("#in-tax"))
+                check(f"{label}: 28.284 が入力欄に反映", page.input_value("#in-tax") == "28.284", page.input_value("#in-tax"))
 
                 # 為替: 株数は減り、円の分配金は変わらない
                 sh_before = page.inner_text("#p100-shares")
@@ -190,7 +190,7 @@ def main():
                 check(f"{label}: 初期値に戻る", page.inner_text("#out-final") == final, page.inner_text("#out-final"))
                 check(f"{label}: 戻した初期値は100万円", page.input_value("#in-initial") == "1,000,000",
                       page.input_value("#in-initial"))
-                check(f"{label}: 税率も28.285に戻る", page.input_value("#in-tax") == "28.285", page.input_value("#in-tax"))
+                check(f"{label}: 税率も28.284に戻る", page.input_value("#in-tax") == "28.284", page.input_value("#in-tax"))
             else:
                 jepi = next(x for x in K.TICKERS if x["ticker"] == "JEPI")
                 jepi_yield = live(jepi)["yield_raw"]

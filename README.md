@@ -142,7 +142,7 @@ python3 tools/build_ja.py      # writes ja/index.html + ja/<slug>.html, patches 
 - `assets/js/ja-core.js` — 円 formatting (1,234,567円, 万円/億円), the ドル円 rate,
   and the 100万円 / 1,000万円 payout math.
 - `assets/js/ja-calc.js` — one controller for the hub and the ticker pages, with
-  the three Japanese tax presets: 新NISA (10% US only) / 特定口座 (28.285% =
+  the three Japanese tax presets: 新NISA (10% US only) / 特定口座 (28.284% =
   10% + 20.315% × 0.9) / 税引前 (0%).
 - `assets/css/ja.css` — Japanese typography (Hiragino/Noto Sans JP/Yu Gothic
   fallback) plus the payout cards and the tax-preset selector.

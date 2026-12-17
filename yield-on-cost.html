@@ -263,19 +263,31 @@
         <p>That gap is the whole point. Current yield is a snapshot of the market and identical for every holder. Yield on cost is a record of a decision, and it rises over time whenever the dividend per share grows faster than nothing at all — no additional purchases required, no action taken.</p>
 
         <h2>The formulas</h2>
-        <div class="formula">
-<span class="c">// today</span>
-<span class="k">current_yield</span> = dividend_per_share ÷ current_price × 100
-<span class="k">yield_on_cost</span> = dividend_per_share ÷ average_cost × 100
-
-<span class="c">// in n years, growing the dividend at g</span>
-<span class="k">dps_n</span>          = dividend_per_share × (1 + g)^n
-<span class="k">yoc_n</span>          = dps_n ÷ average_cost × 100
-
-<span class="c">// dividends collected over n years (Year 1 to Year n), per share</span>
-<span class="k">total</span>          = dps × (1 + g) × ((1 + g)^n − 1) ÷ g
-<span class="c">// at g = 0 the sum is simply dps × n (no division by zero)</span>
-<span class="k">total</span>          = dps × n
+        <div class="math-card">
+          <div class="math-part">
+            <p class="math-part-label">Today</p>
+            <div class="math-line"><span class="m-name">Current yield</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS</span><span class="m-den">P<sub>0</sub></span></span><span class="m-op">×</span><span>100</span></div>
+            <div class="math-line"><span class="m-name">Yield on cost</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS</span><span class="m-den">C</span></span><span class="m-op">×</span><span>100</span></div>
+          </div>
+          <div class="math-part">
+            <p class="math-part-label">After n years, with the dividend growing at g</p>
+            <div class="math-line"><span class="m-name">DPS<sub>n</sub></span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span>(1 + <span class="m-var">g</span>)<sup><span class="m-var">n</span></sup></span></div>
+            <div class="math-line"><span class="m-name">Yield on cost</span><span class="m-op">=</span><span class="m-frac"><span class="m-num">DPS<sub>n</sub></span><span class="m-den">C</span></span><span class="m-op">×</span><span>100</span></div>
+          </div>
+          <div class="math-part">
+            <p class="math-part-label">Dividends collected, Year 1 to Year n, per share</p>
+            <div class="math-line"><span class="m-name">Total</span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span>(1 + <span class="m-var">g</span>)</span><span class="m-op">×</span><span class="m-frac"><span class="m-num">(1 + <span class="m-var">g</span>)<sup><span class="m-var">n</span></sup> − 1</span><span class="m-den"><span class="m-var">g</span></span></span></div>
+            <div class="math-line"><span class="m-name">Total at <span class="m-var">g</span> = 0</span><span class="m-op">=</span><span class="m-var">DPS</span><span class="m-op">×</span><span class="m-var">n</span></div>
+            <p class="m-note">Year 1 pays DPS × (1 + g) — the first grown dividend, not today's DPS — so the sum runs from Year 1 to Year n.</p>
+          </div>
+          <dl class="math-legend">
+            <div><dt>DPS</dt><dd>current annual dividend per share</dd></div>
+            <div><dt>DPS<sub>n</sub></dt><dd>dividend per share in year n</dd></div>
+            <div><dt>P<sub>0</sub></dt><dd>current share price</dd></div>
+            <div><dt>C</dt><dd>your average cost per share</dd></div>
+            <div><dt>g</dt><dd>annual dividend growth (0.06 = 6%)</dd></div>
+            <div><dt>n</dt><dd>years held</dd></div>
+          </dl>
         </div>
         <p>Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $27.94 per share, more than half of a $50 purchase price. The sum adds up the Year 1 to Year n payments shown in the table — starting from the grown $2.12, not today's $2.00 — which is why the formula carries the extra (1 + g). A flat dividend (0% growth) is the one case the closed form cannot express, so the calculator adds $2.00 a year instead: $20.00 per share over ten years.</p>
 

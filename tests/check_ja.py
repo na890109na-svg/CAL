@@ -12,7 +12,7 @@ Checks, for every ja/*.html:
   * every internal link / asset resolves on disk (including /terms, /disclaimer)
   * AdSense snippet with pub-7157750369380683
   * no visible .ad-slot placeholder
-  * the Japanese tax model (28.285% / 新NISA) is on every calculator page
+  * the Japanese tax model (28.284% / 新NISA) is on every calculator page
   * no 「株式数比例配分方式」 guidance on a US-listed ETF page (that receipt
     method is a domestic-stock rule and does not apply to 外国上場株)
   * at least 1,200 Japanese characters of prose in the article body
@@ -162,7 +162,7 @@ def check_page(path):
         fail(name, f"{faqs} visible FAQ items")
 
     if slug:
-        for needle in ("28.285", "新NISA", "20.315"):
+        for needle in ("28.284", "新NISA", "20.315"):
             if needle not in html:
                 fail(name, f"missing tax explainer: {needle}")
         if any(stale in html for stale in (

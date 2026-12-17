@@ -9,7 +9,7 @@
      * inputs and results are in 円 (JPY)
      * a ドル円レート field converts today's price/payout into 円
      * the payout cards show 100万円 and 1,000万円 positions
-     * three tax presets: 新NISA 10% / 特定口座 28.285% / 税引前 0%
+     * three tax presets: 新NISA 10% / 特定口座 28.284% / 税引前 0%
    ========================================================================== */
 (function () {
   "use strict";
@@ -138,7 +138,7 @@
       return "新NISA（成長投資枠）: 日本国内の税金は0%、米国の源泉徴収10%だけが引かれます。";
     }
     if (Math.abs(taxPct - J.TAX_SPECIFIC) < 0.001) {
-      return "特定口座（源泉徴収あり）: 米国10%＋日本の20.315%（米国源泉後の90%に対して）＝実効28.285%。申告は原則不要です。";
+      return "特定口座（源泉徴収あり）: 米国10%＋日本の20.315%（米国源泉後の90%に対して）＝実効" + J.fmtPct(J.TAX_SPECIFIC, 3) + "%。申告は原則不要です。";
     }
     if (Math.abs(taxPct) < 0.001) {
       return "税引前: 税金を一切引かない金額です。実際の手取りはここから10〜28.3%減ります。";

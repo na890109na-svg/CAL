@@ -407,6 +407,86 @@ input[type="range"]::-moz-range-thumb {
 .formula .c { color: #7f9ab3; }
 .formula .k { color: #7fe0b0; }
 
+/* Math blocks — fractions, exponents and variable names rendered with plain
+   HTML and CSS (no MathML, no external script), used on the yield-on-cost page
+   and in the formulas section of the about page. */
+.math-card {
+  background: #fbfdfc;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--emerald);
+  border-radius: var(--radius);
+  padding: 16px 20px 14px;
+  margin: 0 0 18px;
+}
+.math-part + .math-part {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+}
+.math-part-label {
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+.math-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.math-line + .math-line { margin-top: 12px; }
+.math-line .m-name { flex: 0 0 auto; font-weight: 650; font-size: 0.95rem; }
+.m-var { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+.m-op { color: #8b9dab; }
+.m-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.2;
+  font-size: 0.98em;
+}
+.m-frac .m-num { padding: 0 6px 2px; }
+.m-frac .m-den {
+  padding: 3px 6px 0;
+  border-top: 1.6px solid currentColor;
+  white-space: nowrap;
+}
+.math-line sup { font-size: 0.7em; line-height: 0; vertical-align: 0.6em; }
+.m-note { margin: 10px 0 0; font-size: 0.84rem; color: var(--muted); }
+.math-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px 20px;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed var(--line-strong);
+}
+.math-legend div { display: flex; align-items: baseline; gap: 8px; }
+.math-legend dt {
+  flex: 0 0 auto;
+  min-width: 62px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--emerald-dark);
+}
+.math-legend dt sub { font-size: 0.72em; }
+.math-legend dd { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .math-card { padding: 14px 14px 12px; }
+  .math-line { gap: 3px 8px; font-size: 0.98rem; }
+  .math-legend { grid-template-columns: 1fr; }
+}
+
 .callout {
   border-left: 3px solid var(--emerald); background: var(--emerald-soft);
   padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -444,7 +524,7 @@ input[type="range"]::-moz-range-thumb {
 
 /* ------------------------------------------------ ticker hub (index) cards */
 
-.tick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+.tick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .tick-card {
   display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 14px 16px 15px; text-decoration: none; transition: all 0.15s;
