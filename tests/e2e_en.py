@@ -226,8 +226,29 @@ def main():
         check("HDV: 'monthly payouts since 2026' 삭제", "monthly payouts since 2026" not in hdv)
         check("HDV: 본문 월배당 서사 삭제", "has paid monthly since June 2026" not in hdv)
 
-        # ---------------------------------------- YOC: 성장률 0% 예외 처리
+        # ---------------------------------------- YOC: 표 Year 1~N 합계 · 단위 표기 · 0% 예외
         page.goto(f"{base}/yield-on-cost.html", wait_until="networkidle")
+        page.wait_for_timeout(250)
+        total = normalize(page.inner_text("#out-total-dps"))
+        check("yoc: 6% 성장률 누적 배당 = 표 Year 1~10 합 ($27.94)", total == "$27.94", total)
+        table_sum = page.eval_on_selector_all(
+            "#yoc-body tr",
+            "els => els.reduce((s, tr) => s + parseFloat(tr.children[1].innerText.replace(/[$,]/g, '')), 0)",
+        )
+        check("yoc: 표 배당 열 합계가 요약 총액과 일치 (반올림 오차 0.02 이내)",
+              abs(table_sum - 27.94) < 0.02, f"{table_sum:.2f}")
+        note = normalize(page.inner_text("#out-current-note"))
+        check("yoc: 초과분 = percentage points higher 표기",
+              note == "1.33 percentage points higher than current yield", note)
+        page.fill("#in-price", "30")
+        page.dispatch_event("#in-price", "input")
+        page.wait_for_timeout(200)
+        note = normalize(page.inner_text("#out-current-note"))
+        check("yoc: 부족분 = percentage points lower 표기",
+              note == "2.67 percentage points lower than current yield", note)
+        page.fill("#in-price", "75")
+        page.dispatch_event("#in-price", "input")
+        page.wait_for_timeout(200)
         page.fill("#in-growth", "0")
         page.dispatch_event("#in-growth", "input")
         page.wait_for_timeout(250)

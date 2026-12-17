@@ -125,8 +125,8 @@
     U.setText(
       "out-current-note",
       y.yocPremiumPct >= 0
-        ? C.fmtPct(y.yocPremiumPct, 2) + " more than current yield"
-        : C.fmtPct(Math.abs(y.yocPremiumPct), 2) + " less than current yield"
+        ? C.fmtNumber(y.yocPremiumPct, 2) + " percentage points higher than current yield"
+        : C.fmtNumber(Math.abs(y.yocPremiumPct), 2) + " percentage points lower than current yield"
     );
 
     U.setText("out-yoc5", C.fmtPct(y.yoc5Pct, 2));

@@ -424,15 +424,18 @@
       return byYear[Math.min(n, byYear.length - 1)];
     };
 
-    /* Total dividends per share over the holding period.
-       Closed form: dps × ((1 + g)^n − 1) ÷ g, which is undefined at g = 0,
-       so a flat dividend is summed as dps × n instead. Same result as the
-       running sum, without the division by zero. */
+    /* Total dividends per share over the holding period — the same sum as the
+       year-by-year table, which starts at Year 1 (dps × (1 + g)) and runs to
+       Year n (dps × (1 + g)^n):
+         dps × (1 + g) + … + dps × (1 + g)^n
+         = dps × (1 + g) × ((1 + g)^n − 1) ÷ g.
+       The closed form divides by g, so at g = 0 every year pays dps and the
+       sum is dps × n instead (no division by zero, no extra (1 + g) factor). */
     var totalDividendsPerShare;
     if (Math.abs(g) < 1e-9) {
       totalDividendsPerShare = dps * years;
     } else {
-      totalDividendsPerShare = (dps * (Math.pow(1 + g, years) - 1)) / g;
+      totalDividendsPerShare = (dps * (1 + g) * (Math.pow(1 + g, years) - 1)) / g;
     }
 
     var doublingYears = g > 0 ? Math.log(2) / Math.log(1 + g) : Infinity;

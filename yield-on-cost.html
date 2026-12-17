@@ -49,7 +49,7 @@
         {
           "@type": "Question",
           "name": "How is yield on cost different from current yield?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend grows or as the share price rises above your purchase price. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend per share grows — a change in the share price alone does not move it. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago." }
         },
         {
           "@type": "Question",
@@ -186,7 +186,7 @@
             <div class="stat">
               <div class="s-label">Current yield</div>
               <div class="s-value" id="out-current">2.67%</div>
-              <div class="s-note" id="out-current-note">1.33% more than current yield</div>
+              <div class="s-note" id="out-current-note">1.33 percentage points higher than current yield</div>
             </div>
             <div class="stat accent">
               <div class="s-label">YoC in 5 years</div>
@@ -212,7 +212,7 @@
             <ul class="milestone-list">
               <li><span class="m-label">Income today</span><span class="m-val" id="out-income-now">$200.00</span></li>
               <li><span class="m-label">Income at year <span id="out-income-year">10</span></span><span class="m-val" id="out-income-horizon">$358.17</span></li>
-              <li><span class="m-label">Dividends collected per share</span><span class="m-val" id="out-total-dps">$26.36</span></li>
+              <li><span class="m-label">Dividends collected per share</span><span class="m-val" id="out-total-dps">$27.94</span></li>
               <li><span class="m-label">Dividend doubles every</span><span class="m-val" id="out-doubling">11.9 years</span></li>
             </ul>
           </div>
@@ -253,7 +253,7 @@
           <tbody id="yoc-body"><tr><td>Year 1</td><td>$2.12</td><td>4.24%</td><td>2.83%</td><td>$212</td></tr><tr><td>Year 2</td><td>$2.25</td><td>4.49%</td><td>3.00%</td><td>$225</td></tr><tr><td>Year 3</td><td>$2.38</td><td>4.76%</td><td>3.18%</td><td>$238</td></tr><tr><td>Year 4</td><td>$2.52</td><td>5.05%</td><td>3.37%</td><td>$252</td></tr><tr><td>Year 5</td><td>$2.68</td><td>5.35%</td><td>3.57%</td><td>$268</td></tr><tr><td>Year 6</td><td>$2.84</td><td>5.67%</td><td>3.78%</td><td>$284</td></tr><tr><td>Year 7</td><td>$3.01</td><td>6.01%</td><td>4.01%</td><td>$301</td></tr><tr><td>Year 8</td><td>$3.19</td><td>6.38%</td><td>4.25%</td><td>$319</td></tr><tr><td>Year 9</td><td>$3.38</td><td>6.76%</td><td>4.51%</td><td>$338</td></tr><tr><td>Year 10</td><td>$3.58</td><td>7.16%</td><td>4.78%</td><td>$358</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note">The “yield on price” column assumes the share price stays at today's level while the dividend grows. If the price also rises, the yield on price stays closer to flat and the yield on cost keeps climbing.</p>
+      <p class="table-note">The “yield on price” column assumes the share price stays at today's level while the dividend grows. If the price also rises, the yield on price stays closer to flat; the yield on cost depends only on the dividend and what you paid, so it keeps climbing as the dividend grows.</p>
     </section>
 
     <section class="section">
@@ -272,12 +272,12 @@
 <span class="k">dps_n</span>          = dividend_per_share × (1 + g)^n
 <span class="k">yoc_n</span>          = dps_n ÷ average_cost × 100
 
-<span class="c">// dividends collected over n years, per share</span>
-<span class="k">total</span>          = dps × ((1 + g)^n − 1) ÷ g
+<span class="c">// dividends collected over n years (Year 1 to Year n), per share</span>
+<span class="k">total</span>          = dps × (1 + g) × ((1 + g)^n − 1) ÷ g
 <span class="c">// at g = 0 the sum is simply dps × n (no division by zero)</span>
 <span class="k">total</span>          = dps × n
         </div>
-        <p>The last line only matters if you keep the shares. Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $26.36 per share, more than half of a $50 purchase price. A flat dividend (0% growth) is the one case the closed form cannot express, so the calculator adds $2.00 a year instead: $20.00 per share over ten years.</p>
+        <p>Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $27.94 per share, more than half of a $50 purchase price. The sum adds up the Year 1 to Year n payments shown in the table — starting from the grown $2.12, not today's $2.00 — which is why the formula carries the extra (1 + g). A flat dividend (0% growth) is the one case the closed form cannot express, so the calculator adds $2.00 a year instead: $20.00 per share over ten years.</p>
 
         <h2>A worked example</h2>
         <p>You bought shares at an average cost of $50. The stock now trades at $75 and pays $2.00 a year, growing 6% annually:</p>
@@ -285,7 +285,7 @@
           <li>Current yield: $2.00 ÷ $75 = <strong id="ex-current">2.67%</strong>. That is what a new buyer gets today.</li>
           <li>Your yield on cost: $2.00 ÷ $50 = <strong id="ex-yoc">4.00%</strong>, half again as high because you paid two-thirds of the current price.</li>
           <li>In five years the dividend is about $2.68, so your YoC reaches <strong id="ex-yoc5">5.35%</strong>; in ten years it is about $3.58 and your YoC is <strong id="ex-yoc10">7.16%</strong>.</li>
-          <li>Across ten years you collect roughly <strong id="ex-total">$26.36</strong> of dividends per share, and your capital gain is <strong id="ex-gain">50.0%</strong>.</li>
+          <li>Across ten years you collect roughly <strong id="ex-total">$27.94</strong> of dividends per share, and your capital gain is <strong id="ex-gain">50.0%</strong>.</li>
         </ul>
         <p>Nothing in that list required a single decision after the purchase. The dividend grew because the company raised it, and the yield on cost rose as a mechanical consequence.</p>
 
@@ -312,7 +312,7 @@
         </details>
         <details>
           <summary>How is yield on cost different from current yield?</summary>
-          <div class="a"><p>Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend grows or as the share price rises above your purchase price. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago.</p></div>
+          <div class="a"><p>Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend per share grows — a change in the share price alone does not move it. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago.</p></div>
         </details>
         <details>
           <summary>Does a high yield on cost mean the investment did well?</summary>

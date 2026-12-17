@@ -118,10 +118,10 @@ current_yield = dps ÷ current_price × 100
 yield_on_cost = dps ÷ average_cost × 100
 dps(n)        = dps × (1 + growth)^n
 yoc(n)        = dps(n) ÷ average_cost × 100
-total_divs(n) = dps × ((1 + growth)^n − 1) ÷ growth
+total_divs(n) = dps × (1 + growth) × ((1 + growth)^n − 1) ÷ growth
 (if growth = 0: total_divs(n) = dps × n)
         </div>
-        <p>The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
+        <p><code>total_divs(n)</code> sums the payments for Year 1 through Year n as shown in the year-by-year table, where Year 1 is <code>dps × (1 + growth)</code> rather than today's <code>dps</code>. The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
 
         <h2>What the numbers are not</h2>
         <p>Every output is a hypothetical projection produced from the inputs you supply. It is not a forecast of any fund, stock or market, and it is not a promise of future income. Where a page names a fund — SCHD, JEPI, VOO, Realty Income — the preset fills in that fund's latest price and trailing distribution from the data file above, plus illustrative long-run growth assumptions, so you do not have to type them. Even the market figures are a last close rather than a live quote and go out of date as soon as prices move, and none of it is a recommendation to buy or sell anything.</p>

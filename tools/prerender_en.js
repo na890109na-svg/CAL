@@ -517,8 +517,8 @@ function yocPanel(html) {
   out["out-yoc-sub"] = "on a cost of " + C.fmtMoney(y.input.avgCost, 2) + " with a " + C.fmtMoney(y.input.dps, 2) + " dividend";
   out["out-current"] = C.fmtPct(y.currentYieldPct, 2);
   out["out-current-note"] = y.yocPremiumPct >= 0
-    ? C.fmtPct(y.yocPremiumPct, 2) + " more than current yield"
-    : C.fmtPct(Math.abs(y.yocPremiumPct), 2) + " less than current yield";
+    ? C.fmtNumber(y.yocPremiumPct, 2) + " percentage points higher than current yield"
+    : C.fmtNumber(Math.abs(y.yocPremiumPct), 2) + " percentage points lower than current yield";
   out["out-yoc5"] = C.fmtPct(y.yoc5Pct, 2);
   out["out-yoc5-note"] = "dividend per share " + C.fmtMoney(y.byYear[5].dps, 2);
   out["out-yoc10"] = C.fmtPct(y.yoc10Pct, 2);
