@@ -22,6 +22,7 @@ import re
 import socketserver
 import sys
 import threading
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -35,6 +36,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import ko_content as K  # noqa: E402
 
 results = []
+
+# 정적 HTML 에 미리 채워 두어야 하는 결과 칸 (e2e 마지막의 프리렌더 검사)
+STATIC_IDS = [
+    "out-final", "out-final-sub", "out-contrib", "out-divs", "out-divs-note",
+    "out-monthly", "out-annual-note", "out-drip-gain", "out-quick",
+    "p10m-monthly", "p10m-usd", "p10m-shares", "p1e-monthly", "ex-final", "snap-yield",
+]
 
 
 def load_market():
@@ -184,6 +192,38 @@ def main():
             # 언어 전환 버튼
             href = page.get_attribute(".lang-switch a", "href")
             check(f"{label}: EN 전환 링크", href in ("/", f"/{t['slug']}" if t else "/"), href)
+
+        # 정적 프리렌더 = JS 기본값 렌더 (시장 데이터를 끈 브라우저)
+        # 원본 HTML 의 결과 칸·연도별 표가 JS 가 기본값으로 그린 것과 같은지 본다.
+        # JS 를 실행하지 않는 크롤러에게 보이는 숫자가 곧 이 값이다.
+        static_ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
+        static_ctx.route("**/market-data.json", lambda route: route.abort())
+        spage = static_ctx.new_page()
+        for path, t in pages:
+            label = Path(path).name
+            raw = urllib.request.urlopen(f"{base}/{path}").read().decode("utf-8")
+            static = {
+                m.group("id"): m.group("inner")
+                for m in re.finditer(
+                    r'<(?P<tag>[a-z]+)[^>]*\bid="(?P<id>[^"]+)"[^>]*>(?P<inner>.*?)</(?P=tag)>',
+                    raw, re.S,
+                )
+            }
+            spage.goto(f"{base}/{path}", wait_until="networkidle")
+            spage.wait_for_timeout(250)
+            for element in STATIC_IDS:
+                if element not in static:
+                    continue
+                shown = spage.inner_text("#" + element)
+                check(f"{label}: 정적 {element} = JS 기본값", shown == static[element], f"static {static[element]!r} / js {shown!r}")
+            last_row = spage.eval_on_selector_all(
+                "#year-body tr:last-child td", "els => els.map(e => e.textContent)"
+            )
+            m_body = re.search(r'<tbody id="year-body">(.*?)</tbody>', raw, re.S)
+            m_row = re.search(r'<tr class="hl">(.*?)</tr>', m_body.group(1) if m_body else "", re.S)
+            static_row = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td>(.*?)</td>", m_row.group(1), re.S)] if m_row else []
+            check(f"{label}: 정적 표 마지막 행 = JS", last_row == static_row, f"{static_row} / {last_row}")
+        static_ctx.close()
 
         # 모바일 레이아웃
         mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)

@@ -173,8 +173,8 @@
     <section class="snapshot" aria-label="JEPQ の現在の指標">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$52.74</span><span class="s-note" id="snap-price-date">2026-12-16 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">8,536円</span><span class="s-note" id="snap-fx">161.85円 / $1</span></div>
-        <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$7.037</span><span class="s-note">1口あたり</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">8,536円</span><span class="s-note" id="snap-fx">161.85円 / $1（2026-12-17）</span></div>
+        <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$7.04</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">1,139円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">13.34%</span><span class="s-note">直近12か月</span></div>
         <div class="snap"><span class="s-label">支払頻度</span><span class="s-value">毎月</span><span class="s-note">毎月1回、年12回の分配</span></div>
@@ -303,34 +303,34 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label" id="out-final-label">20年後の評価額（予想）</div>
-            <div class="rh-value" id="out-final">0円</div>
-            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+            <div class="rh-value" id="out-final">3,498万円</div>
+            <div class="rh-sub" id="out-final-sub">34,979,846円 ・ 累計投資 820万円 ＋ 税引後の分配金 1,937万円 を再投資</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
               <div class="s-label">累計投資額</div>
-              <div class="s-value" id="out-contrib">0円</div>
+              <div class="s-value" id="out-contrib">8,200,000円</div>
               <div class="s-note">自分で入れたお金</div>
             </div>
             <div class="stat accent">
               <div class="s-label">税引後の分配金合計</div>
-              <div class="s-value" id="out-divs">0円</div>
-              <div class="s-note" id="out-divs-note">税率 28.285%</div>
+              <div class="s-value" id="out-divs">19,365,438円</div>
+              <div class="s-note" id="out-divs-note">税率 28.285% 適用 ・ 税引前 2,700万円</div>
             </div>
             <div class="stat accent">
               <div class="s-label">最終年の月平均分配金</div>
-              <div class="s-value" id="out-monthly">0円</div>
-              <div class="s-note" id="out-annual-note">年 0円</div>
+              <div class="s-value" id="out-monthly">196,106円</div>
+              <div class="s-note" id="out-annual-note">年 235万円 ・ 評価額の 9.38%</div>
             </div>
             <div class="stat">
               <div class="s-label">再投資効果</div>
-              <div class="s-value" id="out-drip-gain">0円</div>
+              <div class="s-value" id="out-drip-gain">14,292,896円</div>
               <div class="s-note">現金で受け取った場合との差</div>
             </div>
           </div>
         </div>
         <div class="card card-pad" style="margin-top:16px">
-          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">—</span></p>
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">月平均の分配金は 9,664円 から 196,106円 へ、20年で約 20.3倍になります（分配金を再投資した場合）。</span></p>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">結果をコピー</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
@@ -347,24 +347,24 @@
       <div class="pay-grid">
         <div class="pay-card card card-pad">
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p100-monthly">—</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p100-monthly">7,974円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">—</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">—</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p100-gross">—</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p100-net">—</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p100-pp">—</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,179（161.85円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">117.15口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p100-gross">133,428円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p100-net">95,688円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p100-pp">7,974円 × 12回</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p1000-monthly">—</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p1000-monthly">79,740円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">—</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">—</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p1000-gross">—</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p1000-net">—</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p1000-pp">—</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,786（161.85円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">1,171.51口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p1000-gross">1,334,281円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p1000-net">956,880円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p1000-pp">79,740円 × 12回</b></div>
           </div>
         </div>
       </div>
@@ -407,7 +407,7 @@
               <th scope="col">月平均分配金</th>
             </tr>
           </thead>
-          <tbody id="year-body"></tbody>
+          <tbody id="year-body"><tr><td>1年目</td><td>1,360,000円</td><td>1,512,363円</td><td>115,964円</td><td>115,964円</td><td>9,664円</td></tr><tr><td>2年目</td><td>1,720,000円</td><td>2,089,416円</td><td>164,628円</td><td>280,592円</td><td>13,719円</td></tr><tr><td>3年目</td><td>2,080,000円</td><td>2,737,933円</td><td>218,059円</td><td>498,651円</td><td>18,172円</td></tr><tr><td>4年目</td><td>2,440,000円</td><td>3,465,289円</td><td>276,653円</td><td>775,304円</td><td>23,054円</td></tr><tr><td>5年目</td><td>2,800,000円</td><td>4,279,511円</td><td>340,832円</td><td>1,116,136円</td><td>28,403円</td></tr><tr><td>6年目</td><td>3,160,000円</td><td>5,189,322円</td><td>411,047円</td><td>1,527,183円</td><td>34,254円</td></tr><tr><td>7年目</td><td>3,520,000円</td><td>6,204,189円</td><td>487,774円</td><td>2,014,956円</td><td>40,648円</td></tr><tr><td>8年目</td><td>3,880,000円</td><td>7,334,380円</td><td>571,521円</td><td>2,586,477円</td><td>47,627円</td></tr><tr><td>9年目</td><td>4,240,000円</td><td>8,591,012円</td><td>662,824円</td><td>3,249,301円</td><td>55,235円</td></tr><tr><td>10年目</td><td>4,600,000円</td><td>9,986,115円</td><td>762,253円</td><td>4,011,554円</td><td>63,521円</td></tr><tr><td>11年目</td><td>4,960,000円</td><td>11,532,687円</td><td>870,408円</td><td>4,881,962円</td><td>72,534円</td></tr><tr><td>12年目</td><td>5,320,000円</td><td>13,244,761円</td><td>987,926円</td><td>5,869,888円</td><td>82,327円</td></tr><tr><td>13年目</td><td>5,680,000円</td><td>15,137,470円</td><td>1,115,474円</td><td>6,985,362円</td><td>92,956円</td></tr><tr><td>14年目</td><td>6,040,000円</td><td>17,227,114円</td><td>1,253,760円</td><td>8,239,122円</td><td>104,480円</td></tr><tr><td>15年目</td><td>6,400,000円</td><td>19,531,237円</td><td>1,403,525円</td><td>9,642,648円</td><td>116,960円</td></tr><tr><td>16年目</td><td>6,760,000円</td><td>22,068,701円</td><td>1,565,552円</td><td>11,208,199円</td><td>130,463円</td></tr><tr><td>17年目</td><td>7,120,000円</td><td>24,859,764円</td><td>1,740,659円</td><td>12,948,858円</td><td>145,055円</td></tr><tr><td>18年目</td><td>7,480,000円</td><td>27,926,164円</td><td>1,929,707円</td><td>14,878,565円</td><td>160,809円</td></tr><tr><td>19年目</td><td>7,840,000円</td><td>31,291,205円</td><td>2,133,598円</td><td>17,012,163円</td><td>177,800円</td></tr><tr class="hl"><td>20年目</td><td>8,200,000円</td><td>34,979,846円</td><td>2,353,275円</td><td>19,365,438円</td><td>196,106円</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">分配金は入力した税率を適用した税引後の金額です。「月平均分配金」はその年の分配金を12で割った平均で、実際の支払い頻度とは異なります。</p>
@@ -465,10 +465,10 @@
         <h2 id="example">20年シミュレーション：100万円＋毎月3万円</h2>
         <p>初期値のまま、JEPQに100万円を入れて毎月3万円を20年間積み立て、受け取った分配金をすべて再投資する場合です。</p>
         <ul>
-          <li>20年間で自分が入れるお金は<strong id="ex-contrib">—</strong>。</li>
-          <li>分配金を再投資すると評価額は<strong id="ex-final">—</strong>になり、そのうち<strong id="ex-divs">—</strong>が税引後の分配金で買い増した分です。</li>
-          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">—</strong>、1年目は<strong id="ex-monthly-1">—</strong>から始まります。</li>
-          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">—</strong>で止まります。</li>
+          <li>20年間で自分が入れるお金は<strong id="ex-contrib">8,200,000円</strong>。</li>
+          <li>分配金を再投資すると評価額は<strong id="ex-final">34,979,846円</strong>になり、そのうち<strong id="ex-divs">19,365,438円</strong>が税引後の分配金で買い増した分です。</li>
+          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">196,106円</strong>、1年目は<strong id="ex-monthly-1">9,664円</strong>から始まります。</li>
+          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">20,686,950円</strong>で止まります。</li>
         </ul>
         <p>この文の数字は、上の計算機の初期値から計算したものです。「初期値に戻す」を押せば同じ値に戻り、入力を変えれば表・グラフ・この文章の数字が一緒に動きます。再投資と現金受け取りの差は、分配金をもう一度株に変えるかどうか、その一点から生まれます。</p>
 

@@ -11,6 +11,9 @@ Checks, for every ko/*.html:
   * no duplicate ids
   * every internal link / asset resolves on disk
   * AdSense snippet with pub-7157750369380683
+  * no visible .ad-slot placeholder
+  * result card and yearly table pre-rendered from the default inputs
+    (so a crawler that runs no JS still sees numbers, not 0원)
   * at least 600 words of Korean prose in the article body
 Then checks the English target of each hreflang carries the ko link back,
 and that sitemap.xml lists all 49 URLs (38 + the 11 Japanese pages).
@@ -115,6 +118,16 @@ def check_page(path):
     # AdSense
     if "ca-pub-7157750369380683" not in html:
         fail(name, "no AdSense snippet")
+    if 'class="ad-slot"' in html:
+        fail(name, "visible .ad-slot placeholder")
+
+    # 정적 프리렌더 — JS 를 실행하지 않는 크롤러가 보는 값
+    final = re.search(r'id="out-final">([^<]*)</', html)
+    if not final or final.group(1).strip() in ("", "0원", "—"):
+        fail(name, f"out-final not prerendered ({final.group(1) if final else None})")
+    tbody = re.search(r'<tbody id="year-body">(.*?)</tbody>', html, re.S)
+    if not tbody or tbody.group(1).count("<tr") < 2:
+        fail(name, "year-body has no prerendered rows")
 
     # links & assets
     for href in re.findall(r'(?:href|src)="([^"]+)"', html):

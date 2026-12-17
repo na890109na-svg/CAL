@@ -12,6 +12,8 @@ webcalchub — /ja/ ページビルドスクリプト。
   3. sitemap.xml を 38 → 49 URL に増やす
 
 数値は market-data.json から差し込むので、毎朝のデータ更新と食い違わない。
+結果欄（0円）と年次表は tools/prerender.py が初期値で埋めてから書き出す
+— JS を実行しないクローラーにも計算結果が読めるように。
 """
 
 import json
@@ -19,6 +21,7 @@ import re
 from pathlib import Path
 
 import ja_content as J
+import prerender as P
 
 ROOT = Path(__file__).resolve().parents[1]
 JA = ROOT / "ja"
@@ -613,6 +616,29 @@ KO_SLUGS = {
 }
 
 
+def calc_cfg(t, unit="株"):
+    """inputs() が出力する初期値と同じ計算入力（prerender 用）。
+
+    ブラウザで ja-calc.js が読む値（inputs() の value=""）と必ず一致させる。
+    ずれると JS が動いた瞬間に数字が飛ぶ。
+    """
+    return {
+        "initial": J.INITIAL,
+        "monthly": J.MONTHLY,
+        "yieldPct": t["yield"],
+        "divGrowthPct": t["div_growth"],
+        "priceGrowthPct": t["price_growth"],
+        "taxPct": TAX,
+        "years": J.YEARS,
+        "fx": USDJPY,
+        "price": t.get("price", 0),
+        "perShare": t.get("per_share", 0),
+        "payments": t.get("payments", 4),
+        "unit": unit,
+        "fxDate": FX_DATE,
+    }
+
+
 def ticker_page(t, n):
     slug = t["slug"]
     url_ja = f"{BASE}/ja/{slug}"
@@ -699,7 +725,9 @@ def ticker_page(t, n):
         + scripts(cfg)
     )
     html = head(page, slug, url_ja, url_en) + body.replace("&S&P", "&S&amp;P").replace("S&P", "S&amp;P")
-    return html
+    # 結果欄と年次表を初期値で埋めておく（クローラー・JS 無しの閲覧者向け）
+    values, rows = P.ja_values(calc_cfg(t, n["unit"]))
+    return P.apply(html, values, rows)
 
 
 # ---------------------------------------------------------------------------
@@ -893,7 +921,8 @@ def hub_page():
         + scripts(cfg)
     )
     html = head(page, "", url_ja, url_en) + body.replace("S&P", "S&amp;P")
-    return html
+    values, rows = P.ja_values(calc_cfg(t2))
+    return P.apply(html, values, rows)
 
 
 # ---------------------------------------------------------------------------

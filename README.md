@@ -92,6 +92,12 @@ python3 tools/build_ko.py      # writes ko/index.html + ko/<slug>.html, patches 
   1억 원 payout math.
 - `assets/js/ko-calc.js` — one controller for the hub and the ticker pages.
   Tax preset is Korea's 15.4% (14% + 1.4% local), editable to 0% or 16.4%.
+- `tools/prerender.py` — fills the result card, the payout cards and the 20-row
+yearly table with the numbers the default inputs produce, so the HTML a crawler
+receives is a filled calculator rather than `0원`. It ports `snowball()` and the
+ko/ja formatters; `tests/e2e_ko.py` (and `e2e_ja.py`) compare the baked values
+against what the same page renders in the browser with `market-data.json`
+blocked, and fail if the two ever drift.
 - `assets/css/ko.css` — Korean typography (Pretendard/Apple SD Gothic Neo/
   Malgun Gothic fallback, `word-break: keep-all`) plus the payout cards.
 
@@ -126,7 +132,10 @@ python3 tools/build_ja.py      # writes ja/index.html + ja/<slug>.html, patches 
 `usdjpy` and `jpyAsOf` are written by `tools/update_market_data.py` alongside
 `usdkrw`, so the daily refresh keeps all three language versions current.
 Rebuild the pages (`build_ja.py` / `build_ko.py`) after a data change if you
-want the article prose to quote the new figures as well.
+want the article prose to quote the new figures as well. Run `build_ko.py`
+before `build_ja.py`: the Japanese build is the one that adds the 日本語 switch
+to the English pages, while the Korean build emits its own `hreflang="ja"` link
+and switch entry when `ja/<slug>.html` exists.
 
 ## Tests
 
@@ -155,7 +164,9 @@ repository so the deployment stays a pure static bundle.
    Pages project). Canonicals, `og:url`/`og:image`, JSON-LD `@id`/`url`, `sitemap.xml` and
    `robots.txt` all point at it. If the domain ever changes, replace `https://webcalchub.com`
    in the seven HTML files, in `sitemap.xml`, and in `robots.txt`.
-2. Paste the AdSense script tag in each page's `<head>` and replace the
-   `<div class="ad-slot">` placeholders with real ad units once the account is approved.
+2. The AdSense script tag is already in every page's `<head>`. When the account
+   is approved, drop real ad units into the `<!-- AdSense placement -->` comment
+   in the article area — the empty `ad-slot` placeholders were removed because a
+   blank "Advertisement" box is a thin-content signal.
 3. Submit `sitemap.xml` in Google Search Console after the first deploy
    (38 URLs: 27 English + 11 Korean).

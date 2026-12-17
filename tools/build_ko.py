@@ -11,6 +11,8 @@ webcalchub — /ko/ 페이지 빌드 스크립트.
   3. sitemap.xml 을 27개 → 38개 URL 로 갱신한다
 
 수치·본문은 모두 ko_content.py 에 있고, 여기서는 마크업만 조립한다.
+결과 칸(0원)과 연도별 표는 tools/prerender.py 가 기본값으로 채운 뒤 내보낸다 —
+JS 를 실행하지 않는 크롤러도 계산기 결과를 읽을 수 있게.
 """
 
 import json
@@ -18,22 +20,43 @@ import re
 from pathlib import Path
 
 import ko_content as K
+import prerender as P
 
 ROOT = Path(__file__).resolve().parents[1]
 KO = ROOT / "ko"
+JA_DIR = ROOT / "ja"
 BASE = K.BASE
 ADSENSE = "ca-pub-7157750369380683"
+
+
+def ja_url_for(slug):
+    """/ja/ 대응 페이지가 있으면 그 URL, 없으면 None."""
+    if slug and (JA_DIR / f"{slug}.html").exists():
+        return f"{BASE}/ja/{slug}"
+    if not slug and (JA_DIR / "index.html").exists():
+        return f"{BASE}/ja/"
+    return None
 
 
 # ---------------------------------------------------------------------------
 # 공통 조각
 # ---------------------------------------------------------------------------
 
-def head(t, slug, canonical_ko, canonical_en):
+def head(t, slug, canonical_ko, canonical_en, canonical_ja=None):
     ld = json.dumps(t["ld"], ensure_ascii=False, indent=2)
     # 제목/설명의 & 는 HTML 엔티티로 (JSON-LD 쪽은 원문 유지)
     title = t["title"].replace("&", "&amp;")
     desc = t["desc"].replace("&", "&amp;")
+    # /ja/ 대응 페이지가 있으면 hreflang(ja) 과 언어 전환 링크를 같이 넣는다.
+    # (build_ja.py 의 patch_languages 가 하던 일을 빌드 단계에서 한 번에 —
+    #  ko 만 다시 빌드해도 일본어 링크가 사라지지 않는다.)
+    ja_link = (
+        f'<link rel="alternate" hreflang="ja" href="{canonical_ja}">\n' if canonical_ja else ""
+    )
+    ja_switch = (
+        f'      <a href="{canonical_ja.replace(BASE, "") or "/"}" hreflang="ja" lang="ja">日本語</a>\n'
+        if canonical_ja else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -45,7 +68,7 @@ def head(t, slug, canonical_ko, canonical_en):
 <link rel="alternate" hreflang="ko" href="{canonical_ko}">
 <link rel="alternate" hreflang="en" href="{canonical_en}">
 <link rel="alternate" hreflang="x-default" href="{canonical_en}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{ja_link}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="webcalchub">
@@ -81,7 +104,7 @@ def head(t, slug, canonical_ko, canonical_en):
     <div class="lang-switch" aria-label="언어 선택">
       <a href="{canonical_en.replace(BASE, '') or '/'}" hreflang="en" lang="en">EN</a>
       <span class="on" lang="ko">한국어</span>
-    </div>
+{ja_switch}    </div>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <a href="./">배당금 계산기</a>
@@ -117,11 +140,11 @@ def snapshot(n, t):
     return f"""
     <section class="snapshot" aria-label="{n['ticker']} 현재 지표">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">{n['price_usd']}</span><span class="s-note">{n['asof']} 종가</span></div>
+        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">{n['price_usd']}</span><span class="s-note" id="snap-price-date">{n['asof']} 종가</span></div>
         <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">{n['price_won']}</span><span class="s-note" id="snap-fx">1,345원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">{n['per_share_usd']}</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">{n['per_share_won']}</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">배당률</span><span class="s-value">{n['yield']}</span><span class="s-note">최근 12개월</span></div>
+        <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">{n['yield']}</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">{n['freq'].replace('배당','')}</span><span class="s-note">{n['freq_note']}</span></div>
       </div>
       <p class="snap-source">{t['source']}</p>
@@ -352,8 +375,6 @@ def chart_and_table():
       </div>
       <p class="table-note">배당금은 입력한 세율을 적용한 세후 금액입니다. '월 배당금'은 그해 배당을 12로 나눈 평균값이고, 실제 지급 주기는 위의 지급 주기를 따릅니다.</p>
     </section>
-
-    <div class="ad-slot" aria-hidden="true">광고</div>
 """
 
 
@@ -498,6 +519,7 @@ window.DIVICALC_PAGE = {cfg};
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/charts.js"></script>
 <script src="../assets/js/ko-core.js"></script>
+<script src="../assets/js/market-live.js"></script>
 <script src="../assets/js/ko-calc.js"></script>
 </body>
 </html>
@@ -543,6 +565,31 @@ def ld_graph(name, url, desc, faq_items, crumbs, lang_note=""):
                 ],
             },
         ],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 계산기 기본값 (prerender)
+# ---------------------------------------------------------------------------
+
+def calc_cfg(t):
+    """inputs() 가 찍는 기본값 그대로 — 정적 HTML 에 미리 채울 계산 입력.
+
+    브라우저에서 ko-calc.js 가 읽는 값(inputs() 의 value="") 과 반드시 같아야
+    한다. 다르면 JS 가 켜지는 순간 숫자가 튄다.
+    """
+    return {
+        "initial": K.INITIAL,
+        "monthly": K.MONTHLY,
+        "yieldPct": t["yield"],
+        "divGrowthPct": t["div_growth"],
+        "priceGrowthPct": t["price_growth"],
+        "taxPct": K.TAX,
+        "years": K.YEARS,
+        "fx": K.FX,
+        "price": t.get("price", 0),
+        "perShare": t.get("per_share", 0),
+        "payments": t.get("payments", 4),
     }
 
 
@@ -627,8 +674,10 @@ def ticker_page(t):
         + scripts(cfg)
     )
     # "S&P500" 같은 앰퍼샌드는 본문에서 엔티티로 (JSON-LD 스크립트 안은 그대로)
-    html = head(page, t["slug"], url_ko, url_en) + body.replace("&S&P", "&S&amp;P").replace("S&P", "S&amp;P")
-    return html, n
+    html = head(page, t["slug"], url_ko, url_en, ja_url_for(t["slug"])) + body.replace("&S&P", "&S&amp;P").replace("S&P", "S&amp;P")
+    # 결과 칸·연도별 표를 기본값으로 미리 채운다 (크롤러·JS 꺼진 방문자용)
+    values, rows = P.ko_values(calc_cfg(t))
+    return P.apply(html, values, rows), n
 
 
 # ---------------------------------------------------------------------------
@@ -811,8 +860,9 @@ def hub_page():
         + footer()
         + scripts(cfg)
     )
-    html = head(page, "", url_ko, url_en) + body.replace("S&P", "S&amp;P")
-    return html, n
+    html = head(page, "", url_ko, url_en, ja_url_for("")) + body.replace("S&P", "S&amp;P")
+    values, rows = P.ko_values(calc_cfg(t))
+    return P.apply(html, values, rows), n
 
 
 # ---------------------------------------------------------------------------

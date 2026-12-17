@@ -24,6 +24,7 @@ import re
 import socketserver
 import sys
 import threading
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -37,6 +38,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import ja_content as K  # noqa: E402
 
 results = []
+
+# 生の HTML に预先埋めておくべき結果欄（e2e 末尾のプリレンダ検査）
+STATIC_IDS = [
+    "out-final", "out-final-sub", "out-contrib", "out-divs", "out-divs-note",
+    "out-monthly", "out-annual-note", "out-drip-gain", "out-quick",
+    "p100-monthly", "p100-usd", "p100-shares", "p1000-monthly", "ex-final", "snap-yield",
+]
 
 
 def load_market():
@@ -204,6 +212,38 @@ def main():
             check(f"{label}: EN へのリンク", en_href in ("/", f"/{t['slug']}" if t else "/"), en_href)
             ko_href = page.get_attribute('.lang-switch a[hreflang="ko"]', "href")
             check(f"{label}: 한국어 へのリンク", ko_href.startswith("/ko/"), ko_href)
+
+        # 静的プリレンダ = 初期値での JS 描画（市況データを切ったブラウザ）
+        # 生の HTML の結果欄・年次表が、JS が初期値で描いたものと一致するか。
+        # JS を実行しないクローラーに見える数字が、まさにこの値。
+        static_ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
+        static_ctx.route("**/market-data.json", lambda route: route.abort())
+        spage = static_ctx.new_page()
+        for path, t in pages:
+            label = Path(path).name
+            raw = urllib.request.urlopen(f"{base}/{path}").read().decode("utf-8")
+            static = {
+                m.group("id"): m.group("inner")
+                for m in re.finditer(
+                    r'<(?P<tag>[a-z]+)[^>]*\bid="(?P<id>[^"]+)"[^>]*>(?P<inner>.*?)</(?P=tag)>',
+                    raw, re.S,
+                )
+            }
+            spage.goto(f"{base}/{path}", wait_until="networkidle")
+            spage.wait_for_timeout(250)
+            for element in STATIC_IDS:
+                if element not in static:
+                    continue
+                shown = spage.inner_text("#" + element)
+                check(f"{label}: 静的 {element} = JS 初期値", shown == static[element], f"static {static[element]!r} / js {shown!r}")
+            last_row = spage.eval_on_selector_all(
+                "#year-body tr:last-child td", "els => els.map(e => e.textContent)"
+            )
+            m_body = re.search(r'<tbody id="year-body">(.*?)</tbody>', raw, re.S)
+            m_row = re.search(r'<tr class="hl">(.*?)</tr>', m_body.group(1) if m_body else "", re.S)
+            static_row = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td>(.*?)</td>", m_row.group(1), re.S)] if m_row else []
+            check(f"{label}: 静的 年次表の最終行 = JS", last_row == static_row, f"{static_row} / {last_row}")
+        static_ctx.close()
 
         # モバイル
         mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
