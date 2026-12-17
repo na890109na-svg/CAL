@@ -226,6 +226,23 @@ def main():
         check("HDV: 'monthly payouts since 2026' 삭제", "monthly payouts since 2026" not in hdv)
         check("HDV: 본문 월배당 서사 삭제", "has paid monthly since June 2026" not in hdv)
 
+        # ---------------------------------------- YOC: 성장률 0% 예외 처리
+        page.goto(f"{base}/yield-on-cost.html", wait_until="networkidle")
+        page.fill("#in-growth", "0")
+        page.dispatch_event("#in-growth", "input")
+        page.wait_for_timeout(250)
+        total = normalize(page.inner_text("#out-total-dps"))
+        check("yoc: 0% 성장률 누적 배당 = dps × 년수 ($20.00)", total == "$20.00", total)
+        doubling = normalize(page.inner_text("#out-doubling"))
+        check("yoc: 0% 성장률 두 배 도달 없음", doubling == "never at 0% growth", doubling)
+        yoc10 = normalize(page.inner_text("#out-yoc10"))
+        check("yoc: 0% 성장률에서도 10년 YoC 불변 (4.00%)", yoc10 == "4.00%", yoc10)
+        rows = page.eval_on_selector_all("#yoc-body tr", "els => els.length")
+        check("yoc: 0% 성장률 연도 표 10행", rows == 10, f"{rows} rows")
+        page.fill("#in-growth", "6")
+        page.dispatch_event("#in-growth", "input")
+        page.wait_for_timeout(200)
+
         # --------------------------------------------------------- 모바일
         mob = browser.new_context(viewport={"width": 390, "height": 844})
         mpage = mob.new_page()

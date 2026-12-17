@@ -157,6 +157,14 @@ def check_page(path):
     if faqs < 5:
         fail(name, f"{faqs} visible FAQ items")
 
+    # SCHD: 5% 성장률은 최근 2년의 '중간값'이 아니라 범위의 상단이라는 설명이어야 한다
+    if name == "schd-dividend-calculator.html":
+        for stale in ("두 해 사이의 중간값", "이 두 해 사이에 놓인 값"):
+            if stale in html:
+                fail(name, f"stale dividend-growth claim: {stale}")
+        if "최근 2년 범위의 위쪽" not in html:
+            fail(name, "missing corrected 5% growth explanation")
+
     return words
 
 

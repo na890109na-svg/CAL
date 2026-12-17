@@ -13,6 +13,8 @@ Checks, for every ja/*.html:
   * AdSense snippet with pub-7157750369380683
   * no visible .ad-slot placeholder
   * the Japanese tax model (28.285% / 新NISA) is on every calculator page
+  * no 「株式数比例配分方式」 guidance on a US-listed ETF page (that receipt
+    method is a domestic-stock rule and does not apply to 外国上場株)
   * at least 1,200 Japanese characters of prose in the article body
 Then checks that each page's English (and Korean) counterpart links back,
 and that sitemap.xml lists all 49 URLs.
@@ -163,10 +165,28 @@ def check_page(path):
         for needle in ("28.285", "新NISA", "20.315"):
             if needle not in html:
                 fail(name, f"missing tax explainer: {needle}")
+        if any(stale in html for stale in (
+            "「株式数比例配分方式」を選んでおく必要があります",
+            "必ず「株式数比例配分方式」を選んでください",
+            "株式数比例配分方式（証券口座での受け取り）にしている場合だけ",
+        )):
+            fail(name, "domestic-stock 株式数比例配分方式 requirement left on a US-listed ETF page")
         if 'id="in-tax"' not in html or 'id="p100-monthly"' not in html or 'id="p1000-monthly"' not in html:
             fail(name, "calculator outputs missing")
         if "100万円" not in html or "1,000万円" not in html:
             fail(name, "100万円 / 1,000万円 cards missing")
+    else:
+        # ハブの SCHD プリセットは分配金利回りを小数2桁で出す（3.2% と 3.19% の混用禁止）
+        if "3.19%" not in html:
+            fail(name, "hub SCHD preset does not show 3.19%")
+        if re.search(r"(?<![\d.])3\.2\s*%", html):
+            fail(name, "hub SCHD yield rounded to 3.2% (want 3.19%)")
+        if any(stale in html for stale in (
+            "「株式数比例配分方式」を選んでおく必要があります",
+            "必ず「株式数比例配分方式」を選んでください",
+            "株式数比例配分方式（証券口座での受け取り）にしている場合だけ",
+        )):
+            fail(name, "domestic-stock 株式数比例配分方式 requirement left on the hub")
 
     return chars
 

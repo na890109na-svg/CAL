@@ -274,8 +274,10 @@
 
 <span class="c">// dividends collected over n years, per share</span>
 <span class="k">total</span>          = dps × ((1 + g)^n − 1) ÷ g
+<span class="c">// at g = 0 the sum is simply dps × n (no division by zero)</span>
+<span class="k">total</span>          = dps × n
         </div>
-        <p>The last line only matters if you keep the shares. Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $26.36 per share, more than half of a $50 purchase price.</p>
+        <p>The last line only matters if you keep the shares. Total dividends per share is the cash you would actually have received (before tax) across the holding period, and it is usually much larger than people expect: ten years of dividends on a $2.00 payout growing 6% is $26.36 per share, more than half of a $50 purchase price. A flat dividend (0% growth) is the one case the closed form cannot express, so the calculator adds $2.00 a year instead: $20.00 per share over ten years.</p>
 
         <h2>A worked example</h2>
         <p>You bought shares at an average cost of $50. The stock now trades at $75 and pays $2.00 a year, growing 6% annually:</p>
@@ -367,7 +369,7 @@
           </span>
           <span>WebCalcHub</span>
         </a>
-        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+        <p class="about">Free dividend and investment calculators. No accounts, no signup — your inputs stay in your browser.</p>
       </div>
       <div>
         <h4>Calculators</h4>

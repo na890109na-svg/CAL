@@ -424,9 +424,15 @@
       return byYear[Math.min(n, byYear.length - 1)];
     };
 
-    var totalDividendsPerShare = 0;
-    for (var j = 0; j < years; j++) {
-      totalDividendsPerShare += dps * Math.pow(1 + g, j);
+    /* Total dividends per share over the holding period.
+       Closed form: dps × ((1 + g)^n − 1) ÷ g, which is undefined at g = 0,
+       so a flat dividend is summed as dps × n instead. Same result as the
+       running sum, without the division by zero. */
+    var totalDividendsPerShare;
+    if (Math.abs(g) < 1e-9) {
+      totalDividendsPerShare = dps * years;
+    } else {
+      totalDividendsPerShare = (dps * (Math.pow(1 + g, years) - 1)) / g;
     }
 
     var doublingYears = g > 0 ? Math.log(2) / Math.log(1 + g) : Infinity;

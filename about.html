@@ -65,8 +65,14 @@
     <section class="card card-pad narrow-card" style="margin-bottom:22px">
       <div class="article" style="max-width:none">
         <h2 style="margin-top:0">What this site is</h2>
-        <p>WebCalcHub provides four free calculators for dividend and long-term investors: a dividend snowball projector, a monthly income goal planner, a stock averaging-down calculator and a yield on cost calculator. All four share one calculation library, run locally in your browser, and need no account, no email address and no signup. There is no tracking pixel on the calculators and your inputs are never sent to a server.</p>
+        <p>WebCalcHub is 24 English pages of free calculators for dividend and long-term investors. Twenty of them are built around a single ticker — SCHD, JEPI, JEPQ, VYM, VIG, O, KO, QYLD, SPYD, DIVO, DGRO, HDV, VOO, SPYI, QQQI, MAIN, ARCC, ABBV, PEP and MO — and there is one hub page carrying the dividend snowball projector, plus three planning tools: a monthly income goal planner, a stock averaging-down calculator and a yield on cost calculator. The site also has a Korean edition at <a href="ko/">/ko/</a> and a Japanese edition at <a href="ja/">/ja/</a>, each with 11 pages of its own.</p>
+        <p>Every calculator shares one calculation library and runs in your browser, with no account, no email address and no signup. The numbers you type — amounts, yields, tax rates, share prices — are used on your device to produce the result and are not sent to a server or stored by us. At most they are remembered in your own browser's local storage, so a returning visit starts from your numbers; clearing site data removes them.</p>
+        <p>The site does carry advertising. Google AdSense and its partners may set and read cookies or similar identifiers in your browser when an ad is served, and may collect information such as your approximate location, the page you viewed and your device type. That is separate from the calculator arithmetic, which never leaves your device. What the advertising cookies are, what they are used for and how to opt out is set out in the <a href="privacy">privacy policy</a>.</p>
         <p>The tagline says what we care about: <em>Free Dividend &amp; Investment Calculators — No Signup, Instant Results</em>. Every result updates as you type, and every assumption you can change is exposed on the page rather than hidden in a default.</p>
+
+        <h2>Where the preset numbers come from</h2>
+        <p>Each ticker page opens with a preset: the share price, the trailing twelve-month distribution per share, the yield they imply and the payment frequency. Those four figures are not typed in by hand and they are not long-run guesses. They are read from <code>assets/data/market-data.json</code>, which is built from Yahoo Finance's public price and trailing-distribution data by <code>tools/update_market_data.py</code>. The date printed beside each figure is the US close it came from, so you can always tell how old it is — and tell when the refresh has not run for a few days.</p>
+        <p>The other three assumptions on a ticker page — dividend growth, share price growth and the tax rate — are not market data. They are illustrative long-run assumptions chosen per fund, and the table on each page says why that value was picked. Change any of them.</p>
 
         <h2>Who runs it</h2>
         <p>WebCalcHub is written and maintained by an individual developer — not a brokerage, fund manager, bank or registered investment adviser. It is funded by advertising. If a page ever carries an affiliate link or a sponsored placement, it will be labelled as such on that page.</p>
@@ -113,11 +119,12 @@ yield_on_cost = dps ÷ average_cost × 100
 dps(n)        = dps × (1 + growth)^n
 yoc(n)        = dps(n) ÷ average_cost × 100
 total_divs(n) = dps × ((1 + growth)^n − 1) ÷ growth
+(if growth = 0: total_divs(n) = dps × n)
         </div>
         <p>The projection assumes a constant dividend growth rate and a constant average cost. Dividend cuts, special dividends and share splits are not modelled. A stock split changes the share count and the dividend per share together, so the yield on cost is unaffected if both are adjusted consistently.</p>
 
         <h2>What the numbers are not</h2>
-        <p>Every output is a hypothetical projection produced from the inputs you supply. It is not a forecast of any fund, stock or market, and it is not a promise of future income. Where a page names a fund — SCHD, JEPI, VOO, Realty Income — the preset fills in illustrative long-run assumptions so you do not have to type them; those figures are not live quotes, may be out of date, and are not a recommendation to buy or sell anything.</p>
+        <p>Every output is a hypothetical projection produced from the inputs you supply. It is not a forecast of any fund, stock or market, and it is not a promise of future income. Where a page names a fund — SCHD, JEPI, VOO, Realty Income — the preset fills in that fund's latest price and trailing distribution from the data file above, plus illustrative long-run growth assumptions, so you do not have to type them. Even the market figures are a last close rather than a live quote and go out of date as soon as prices move, and none of it is a recommendation to buy or sell anything.</p>
         <p>Three assumptions are almost always wrong in some direction: that the dividend growth rate stays constant, that the share price growth rate stays constant, and that the tax rate applies uniformly to every distribution. Real portfolios have cuts, specials, fee changes, currency effects and tax-law changes. Use the calculators to compare scenarios and to understand mechanisms, not to predict outcomes.</p>
 
         <h2>Disclaimer — not financial advice</h2>
@@ -128,9 +135,9 @@ total_divs(n) = dps × ((1 + growth)^n − 1) ÷ growth
         </div>
 
         <h2>Technical notes</h2>
-        <p>The site is static HTML, CSS and plain JavaScript with no build step and no framework. Charts are drawn as inline SVG by a small library written for this site. Calculations are performed in JavaScript using double-precision floating point; displayed figures are rounded, and intermediate values are not. The calculation library is covered by an automated unit test suite that checks each formula against closed-form results.</p>
+        <p>The site is static HTML, CSS and plain JavaScript with no framework and no runtime backend. Small Python and Node build scripts assemble the Korean and Japanese pages and pre-render each calculator's default result into the HTML, so a crawler or a visitor without JavaScript sees numbers rather than an empty panel. Charts are drawn as inline SVG by a small library written for this site. Calculations are performed in JavaScript using double-precision floating point; displayed figures are rounded, and intermediate values are not. Each page is covered by automated checks that render it in a real browser, compare the pre-rendered numbers with the ones JavaScript produces, and confirm that every ticker preset agrees with the market data file.</p>
         <p>Your inputs may be remembered in your browser's local storage so a returning visit starts from your own numbers. That data stays on your device and is never transmitted. Clearing site data removes it. See the <a href="privacy">privacy policy</a> for details.</p>
-        <p class="small muted">Last updated: 14 December 2026.</p>
+        <p class="small muted">Last updated: 18 December 2026.</p>
       </div>
     </section>
 
@@ -175,7 +182,7 @@ total_divs(n) = dps × ((1 + growth)^n − 1) ÷ growth
           </span>
           <span>WebCalcHub</span>
         </a>
-        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+        <p class="about">Free dividend and investment calculators. No accounts, no signup — your inputs stay in your browser.</p>
       </div>
       <div>
         <h4>Calculators</h4>
