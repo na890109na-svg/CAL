@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCC Dividend Calculator — Ares Capital 10.9% Yield | DiviCalc</title>
+<meta name="description" content="Free ARCC dividend calculator: a 10.88% yield from Ares Capital, paid $0.48 a quarter, with DRIP compounding over 20 years. Every assumption editable.">
+<link rel="canonical" href="https://webcalchub.com/arcc-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="ARCC Dividend Calculator — Ares Capital 10.9% Yield | DiviCalc">
+<meta property="og:description" content="Free ARCC dividend calculator: a 10.88% yield from Ares Capital, paid $0.48 a quarter, with DRIP compounding over 20 years. Every assumption editable.">
+<meta property="og:url" content="https://webcalchub.com/arcc-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARCC dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free ARCC dividend calculator: a 10.88% yield from Ares Capital, paid $0.48 a quarter, with DRIP compounding over 20 years. Every assumption editable.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ARCC Dividend Calculator",
+      "url": "https://webcalchub.com/arcc-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free ARCC dividend calculator: a 10.88% yield from Ares Capital, paid $0.48 a quarter, with DRIP compounding over 20 years. Every assumption editable."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ARCC dividend calculator",
+          "item": "https://webcalchub.com/arcc-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in ARCC pay a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a $17.64 share price and a $1.92 annual payout, $10,000 buys about 567 shares and pays roughly $1,088 a year before tax — about $925 after a 15% rate, or $231 a quarter. The quarterly dividend is $0.48 a share."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ARCC pay monthly or quarterly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly, with ex-dates in mid-March, mid-June, mid-September and mid-December and payment at the end of the quarter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why has ARCC's dividend not increased since 2022?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The quarterly rate went from $0.45 to $0.51 through 2022 as interest rates rose, then settled at $0.48 and has stayed there for four years. BDC payouts depend on net investment income, and Ares has kept the dividend flat while its loan book and credit costs changed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ARCC's 10.9% yield safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The payout ratio of 157% against GAAP earnings looks alarming, but BDC GAAP earnings include unrealised gains and losses while the dividend comes from net investment income and taxable income. Watch net investment income coverage and non-accruals in the quarterly reports rather than the headline ratio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is ARCC taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Distributions from a BDC are generally ordinary income rather than qualified dividends in a US taxable account, so the 15% preset understates the tax for many holders. Part of a distribution can be return of capital. Non-US investors face US withholding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What growth rate should I use for ARCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The preset uses 0% for the dividend and 2% for the share price. Zero matches the last four years; 3% assumes Ares resumes raising the payout. BDCs tend to trade in a range around net asset value, so a price growth assumption above 5% is optimistic."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">ARCC dividend calculator</span>
+      <h1>ARCC dividend calculator: what Ares Capital's 10.9% yield pays</h1>
+      <p class="lede">ARCC pays $0.48 a quarter — a 10.88% yield at today's price — and has held that amount since 2022. Model the income, the reinvestment and the flat payout honestly.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>10.88% yield</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Quarterly payouts</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>$0.48 unchanged since 2022</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="ARCC snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$17.64</span><span class="s-note">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Annual payout</span><span class="s-value">$1.92</span><span class="s-note">per share, 4 × $0.48</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">10.88%</span><span class="s-note">on the annual payout</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
+          <div class="snap"><span class="s-label">Market cap</span><span class="s-value">$12.74B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">52-week range</span><span class="s-value">$17.40 – $21.14</span><span class="s-note">near the low</span></div>
+
+      </div>
+      <p class="snap-source">Figures from <a href="https://stockanalysis.com/stocks/arcc/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence) and Ares Capital's dividend announcements, checked Dec 16–17, 2026. The $0.48 quarterly rate has been unchanged since the third quarter of 2022.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your ARCC plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">ARCC annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="10.88" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="10.88" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 10.88% yield on the $1.92 annual payout at $17.64 (Dec 16, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="0" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="0" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="2" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="2" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="15" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to ARCC preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in ARCC pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 16, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the $17.64 share price and the $1.92 annual payout, with the tax rate in your plan. The quarterly dividend has been $0.48 since 2022, so the per-payment figure here is close to what actually arrives.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in ARCC</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">ARCC</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's payout divided by twelve. ARCC pays quarterly, and its distributions are generally ordinary income, so the 15% preset understates the tax for many US holders.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+<h2>What ARCC pays right now</h2>
+        <p>Ares Capital is the largest listed business development company in the US, with a $12.74 billion market capitalisation and $3.09 billion of trailing revenue. It lends to middle-market companies — senior secured loans mostly, with some equity and mezzanine — and passes the interest income through to shareholders because a BDC must distribute at least 90% of its taxable income to keep its tax treatment.</p>
+        <p>At <strong>$17.64</strong> a share and a $1.92 annual payout, ARCC yields <strong>10.88%</strong>. The dividend is $0.48 a quarter. On $10,000 that is about $1,088 a year before tax, or $925 after a 15% rate — roughly $231 a quarter net.</p>
+        <p>The share price is the part that has not worked. ARCC traded between $17.40 and $21.14 over the past year and sits near the bottom of that range, and its market capitalisation is down about 12% year on year. A 10.9% yield with a falling price is not a free lunch: the market is pricing in something about credit, and the calculator can show you what happens if that something arrives.</p>
+
+        <h2>A dividend that has not moved since 2022</h2>
+        <p>ARCC's quarterly payout was $0.45 in early 2022, went to $0.46 and then $0.51 during that year's rate run-up, and has been $0.48 since the third quarter of 2022. Four years, no change. The data services show no trailing dividend growth for that reason, and the preset on this page assumes 0%.</p>
+        <p>That is unusual among the funds on this site, and it changes the shape of the projection. A high starting yield with a flat payout produces a lot of income in year one and a slow-growing line thereafter. Compound it by reinvesting and the share count still rises, but the income per share does not.</p>
+        <p>One number looks alarming and should be read carefully: the payout ratio of 157% against GAAP earnings of $1.22 a share. BDC GAAP earnings include unrealised gains and losses on the loan book, which swing with credit markets, while the dividend is paid from net investment income and taxable income. The ratio is a warning about coverage, not proof that the dividend is unfunded — but it is why the payout has not been raised.</p>
+
+        <h2>How the ARCC preset is built</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dividend yield</td><td>10.88%</td><td>$1.92 annual payout ÷ $17.64 share price on Dec 16, 2026</td></tr>
+              <tr><td>Dividend growth</td><td>0% a year</td><td>The quarterly dividend has been $0.48 since the third quarter of 2022</td></tr>
+              <tr><td>Share price growth</td><td>2% a year</td><td>BDCs trade around net asset value; ARCC's price is near its 52-week low after a 12% decline</td></tr>
+              <tr><td>Dividend tax</td><td>15%</td><td>Optimistic: BDC distributions are generally ordinary income, so many US holders pay more</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Set the dividend-growth field to 3% if you think Ares will resume raising the payout once rates and credit conditions settle. Set it to 0% if you want the honest version of the last four years. The difference over twenty years is large, and it is entirely an assumption.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset inputs:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax dividends that were used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>With a flat payout, almost all of the growth in this projection comes from new contributions and reinvested dividends, not from the dividend rising. That is why the DRIP advantage is large relative to the income line: the reinvested cash is the only thing making the share count grow faster than your contributions.</p>
+
+        <h2>The credit cycle is the real variable</h2>
+        <p>A BDC's dividend depends on the spread between what it pays for funding and what it earns on loans, minus whatever it loses on companies that stop paying. Ares has been expanding: it agreed in 2026 to acquire MidCap Financial in a deal with a $2.6 billion enterprise value, which adds a large portfolio and a large integration task. Analysts covering the stock are positive — the consensus is a strong buy with a $21 target — but the stock is near its low, which says the market is weighing credit risk more heavily than the analysts are.</p>
+        <p>For an income investor the question is not whether 10.88% is a good yield. It is whether the loans behind it keep paying. The fund's quarterly reports show net investment income, non-accruals and NAV per share; those three numbers matter more than the dividend rate.</p>
+
+        <h2>What would change the ARCC answer</h2>
+        <p>Dividend growth from 0% to 3% is the biggest single change you can make, because it turns a flat income stream into a compounding one. Price growth from 2% to -4% is the second: a BDC whose NAV erodes pays a high yield on a shrinking base, and the projection shows that quickly. Tax is the third, and at 30% the after-tax income in this plan falls by a sixth.</p>
+        <p>Compare the result with <a href="main-dividend-calculator">MAIN</a>, the other BDC on this site, which yields 7.84% but has raised its regular dividend for ten years and pays monthly with supplements. For a portfolio rather than a single holding, the <a href="monthly-dividend-goal">monthly dividend goal</a> calculator is the better starting point.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The payout, price and market data are as of Dec 16, 2026, the dividend can be cut if credit conditions deteriorate, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">ARCC dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in ARCC pay a year?</summary>
+          <div class="a"><p>At a $17.64 share price and a $1.92 annual payout, $10,000 buys about 567 shares and pays roughly $1,088 a year before tax — about $925 after a 15% rate, or $231 a quarter. The quarterly dividend is $0.48 a share.</p></div>
+        </details>
+        <details>
+          <summary>Does ARCC pay monthly or quarterly?</summary>
+          <div class="a"><p>Quarterly, with ex-dates in mid-March, mid-June, mid-September and mid-December and payment at the end of the quarter.</p></div>
+        </details>
+        <details>
+          <summary>Why has ARCC's dividend not increased since 2022?</summary>
+          <div class="a"><p>The quarterly rate went from $0.45 to $0.51 through 2022 as interest rates rose, then settled at $0.48 and has stayed there for four years. BDC payouts depend on net investment income, and Ares has kept the dividend flat while its loan book and credit costs changed.</p></div>
+        </details>
+        <details>
+          <summary>Is ARCC's 10.9% yield safe?</summary>
+          <div class="a"><p>The payout ratio of 157% against GAAP earnings looks alarming, but BDC GAAP earnings include unrealised gains and losses while the dividend comes from net investment income and taxable income. Watch net investment income coverage and non-accruals in the quarterly reports rather than the headline ratio.</p></div>
+        </details>
+        <details>
+          <summary>How is ARCC taxed?</summary>
+          <div class="a"><p>Distributions from a BDC are generally ordinary income rather than qualified dividends in a US taxable account, so the 15% preset understates the tax for many holders. Part of a distribution can be return of capital. Non-US investors face US withholding.</p></div>
+        </details>
+        <details>
+          <summary>What growth rate should I use for ARCC?</summary>
+          <div class="a"><p>The preset uses 0% for the dividend and 2% for the share price. Zero matches the last four years; 3% assumes Ares resumes raising the payout. BDCs tend to trade in a range around net asset value, so a price growth assumption above 5% is optimistic.</p></div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="main-dividend-calculator">
+          <h3>MAIN dividend calculator</h3>
+          <p>Main Street Capital: 7.84%, paid monthly with quarterly supplements.</p>
+          <p class="small"><span class="arrow">→</span> Compare with MAIN</p>
+        </a>
+        <a class="rel-card" href="realty-income-dividend-calculator">
+          <h3>Realty Income calculator</h3>
+          <p>Monthly income backed by property leases rather than middle-market loans.</p>
+          <p class="small"><span class="arrow">→</span> Open Realty Income</p>
+        </a>
+        <a class="rel-card" href="jepi-dividend-calculator">
+          <h3>JEPI dividend calculator</h3>
+          <p>8.41% monthly from an equity and option strategy instead of credit.</p>
+          <p class="small"><span class="arrow">→</span> Open JEPI</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="dgro-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DGRO</span><span class="tick-yield">2.08%</span></span>
+          <span class="tick-name">iShares Core Dividend Growth ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="hdv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.16%</span></span>
+          <span class="tick-name">iShares Core High Dividend ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="voo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.16%</span></span>
+          <span class="tick-name">Vanguard S&amp;P 500 ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">13.14%</span></span>
+          <span class="tick-name">NEOS S&amp;P 500 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="qqqi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.96%</span></span>
+          <span class="tick-name">NEOS Nasdaq 100 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="main-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.84%</span></span>
+          <span class="tick-name">Main Street Capital (MAIN)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="arcc-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">ARCC</span><span class="tick-yield">10.88%</span></span>
+          <span class="tick-name">Ares Capital (ARCC)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="abbv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">ABBV</span><span class="tick-yield">2.56%</span></span>
+          <span class="tick-name">AbbVie (ABBV)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="pep-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">PEP</span><span class="tick-yield">4.35%</span></span>
+          <span class="tick-name">PepsiCo (PEP)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="mo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MO</span><span class="tick-yield">5.94%</span></span>
+          <span class="tick-name">Altria Group (MO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15–16, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "ARCC", "key": "arcc", "slug": "arcc-dividend-calculator", "yieldPct": 10.88, "divGrowthPct": 0, "priceGrowthPct": 2, "taxPct": 15, "price": 17.64, "perShare": 1.92, "paymentsPerYear": 4, "frequency": "Quarterly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>

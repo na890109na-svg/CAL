@@ -12,7 +12,7 @@ Deploy target: Cloudflare Pages with **no build command** and an empty output di
 | `monthly-dividend-goal.html` | Monthly dividend goal / required capital |
 | `stock-average-calculator.html` | Stock average down / cost basis |
 | `yield-on-cost.html` | Yield on cost (YoC) |
-| `schd-dividend-calculator.html` | SCHD — per-ticker calculator (also: `jepi-`, `jepq-`, `vym-`, `vig-`, `realty-income-`, `ko-`, `qyld-`, `spyd-`, `divo-`) |
+| `schd-dividend-calculator.html` | SCHD — per-ticker calculator (also: `dgro-`, `hdv-`, `voo-`, `spyi-`, `qqqi-`, `main-`, `arcc-`, `abbv-`, `pep-`, `mo-`, `jepi-`, `jepq-`, `vym-`, `vig-`, `realty-income-`, `ko-`, `qyld-`, `spyd-`, `divo-`) |
 | `about.html` | About, formulas, disclaimer |
 | `privacy.html` | Privacy & cookie policy (AdSense-ready) |
 | `contact.html` | Contact |
@@ -40,14 +40,15 @@ Deploy target: Cloudflare Pages with **no build command** and an empty output di
 │   ├── js/charts.js          ← inline SVG charts, no CDN
 │   ├── js/ui.js              ← nav, sliders, local input memory
 │   ├── js/page-*.js          ← one controller per calculator
-│   ├── js/page-ticker.js     ← shared controller for the 10 ticker pages
+│   ├── js/page-ticker.js     ← shared controller for the 20 ticker pages
 │   └── img/favicon.svg, og-cover.png
 └── README.md
 ```
 
 ## Ticker pages
 
-Ten per-ticker pages (`schd-`, `jepi-`, `jepq-`, `vym-`, `vig-`,
+Twenty per-ticker pages (`schd-`, `dgro-`, `hdv-`, `voo-`, `spyi-`, `qqqi-`,
+`main-`, `arcc-`, `abbv-`, `pep-`, `mo-`, `jepi-`, `jepq-`, `vym-`, `vig-`,
 `realty-income-`, `ko-`, `qyld-`, `spyd-`, `divo-` + `-dividend-calculator`)
 share one markup template and `assets/js/page-ticker.js`. Each page sets its
 own preset in an inline `window.DIVICALC_PAGE` block — trailing yield,
@@ -56,16 +57,19 @@ growth and tax rate — and the shared snowball model in `divicalc-core.js`
 produces every figure, including the prose examples.
 
 Trailing yields/distributions were read from stockanalysis.com (S&P Global
-Market Intelligence data) and the issuers' pages on 2026-12-15 and are quoted
-with that date on every page. When refreshing, update the page's
+Market Intelligence data) and the issuers' pages on 2026-12-15 (first ten
+tickers) and 2026-12-16/17 (the ten added on 2026-12-17), and are quoted with
+that date on every page. When refreshing, update the page's
 `window.DIVICALC_PAGE` numbers, the snapshot strip, the assumptions table and
 the FAQ answers that quote a dollar figure, then re-check `sitemap.xml`.
 
 ## Tests
 
-The formula test suite (35 assertions against closed-form results), the link/SEO
-checker and the headless-browser checks used during development are kept outside
-this repository so the deployment stays a pure static bundle.
+`tests/check_tickers.py` loads every per-ticker page in headless Chromium and
+checks the console, the $10,000 payout arithmetic, the DRIP chart and the 20-card
+ticker grid: `python3 tests/check_tickers.py` (needs Playwright). The formula
+test suite and the link/SEO checker used during development are kept outside this
+repository so the deployment stays a pure static bundle.
 
 ## Before going live
 

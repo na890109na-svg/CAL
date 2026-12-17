@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPYI Dividend Calculator — 13% Monthly Income and DRIP | DiviCalc</title>
+<meta name="description" content="Free SPYI dividend calculator: a 13.14% trailing monthly distribution from an S&P 500 options overlay, 0.68% fee and DRIP compounding. See the price trade-off.">
+<link rel="canonical" href="https://webcalchub.com/spyi-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="SPYI Dividend Calculator — 13% Monthly Income and DRIP | DiviCalc">
+<meta property="og:description" content="Free SPYI dividend calculator: a 13.14% trailing monthly distribution from an S&P 500 options overlay, 0.68% fee and DRIP compounding. See the price trade-off.">
+<meta property="og:url" content="https://webcalchub.com/spyi-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPYI dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free SPYI dividend calculator: a 13.14% trailing monthly distribution from an S&P 500 options overlay, 0.68% fee and DRIP compounding. See the price trade-off.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SPYI Dividend Calculator",
+      "url": "https://webcalchub.com/spyi-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free SPYI dividend calculator: a 13.14% trailing monthly distribution from an S&P 500 options overlay, 0.68% fee and DRIP compounding. See the price trade-off."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SPYI dividend calculator",
+          "item": "https://webcalchub.com/spyi-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in SPYI pay a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 13.14% trailing distribution rate of Dec 16, 2026 and a $48.08 share price, $10,000 buys about 208 shares and pays roughly $1,314 a year before tax — about $110 a month, or $93 after a 15% rate. The monthly amount per share changes each month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SPYI's 13% a dividend yield?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in the sense a company dividend is. SPYI distributes mostly option premium it collects from selling S&amp;P 500 index option spreads, plus the small dividends of the stocks it holds. The distribution rate is the trailing cash divided by the price; it is not a yield on earnings and it is not guaranteed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did SPYI's price fall while it paid 13%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the fund gave up upside to generate the income. It distributed $6.32 a share over the past year and returned 2.92% in total, so the price fell from around $54 to $48. A covered-call style fund trades price appreciation for cash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SPYI pay monthly or quarterly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly. NEOS declares the amount each month, with ex-dates in the third week and payment a couple of days later. The 2026 amounts ranged from $0.5087 to $0.5423 a share."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is SPYI taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a US taxable account, distributions from an options-income fund are generally ordinary income rather than qualified dividends, and part of a distribution can be return of capital that reduces your basis. The calculator's 15% preset is a simplification; try 30% or your own marginal rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What price growth should I assume for SPYI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The preset uses 2%. The fund returned 2.92% in total over the past year while distributing 13%, which means the price did not keep up with the payout. Try -4% and +5% as well — this field changes the projection more than the distribution rate does."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">SPYI dividend calculator</span>
+      <h1>SPYI dividend calculator: what a 13% monthly distribution really pays</h1>
+      <p class="lede">SPYI pays about 13.14% a year in monthly cash, most of it from selling S&amp;P 500 index options rather than from dividends. Put the income and the price erosion side by side before you decide.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>13.14% trailing distribution</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Monthly payouts</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>0.68% expense ratio</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="SPYI snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$48.08</span><span class="s-note">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$6.32</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">13.14%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12× a year</span></div>
+          <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$12.46B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">Structure</span><span class="s-value">S&amp;P 500 + index options</span><span class="s-note">511 holdings</span></div>
+
+      </div>
+      <p class="snap-source">Trailing figures from <a href="https://stockanalysis.com/etf/spyi/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence) and NEOS's distribution announcements, checked Dec 16–17, 2026. The monthly amount changes every month, and part of a distribution can be return of capital.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your SPYI plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">SPYI annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="13.14" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="13.14" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 13.14% trailing distribution rate at $48.08 (Dec 16, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="2" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="2" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="2" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="2" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="15" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to SPYI preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in SPYI pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 16, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the $48.08 share price and the $6.3166 distributed over the trailing twelve months, with the tax rate in your plan. The monthly amount varies — $0.5087 to $0.5423 across 2026 — and the rate is a distribution rate, not a yield on earnings.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in SPYI</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">SPYI</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's distribution divided by twelve. The 15% preset is a simplification: options income is often taxed as ordinary income and part of a distribution can be return of capital.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+<h2>What SPYI pays right now</h2>
+        <p>SPYI is the NEOS S&amp;P 500 High Income ETF, a $12.46 billion fund launched in August 2022 that holds the stocks of the S&amp;P 500 and sells index option spreads against them. It charges 0.68% a year — more than twenty times VOO's 0.03% — because the options overlay is actively managed. The fund held 511 positions.</p>
+        <p>At <strong>$48.08</strong> a share and $6.3166 distributed over the trailing twelve months, SPYI is paying a <strong>13.14%</strong> distribution rate. On a $10,000 position that is about $1,314 a year before tax, or $1,117 after a 15% rate — roughly $93 a month net.</p>
+        <p>That is a different kind of number from the 3% or 4% on the other pages here. A company dividend is paid out of earnings; SPYI's distribution is paid mostly out of option premium the fund collects for giving up some of the market's upside. The cash is real, but it is not evidence that the fund is earning 13%.</p>
+
+        <h2>Where a 13% distribution comes from</h2>
+        <p>Look at the two numbers side by side. SPYI distributed $6.32 a share over the past year and returned 2.92% in total, dividends included. With a price of $48.08 against a 52-week high of $54.47, the arithmetic is not subtle: the fund paid out far more than it earned, and the share price fell to make up the difference. That is what a covered-call or option-spread fund does in a strong or volatile market — it converts some future price appreciation into current cash.</p>
+        <p>The monthly distribution has been remarkably steady at $0.51 to $0.54 a share through 2026, up about 3% from the year before. NEOS sets the amount each month, so there is no company board behind it and no earnings cover to check. What you can check is the total return: if the distribution plus price change is below the S&amp;P 500's return, the fund has given up more upside than it paid out.</p>
+
+        <h2>How the SPYI preset is built</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Distribution rate</td><td>13.14%</td><td>Trailing 12-month distributions ÷ share price on Dec 16, 2026</td></tr>
+              <tr><td>Distribution growth</td><td>2% a year</td><td>Monthly amounts rose about 3% over the past year; the fund targets a steady payout rather than growth</td></tr>
+              <tr><td>Share price growth</td><td>2% a year</td><td>The fund returned 2.92% in total over the past year while paying out 13%, so a low price-growth assumption is the honest starting point</td></tr>
+              <tr><td>Distribution tax</td><td>15%</td><td>A simplification — options income is generally ordinary income, and part of a distribution can be return of capital</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 2% price growth is the field that matters most. A fund paying 13% a year can only keep its price flat if the option overlay earns 13%, and over the past year it did not. At 2% growth the calculator shows a rising income stream; at -4% it shows a position that pays a lot of cash and ends smaller than it started.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset inputs:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax distributions that were used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same distributions as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>Compare that projection with the same plan on <a href="voo-dividend-calculator">VOO</a>, which yields 1.16% and assumes 6% price growth. The SPYI plan produces much more income and a smaller final value. Neither is "better" without knowing whether you need the cash now or the growth later, which is the whole question these calculators are meant to make visible.</p>
+
+        <h2>The tax assumption deserves its own paragraph</h2>
+        <p>The 15% field on this page is a convenience, not a forecast. A plain S&amp;P 500 fund's dividends are usually qualified and taxed at long-term rates. SPYI's distributions come largely from option premium, which in a US taxable account is generally taxed as ordinary income, and a portion of each distribution can be a return of capital that reduces your cost basis instead of being taxed immediately. Index options also get the 60/40 treatment on the fund's own gains, which is why NEOS markets the structure as tax-efficient — but that is a statement about the fund's gains, not about the cash in your account.</p>
+        <p>If you are holding SPYI in a tax-deferred account, the distinction matters less. In a taxable account, run the plan at 30% or 37% as well as 15% and see whether the income still looks worth it.</p>
+
+        <h2>What would change the SPYI answer</h2>
+        <p>Three things: the price path, the distribution rate and your tax rate. Try the plan with -4% price growth — roughly what the past year delivered after distributions — and then at 5%. If you would still hold the position after the pessimistic run, you understand what you are buying. If the plan only works when the price holds flat, you are relying on the option market to keep paying what it paid in a good year.</p>
+        <p>Also compare the monthly cheque with what the same money would pay in a fund whose distributions come from earnings, such as <a href="jepi-dividend-calculator">JEPI</a> at 8.41% or <a href="schd-dividend-calculator">SCHD</a> at 3.14%. SPYI pays more; the question is what it gives up for that.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The distribution rate, price and return are trailing figures to Dec 16, 2026, part of the distribution may be return of capital, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">SPYI dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in SPYI pay a month?</summary>
+          <div class="a"><p>At the 13.14% trailing distribution rate of Dec 16, 2026 and a $48.08 share price, $10,000 buys about 208 shares and pays roughly $1,314 a year before tax — about $110 a month, or $93 after a 15% rate. The monthly amount per share changes each month.</p></div>
+        </details>
+        <details>
+          <summary>Is SPYI's 13% a dividend yield?</summary>
+          <div class="a"><p>Not in the sense a company dividend is. SPYI distributes mostly option premium it collects from selling S&amp;P 500 index option spreads, plus the small dividends of the stocks it holds. The distribution rate is the trailing cash divided by the price; it is not a yield on earnings and it is not guaranteed.</p></div>
+        </details>
+        <details>
+          <summary>Why did SPYI's price fall while it paid 13%?</summary>
+          <div class="a"><p>Because the fund gave up upside to generate the income. It distributed $6.32 a share over the past year and returned 2.92% in total, so the price fell from around $54 to $48. A covered-call style fund trades price appreciation for cash.</p></div>
+        </details>
+        <details>
+          <summary>Does SPYI pay monthly or quarterly?</summary>
+          <div class="a"><p>Monthly. NEOS declares the amount each month, with ex-dates in the third week and payment a couple of days later. The 2026 amounts ranged from $0.5087 to $0.5423 a share.</p></div>
+        </details>
+        <details>
+          <summary>How is SPYI taxed?</summary>
+          <div class="a"><p>In a US taxable account, distributions from an options-income fund are generally ordinary income rather than qualified dividends, and part of a distribution can be return of capital that reduces your basis. The calculator's 15% preset is a simplification; try 30% or your own marginal rate.</p></div>
+        </details>
+        <details>
+          <summary>What price growth should I assume for SPYI?</summary>
+          <div class="a"><p>The preset uses 2%. The fund returned 2.92% in total over the past year while distributing 13%, which means the price did not keep up with the payout. Try -4% and +5% as well — this field changes the projection more than the distribution rate does.</p></div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="jepi-dividend-calculator">
+          <h3>JEPI dividend calculator</h3>
+          <p>An 8.41% monthly payout from a lower-volatility equity and option strategy.</p>
+          <p class="small"><span class="arrow">→</span> Compare with JEPI</p>
+        </a>
+        <a class="rel-card" href="qqqi-dividend-calculator">
+          <h3>QQQI dividend calculator</h3>
+          <p>The Nasdaq-100 version of the same idea, with a 15.96% distribution rate.</p>
+          <p class="small"><span class="arrow">→</span> Open QQQI</p>
+        </a>
+        <a class="rel-card" href="voo-dividend-calculator">
+          <h3>VOO dividend calculator</h3>
+          <p>The same S&amp;P 500 exposure without the option overlay, at a 1.16% yield.</p>
+          <p class="small"><span class="arrow">→</span> Compare with VOO</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="dgro-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DGRO</span><span class="tick-yield">2.08%</span></span>
+          <span class="tick-name">iShares Core Dividend Growth ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="hdv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.16%</span></span>
+          <span class="tick-name">iShares Core High Dividend ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="voo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.16%</span></span>
+          <span class="tick-name">Vanguard S&amp;P 500 ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyi-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">13.14%</span></span>
+          <span class="tick-name">NEOS S&amp;P 500 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="qqqi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.96%</span></span>
+          <span class="tick-name">NEOS Nasdaq 100 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="main-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.84%</span></span>
+          <span class="tick-name">Main Street Capital (MAIN)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="arcc-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">ARCC</span><span class="tick-yield">10.88%</span></span>
+          <span class="tick-name">Ares Capital (ARCC)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="abbv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">ABBV</span><span class="tick-yield">2.56%</span></span>
+          <span class="tick-name">AbbVie (ABBV)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="pep-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">PEP</span><span class="tick-yield">4.35%</span></span>
+          <span class="tick-name">PepsiCo (PEP)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="mo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MO</span><span class="tick-yield">5.94%</span></span>
+          <span class="tick-name">Altria Group (MO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15–16, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "SPYI", "key": "spyi", "slug": "spyi-dividend-calculator", "yieldPct": 13.14, "divGrowthPct": 2, "priceGrowthPct": 2, "taxPct": 15, "price": 48.08, "perShare": 6.3166, "paymentsPerYear": 12, "frequency": "Monthly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>

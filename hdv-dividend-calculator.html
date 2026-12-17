@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDV Dividend Calculator — Monthly Yield and DRIP | DiviCalc</title>
+<meta name="description" content="Free HDV dividend calculator: a 3.16% trailing yield, monthly payouts since 2026 and 79 concentrated high-yield holdings. Compound the income with DRIP.">
+<link rel="canonical" href="https://webcalchub.com/hdv-dividend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="HDV Dividend Calculator — Monthly Yield and DRIP | DiviCalc">
+<meta property="og:description" content="Free HDV dividend calculator: a 3.16% trailing yield, monthly payouts since 2026 and 79 concentrated high-yield holdings. Compound the income with DRIP.">
+<meta property="og:url" content="https://webcalchub.com/hdv-dividend-calculator">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HDV dividend calculator — DiviCalc">
+<meta name="twitter:description" content="Free HDV dividend calculator: a 3.16% trailing yield, monthly payouts since 2026 and 79 concentrated high-yield holdings. Compound the income with DRIP.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "HDV Dividend Calculator",
+      "url": "https://webcalchub.com/hdv-dividend-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free HDV dividend calculator: a 3.16% trailing yield, monthly payouts since 2026 and 79 concentrated high-yield holdings. Compound the income with DRIP."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DiviCalc",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend calculators by ticker",
+          "item": "https://webcalchub.com/#ticker-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HDV dividend calculator",
+          "item": "https://webcalchub.com/hdv-dividend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does $10,000 in HDV pay a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 3.16% trailing yield of Dec 16, 2026 and a $28.88 share price, $10,000 buys about 346 shares and pays roughly $316 a year before tax — about $268 after a 15% rate. Spread over twelve payments that is about $22 a month on average, though the actual monthly amounts ranged from $0.0560 to $0.1851 a share in 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HDV pay monthly or quarterly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly since June 2026; before that it paid quarterly. The record shows quarterly payments through March 2026, then monthly payments from June onward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did HDV's payout fall in 2025 and jump in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HDV distributes what its holdings pay it. The annual total was $0.8230 a share in 2024, $0.7821 in 2025 and $0.9118 in 2026 — a 5% dip followed by a 16.6% rise. Energy dividends and the timing of the fund's own distributions explain most of the swing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HDV too concentrated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is concentrated by design: the top ten holdings are 56% of assets, and ExxonMobil and Chevron together are about 14.5%. That is fine if you want a high-yield value tilt and already hold broader funds; it is not a substitute for a diversified core position."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What dividend growth rate should I use for HDV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The preset uses 4% a year. Payments compounded at about 5.4% a year from 2023 to 2026, but with a fall in 2025 and a 16.6% jump in 2026, so the year-to-year record is noisy. Two to six percent is the defensible range for a projection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is HDV taxed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, HDV's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income — the preset uses 15%. Non-US investors usually face 15% US withholding under a treaty or 30% without one. Inside a tax-advantaged account the drag can be zero."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">HDV dividend calculator</span>
+      <h1>HDV dividend calculator: what $10,000 in HDV pays each month</h1>
+      <p class="lede">HDV yields about 3.16% from a deliberately concentrated list of high-yield US stocks, and it moved to monthly payments in 2026. Here is what that pays — and what the concentration costs.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>3.16% trailing yield</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>Monthly payments</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>79 holdings, 56% in the top ten</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <section class="snapshot" aria-label="HDV snapshot">
+      <div class="snap-grid">
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$28.88</span><span class="s-note">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$0.91</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value">3.16%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12× a year</span></div>
+          <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$16.30B</span><span class="s-note">Dec 2026</span></div>
+          <div class="snap"><span class="s-label">Index</span><span class="s-value">Morningstar Dividend Yield Focus</span><span class="s-note">79 holdings</span></div>
+
+      </div>
+      <p class="snap-source">Trailing figures from <a href="https://stockanalysis.com/etf/hdv/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> (S&amp;P Global Market Intelligence) and the issuer's fund page, checked Dec 16–17, 2026. HDV's monthly amounts vary from month to month, so confirm the latest distribution before you rely on it.</p>
+    </section>
+
+    <div class="calc-layout">
+      <!-- ------------------------------------------------------- inputs -->
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">Your HDV plan</h2>
+          <span class="sub">Results update as you type</span>
+        </div>
+        <div class="card-pad">
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">Initial investment <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-initial" type="number" min="0" max="10000000" step="500" value="10000" inputmode="decimal">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="250000" step="1000" value="10000" aria-label="Initial investment slider">
+            </div>
+            <div class="field">
+              <label for="in-monthly">Monthly contribution <span class="tag">USD</span></label>
+              <div class="input-shell">
+                <span class="affix">$</span>
+                <input id="in-monthly" type="number" min="0" max="100000" step="50" value="500" inputmode="decimal">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">HDV annual dividend yield</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.16" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.16" aria-label="Dividend yield slider">
+            <p class="hint">Preset to the 3.16% trailing yield at $28.88 (Dec 16, 2026). Change it if you have a newer figure.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">Dividend growth rate</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="4" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.5" value="4" aria-label="Dividend growth rate slider">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">Share price growth</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="5" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.5" value="5" aria-label="Share price growth slider">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-tax">Dividend tax rate</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="45" step="1" value="15" aria-label="Dividend tax rate slider">
+            </div>
+            <div class="field">
+              <label for="in-years">Investment horizon</label>
+              <div class="input-shell">
+                <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+                <span class="affix suffix">years</span>
+              </div>
+              <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="Investment horizon slider">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>DRIP — reinvest dividends</strong>
+                <span id="drip-note">On: dividends buy more shares every month</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="Reinvest dividends">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">Nothing is stored on a server. Your numbers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ results -->
+      <aside class="result-panel" aria-label="Results">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
+            <div class="rh-value" id="out-final">$0</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">Total contributions</div>
+              <div class="s-value" id="out-contrib">$0</div>
+              <div class="s-note">your own money in</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Total dividends</div>
+              <div class="s-value" id="out-divs">$0</div>
+              <div class="s-note" id="out-divs-note">after tax</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">Final-year monthly income</div>
+              <div class="s-value" id="out-monthly">$0</div>
+              <div class="s-note" id="out-annual-note">annual: $0</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">DRIP advantage</div>
+              <div class="s-value" id="out-drip-gain">$0</div>
+              <div class="s-note">extra vs taking the cash</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset to HDV preset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ------------------------------------------- today's payout math -->
+    <section class="card" aria-labelledby="payout-title">
+      <div class="card-head">
+        <h2 id="payout-title">What $10,000 in HDV pays — at today's price</h2>
+        <span class="sub">no growth assumed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-label">Share price</div>
+          <div class="s-value" id="t-price">—</div>
+          <div class="s-note">Dec 16, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Shares bought</div>
+          <div class="s-value" id="t-shares">—</div>
+          <div class="s-note">with $10,000</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per year</div>
+          <div class="s-value" id="t-income">—</div>
+          <div class="s-note" id="t-income-note">&nbsp;</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">Income per payment</div>
+          <div class="s-value" id="t-payout">—</div>
+          <div class="s-note" id="t-payout-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">After-tax income</div>
+          <div class="s-value" id="t-annual">—</div>
+          <div class="s-note" id="t-annual-note">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Payment schedule</div>
+          <div class="s-value" id="t-frequency">—</div>
+          <div class="s-note" id="t-frequency-note">&nbsp;</div>
+        </div>
+      </div>
+      <p class="table-note">Uses the $28.88 share price and the $0.9118 paid over the trailing twelve months, with the tax rate in your plan. HDV's monthly cheques are not equal — the 2026 record runs from $0.0560 in September to $0.1851 in June — so the per-payment figure is an average.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------- chart -->
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h2 id="chart-title">DRIP vs. no DRIP in HDV</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="value" aria-pressed="true">Total value</button>
+            <button type="button" data-metric="income" aria-pressed="false">Annual dividends</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> Dividends reinvested (DRIP)</span>
+          <span class="lg dashed"><i></i> Dividends taken as cash</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">HDV</span> year-by-year projection</h2>
+        <span class="sub" id="table-sub">DRIP on</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Contributions</th>
+              <th scope="col">Total value</th>
+              <th scope="col">Dividends (year)</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Monthly income</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Dividends are after the tax rate in your plan. “Monthly income” is that year's dividend income divided by twelve, which matches HDV's monthly schedule in name only — the actual cheques vary in size.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+    <!-- --------------------------------------------------------- article -->
+    <section class="section">
+      <div class="article">
+<h2>What HDV pays right now</h2>
+        <p>HDV is the iShares Core High Dividend ETF, a $16.30 billion fund that tracks the Morningstar Dividend Yield Focus Index and charges 0.08% a year. The index holds about 79 US companies chosen for high dividend yield and screened for the financial strength to keep paying, then weights them by dividend. It is a value portfolio by construction, and a concentrated one: the top ten holdings are 56% of assets.</p>
+        <p>That top ten explains the fund. ExxonMobil is 8.1%, AbbVie 7.0%, Chevron 6.4%, Procter &amp; Gamble 6.2%, Verizon 5.9%, Home Depot 5.0%, Philip Morris 4.7%, Coca-Cola 4.6%, PepsiCo 4.2% and Altria 4.0%. Nearly a quarter of the fund is two oil majors, and another fifth is tobacco and soft drinks. When energy prices or tobacco regulation move, HDV moves more than a broad dividend fund would.</p>
+        <p>At <strong>$28.88</strong> a share and $0.9118 paid over the trailing twelve months, the fund yields <strong>3.16%</strong>. On $10,000 that is about $316 a year before tax and $268 after a 15% rate — around $22 a month on average.</p>
+
+        <h2>Monthly, but not a fixed cheque</h2>
+        <p>HDV paid quarterly through March 2026 and has paid monthly since June 2026. The amounts do not run smooth: the 2026 record shows $0.1851 in June, $0.0874 in July, $0.1046 in August, $0.0560 in September, $0.1063 in October, $0.0645 in November and $0.1393 in December. A fund that distributes whatever its holdings have paid it cannot promise the same amount every month, so treat the annual total as the real number and the monthly figure as an average.</p>
+        <p>The annual total is also not a straight line. HDV paid $0.8230 a share in 2024, $0.7821 in 2025 and $0.9118 in 2026 — a 5% fall followed by a 16.6% rise. Anyone who extrapolated 2025 would have been badly wrong a year later.</p>
+
+        <h2>How the HDV preset is built</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Assumption</th><th scope="col">Preset</th><th scope="col">Why that value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dividend yield</td><td>3.16%</td><td>Trailing 12-month payout ÷ share price on Dec 16, 2026</td></tr>
+              <tr><td>Dividend growth</td><td>4% a year</td><td>Payments compound at about 5.4% a year from 2023 to 2026, but 2025 fell and 2026 jumped 16.6% — 4% is a middle path between the two</td></tr>
+              <tr><td>Share price growth</td><td>5% a year</td><td>A moderate assumption for a concentrated large-value portfolio that returned 22.01% in the past year</td></tr>
+              <tr><td>Dividend tax</td><td>15%</td><td>The middle US rate for qualified dividends on US-listed ETFs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 4% dividend growth is a judgment call rather than a measurement. The fund's five largest positions are mature companies whose dividend increases have been modest, and the index's rebalancing can swap a slow raiser for a higher yielder without changing the total payout much.</p>
+
+        <h2>What $10,000 turns into: a worked example</h2>
+        <p>Start with $10,000, add $500 a month for twenty years, and use the preset inputs:</p>
+        <ul>
+          <li>You put in <strong id="ex-contrib">—</strong> of your own money over the twenty years.</li>
+          <li>With DRIP on, the position projects to about <strong id="ex-final">—</strong>, of which <strong id="ex-divs">—</strong> is after-tax dividend income that was used to buy more shares.</li>
+          <li>By year twenty it pays about <strong id="ex-monthly">—</strong> a month, against <strong id="ex-monthly-1">—</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead ends near <strong id="ex-nodrip">—</strong>.</li>
+        </ul>
+        <p>Because HDV pays monthly, the reinvestment cadence in the model is smoother than a quarterly fund's, and that shows up in the DRIP advantage. The gap is real but smaller than the gap created by a higher yield — which is why the yield field matters more than the payment schedule.</p>
+
+        <h2>The concentration is the point and the risk</h2>
+        <p>A fund built to maximise yield has to buy the highest-yielding shares that look safe, and in the US market that means oil, tobacco, telecom and staples. HDV's 8.1% ExxonMobil position is more than three times what a market-cap-weighted fund would hold. In 2026 that bet paid: the fund returned 22.01% including dividends, well ahead of the S&amp;P 500's roughly flat year, because energy and defensives held up while technology fell.</p>
+        <p>The same tilt works the other way. In a year when oil falls, both the payout and the price of HDV's biggest holdings fall together, which is the opposite of the diversification most income investors are buying. Compare it with a broader fund such as <a href="dgro-dividend-calculator">DGRO</a> (397 holdings, 2.08%) or with <a href="vym-dividend-calculator">VYM</a> before treating 3.16% as free income.</p>
+
+        <h2>What would change the HDV answer</h2>
+        <p>Dividend growth is the field to stress first. At 0% the income never rises and the projection looks like a savings account; at 8% it looks like a growth fund. Neither is what HDV has delivered, and the honest range is 2% to 6%. Price growth deserves a second look too: a concentrated value portfolio can lag for years and then catch up in one, as it did in 2026.</p>
+        <p>If HDV's monthly schedule is the attraction, remember that the calculator assumes twelve equal payments for compounding. The real cheques arrive unevenly, which matters to a household budget even when the annual total is right. For a budget built around a fixed monthly figure, the <a href="monthly-dividend-goal">monthly dividend goal</a> calculator is the better starting point.</p>
+
+        <div class="callout">
+          <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 16, 2026, the monthly amounts vary, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">HDV dividend questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How much does $10,000 in HDV pay a year?</summary>
+          <div class="a"><p>At the 3.16% trailing yield of Dec 16, 2026 and a $28.88 share price, $10,000 buys about 346 shares and pays roughly $316 a year before tax — about $268 after a 15% rate. Spread over twelve payments that is about $22 a month on average, though the actual monthly amounts ranged from $0.0560 to $0.1851 a share in 2026.</p></div>
+        </details>
+        <details>
+          <summary>Does HDV pay monthly or quarterly?</summary>
+          <div class="a"><p>Monthly since June 2026; before that it paid quarterly. The record shows quarterly payments through March 2026, then monthly payments from June onward.</p></div>
+        </details>
+        <details>
+          <summary>Why did HDV's payout fall in 2025 and jump in 2026?</summary>
+          <div class="a"><p>HDV distributes what its holdings pay it. The annual total was $0.8230 a share in 2024, $0.7821 in 2025 and $0.9118 in 2026 — a 5% dip followed by a 16.6% rise. Energy dividends and the timing of the fund's own distributions explain most of the swing.</p></div>
+        </details>
+        <details>
+          <summary>Is HDV too concentrated?</summary>
+          <div class="a"><p>It is concentrated by design: the top ten holdings are 56% of assets, and ExxonMobil and Chevron together are about 14.5%. That is fine if you want a high-yield value tilt and already hold broader funds; it is not a substitute for a diversified core position.</p></div>
+        </details>
+        <details>
+          <summary>What dividend growth rate should I use for HDV?</summary>
+          <div class="a"><p>The preset uses 4% a year. Payments compounded at about 5.4% a year from 2023 to 2026, but with a fall in 2025 and a 16.6% jump in 2026, so the year-to-year record is noisy. Two to six percent is the defensible range for a projection.</p></div>
+        </details>
+        <details>
+          <summary>How is HDV taxed?</summary>
+          <div class="a"><p>For US taxpayers, HDV's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income — the preset uses 15%. Non-US investors usually face 15% US withholding under a treaty or 30% without one. Inside a tax-advantaged account the drag can be zero.</p></div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- related -->
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section-head">
+        <p class="kicker">More calculators</p>
+        <h2 id="rel-title">Keep going</h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="schd-dividend-calculator">
+          <h3>SCHD dividend calculator</h3>
+          <p>A 3.14% yield from a hundred-stock quality screen instead of a concentrated value list.</p>
+          <p class="small"><span class="arrow">→</span> Compare with SCHD</p>
+        </a>
+        <a class="rel-card" href="dgro-dividend-calculator">
+          <h3>DGRO dividend calculator</h3>
+          <p>The same issuer's growth-oriented sibling: lower yield, faster payout growth.</p>
+          <p class="small"><span class="arrow">→</span> Open DGRO</p>
+        </a>
+        <a class="rel-card" href="vym-dividend-calculator">
+          <h3>VYM dividend calculator</h3>
+          <p>A broader high-dividend portfolio with far less single-stock risk.</p>
+          <p class="small"><span class="arrow">→</span> Open VYM</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">By ticker</p>
+        <h2 id="tick-title">Every ticker calculator</h2>
+        <p>The same DRIP model, preset with each fund's own trailing yield and payout schedule.</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.14%</span></span>
+          <span class="tick-name">Schwab US Dividend Equity ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="dgro-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DGRO</span><span class="tick-yield">2.08%</span></span>
+          <span class="tick-name">iShares Core Dividend Growth ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="hdv-dividend-calculator" aria-current="page">
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.16%</span></span>
+          <span class="tick-name">iShares Core High Dividend ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="voo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.16%</span></span>
+          <span class="tick-name">Vanguard S&amp;P 500 ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">13.14%</span></span>
+          <span class="tick-name">NEOS S&amp;P 500 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="qqqi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.96%</span></span>
+          <span class="tick-name">NEOS Nasdaq 100 High Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.41%</span></span>
+          <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.47%</span></span>
+          <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="divo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.83%</span></span>
+          <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="main-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.84%</span></span>
+          <span class="tick-name">Main Street Capital (MAIN)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="arcc-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">ARCC</span><span class="tick-yield">10.88%</span></span>
+          <span class="tick-name">Ares Capital (ARCC)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-name">Realty Income (O)</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+        <a class="tick-card" href="abbv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">ABBV</span><span class="tick-yield">2.56%</span></span>
+          <span class="tick-name">AbbVie (ABBV)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="pep-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">PEP</span><span class="tick-yield">4.35%</span></span>
+          <span class="tick-name">PepsiCo (PEP)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="mo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MO</span><span class="tick-yield">5.94%</span></span>
+          <span class="tick-name">Altria Group (MO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-name">Coca-Cola (KO)</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-name">Vanguard High Dividend Yield ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="vig-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.54%</span></span>
+          <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.36%</span></span>
+          <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
+          <span class="tick-meta">Quarterly payouts</span>
+        </a>
+        <a class="tick-card" href="qyld-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.81%</span></span>
+          <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
+          <span class="tick-meta">Monthly payouts</span>
+        </a>
+      </div>
+      <p class="hint">Trailing yields checked Dec 15–16, 2026. Not investment advice.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="contact">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Page preset — the numbers this calculator starts from. */
+window.DIVICALC_PAGE = {"ticker": "HDV", "key": "hdv", "slug": "hdv-dividend-calculator", "yieldPct": 3.16, "divGrowthPct": 4, "priceGrowthPct": 5, "taxPct": 15, "price": 28.88, "perShare": 0.9118, "paymentsPerYear": 12, "frequency": "Monthly"};
+</script>
+<script src="assets/js/divicalc-core.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/page-ticker.js"></script>
+</body>
+</html>
