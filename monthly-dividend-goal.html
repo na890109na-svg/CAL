@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monthly Dividend Goal Calculator — Capital Needed | DiviCalc</title>
+<title>Monthly Dividend Goal Calculator — Capital Needed | WebCalcHub</title>
 <meta name="description" content="How much capital do you need to earn $1,000 a month in dividends? Enter your yield, tax rate and monthly contribution to see the capital and the years it takes.">
 <link rel="canonical" href="https://webcalchub.com/monthly-dividend-goal">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DiviCalc">
+<meta property="og:site_name" content="WebCalcHub">
 <meta property="og:title" content="Monthly Dividend Goal Calculator">
 <meta property="og:description" content="Work backwards from the monthly dividend income you want: the capital required and the years it takes.">
 <meta property="og:url" content="https://webcalchub.com/monthly-dividend-goal">
@@ -34,7 +34,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "DiviCalc", "item": "https://webcalchub.com/" },
+        { "@type": "ListItem", "position": 1, "name": "WebCalcHub", "item": "https://webcalchub.com/" },
         { "@type": "ListItem", "position": 2, "name": "Monthly Dividend Goal", "item": "https://webcalchub.com/monthly-dividend-goal" }
       ]
     },
@@ -84,11 +84,11 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="DiviCalc home">
+    <a class="brand" href="./" aria-label="WebCalcHub home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>DiviCalc<small>Dividend calculators</small></span>
+      <span>WebCalcHub<small>Dividend calculators</small></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -182,43 +182,43 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label">Capital required</div>
-            <div class="rh-value" id="out-required">$0</div>
-            <div class="rh-sub" id="out-required-sub">&nbsp;</div>
+            <div class="rh-value" id="out-required">$403,361</div>
+            <div class="rh-sub" id="out-required-sub">to pay $1,000/mo after a 15% dividend tax at a 3.5% yield</div>
           </div>
           <div style="padding:16px 20px 4px">
             <div class="progress"><span id="out-progress-bar" style="width:0%"></span></div>
             <div class="progress-meta">
               <span>Today <span id="out-today">$0</span></span>
-              <span id="out-progress-label">0% of the way</span>
+              <span id="out-progress-label">0.0% of the way</span>
             </div>
           </div>
           <div class="stat-grid">
             <div class="stat accent">
               <div class="s-label">Time to goal</div>
-              <div class="s-value" id="out-years">—</div>
-              <div class="s-note" id="out-months-note">&nbsp;</div>
+              <div class="s-value" id="out-years">37 yr 3 mo</div>
+              <div class="s-note" id="out-months-note">447 months · $500/mo</div>
             </div>
             <div class="stat">
               <div class="s-label">Net yield</div>
-              <div class="s-value" id="out-netyield">0%</div>
-              <div class="s-note" id="out-gross-note">after tax</div>
+              <div class="s-value" id="out-netyield">2.98%</div>
+              <div class="s-note" id="out-gross-note">gross 3.5% after 15% tax</div>
             </div>
             <div class="stat">
               <div class="s-label">Income today</div>
-              <div class="s-value" id="out-income-now">$0</div>
+              <div class="s-value" id="out-income-now">$0/mo</div>
               <div class="s-note">from current holdings</div>
             </div>
             <div class="stat">
               <div class="s-label">Deposits to goal</div>
-              <div class="s-value" id="out-deposits">$0</div>
-              <div class="s-note" id="out-deposits-note">monthly contributions</div>
+              <div class="s-value" id="out-deposits">$223,500</div>
+              <div class="s-note" id="out-deposits-note">447 deposits of $500</div>
             </div>
           </div>
         </div>
         <div class="card" style="margin-top:16px">
           <div class="card-head"><h3>Milestones</h3><span class="sub">income per month</span></div>
           <div class="card-pad" style="padding-top:6px">
-            <ul class="milestone-list" id="milestones"></ul>
+            <ul class="milestone-list" id="milestones"><li><span class="m-label">$250/mo</span><span class="m-val">13 yr 9 mo</span></li><li><span class="m-label">$500/mo</span><span class="m-val">23 yr 5 mo</span></li><li><span class="m-label">$750/mo</span><span class="m-val">31 yr</span></li><li><span class="m-label">$1,000/mo</span><span class="m-val">37 yr 3 mo</span></li></ul>
           </div>
         </div>
       </aside>
@@ -253,7 +253,7 @@
               <th scope="col">Dividends do the rest</th>
             </tr>
           </thead>
-          <tbody id="routes-body"></tbody>
+          <tbody id="routes-body"><tr><td><strong>Keep contributing</strong> $500/mo</td><td>37 yr 3 mo</td><td>$223,500</td><td>$179,861</td></tr><tr><td><strong>Stop contributing</strong> — let the balance work</td><td>100+ yrs</td><td>$0</td><td>$403,361</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">“Dividends do the rest” is the part of the final balance that came from reinvested dividends rather than deposits — the reason the contribution route reaches the goal decades earlier.</p>
@@ -282,8 +282,8 @@
         <p>Target $1,000 a month after tax, a 3.5% dividend yield, a 15% dividend tax rate, nothing invested yet and $500 a month contributed:</p>
         <ul>
           <li>Your after-tax yield is 3.5% × 0.85 = <strong>2.975%</strong>.</li>
-          <li>You need $12,000 a year net, which is $14,118 gross, so the required capital is about <strong id="ex-required">—</strong>.</li>
-          <li>At <strong id="ex-monthly">—</strong> a month, the balance reaches that in about <strong id="ex-years">—</strong>, with <strong id="ex-contrib">—</strong> of deposits along the way.</li>
+          <li>You need $12,000 a year net, which is $14,118 gross, so the required capital is about <strong id="ex-required">$403,361</strong>.</li>
+          <li>At <strong id="ex-monthly">$500</strong> a month, the balance reaches that in about <strong id="ex-years">37 yr 3 mo</strong>, with <strong id="ex-contrib">$223,500</strong> of deposits along the way.</li>
           <li>If you never add another dollar, you never arrive: from zero, a balance that starts at nothing has nothing to compound. The deposits are what start the snowball — the dividends only decide how fast it rolls.</li>
         </ul>
         <p>Now try a 5.5% yield: the required capital drops to about $257,000. Higher yield means less capital for the same income, but a higher yield usually means slower dividend growth, more risk, or a fund that is handing back capital. There is no free lunch in that trade — only a different mix of income and growth.</p>
@@ -365,7 +365,7 @@
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span>DiviCalc</span>
+          <span>WebCalcHub</span>
         </a>
         <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
       </div>
@@ -389,9 +389,9 @@
         <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
       </div>
     </div>
-    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <p class="footer-disclaimer">WebCalcHub is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>© <span data-year>2026</span> WebCalcHub</span>
       <span>Built for long-term dividend investors.</span>
     </div>
   </div>

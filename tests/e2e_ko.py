@@ -140,7 +140,7 @@ def main():
                 page.wait_for_timeout(300)
                 after = page.inner_text("#out-divs")
                 check(f"{label}: 세율 0%면 세후 배당이 늘어남", after != before, f"{before} → {after}")
-                page.fill("#in-tax", "15.4")
+                page.fill("#in-tax", "15.0")
                 page.wait_for_timeout(200)
 
                 # 환율: 매수 주식 수는 줄고, 원화 투자금 기준 배당금은 그대로

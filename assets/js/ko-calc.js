@@ -1,20 +1,21 @@
 /* ==========================================================================
-   DiviCalc — /ko/ page controller
+   WebCalcHub — /ko/ page controller
    One controller for the Korean hub and the ten Korean ticker calculators.
    The page supplies window.DIVICALC_PAGE (ticker facts + presets) before this
    script runs; every number on screen is computed here from
-   DiviCalc.snowball(), the same model the English pages use.
+   WebCalcHub.snowball(), the same model the English pages use.
 
    Korean-specific behaviour:
      * inputs and results are in 원 (KRW)
      * a 원/달러 rate field converts today's price/payout into 원
      * the payout cards show 1,000만 원 and 1억 원 positions
-     * the tax preset is Korea's 15.4% dividend rate
+     * the tax preset is 15.0% — US withholding on US-listed dividends;
+     * domestic-listed ETFs and Korean stocks keep 15.4%
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var K = window.DiviKO;
   var U = window.DiviUI;
   var D = document;
@@ -34,7 +35,7 @@
     yieldPct: P.yieldPct === undefined ? 3.14 : P.yieldPct,
     divGrowthPct: P.divGrowthPct === undefined ? 5 : P.divGrowthPct,
     priceGrowthPct: P.priceGrowthPct === undefined ? 5 : P.priceGrowthPct,
-    taxPct: P.taxPct === undefined ? 15.4 : P.taxPct,
+    taxPct: P.taxPct === undefined ? 15.0 : P.taxPct,
     years: P.years === undefined ? 20 : P.years,
     fx: P.fx === undefined ? K.FX_DEFAULT : P.fx,
     drip: true
@@ -142,7 +143,7 @@
 
   /**
    * Like DiviUI.syncPair, but keeps thousands separators in the text field.
-   * The value is read through DiviCalc.toNumber, which drops commas.
+   * The value is read through WebCalcHub.toNumber, which drops commas.
    */
   function syncMoney(numberEl, rangeEl, onChange) {
     if (!numberEl) return;
@@ -310,7 +311,7 @@
     U.setText("out-monthly", K.fmtKrw(active.finalYearMonthlyNet));
     U.setText(
       "out-annual-note",
-      "연 " + K.fmtKrwCompact(active.finalYearDividendsNet) + " · 평가액의 " + K.fmtPct(active.finalYieldPct, 2)
+      "연 " + K.fmtKrwCompact(active.finalYearDividendsNet) + " · 평가액 대비 " + K.fmtPct(active.finalNetYieldPct, 2) + " (세후 기준)"
     );
 
     U.setText("out-drip-gain", K.fmtKrw(result.dripOn.finalValue - result.dripOff.finalValue));
@@ -512,7 +513,7 @@
       var i = last.input;
       var a = last.active;
       var text = [
-        "webcalchub — " + TICKER + " 배당금 계산",
+        "WebCalcHub — " + TICKER + " 배당금 계산",
         i.years + "년 · 배당률 " + K.fmtPct(i.yieldPct, 2) + " · 배당성장 " + K.fmtPct(i.divGrowthPct, 1) +
           " · 주가상승 " + K.fmtPct(i.priceGrowthPct, 1) + " · 배당세 " + K.fmtPct(i.taxPct, 1) +
           " · 재투자 " + (i.drip ? "켜짐" : "꺼짐") + " · 환율 " + K.fmtKrw(i.fx) + "/$",

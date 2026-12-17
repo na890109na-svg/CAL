@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DiviCalc — shared UI helpers
+   WebCalcHub — shared UI helpers
    Mobile navigation, slider <-> number field syncing, local input memory,
    and small DOM utilities. Everything degrades gracefully without JS.
    ========================================================================== */
@@ -169,7 +169,7 @@
   function readNumber(id, fallback) {
     var node = typeof id === "string" ? document.getElementById(id) : id;
     if (!node) return fallback;
-    return root.DiviCalc.toNumber(node.value, fallback);
+    return root.WebCalcHub.toNumber(node.value, fallback);
   }
 
   function readToggle(id, fallback) {

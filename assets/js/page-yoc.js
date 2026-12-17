@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DiviCalc — page controller: Yield on Cost
+   WebCalcHub — page controller: Yield on Cost
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var U = window.DiviUI;
   var D = document;
 

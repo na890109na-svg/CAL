@@ -1,16 +1,16 @@
 /* ==========================================================================
-   DiviCalc — page controller: single-ticker dividend calculators
+   WebCalcHub — page controller: single-ticker dividend calculators
    (schd-, jepi-, jepq-, vym-, vig-, realty-income-, ko-, qyld-, spyd-, divo-)
 
    Every ticker page loads the same markup and this one controller. The page
    supplies its own defaults and facts through window.DIVICALC_PAGE before
    this script runs, so the numbers, chart and prose all come from the same
-   DiviCalc.snowball() model as the hub page.
+   WebCalcHub.snowball() model as the hub page.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var U = window.DiviUI;
   var D = document;
 
@@ -217,7 +217,7 @@
     U.setText("out-divs-note", "after " + C.fmtNumber(result.input.taxPct, 0) + "% tax · gross " + C.fmtMoney(active.totalDividendsGross));
 
     U.setText("out-monthly", C.fmtMoney(active.finalYearMonthlyNet));
-    U.setText("out-annual-note", "annual: " + C.fmtMoney(active.finalYearDividendsNet) + " · " + C.fmtPct(active.finalYieldPct, 2) + " of value");
+    U.setText("out-annual-note", "annual: " + C.fmtMoney(active.finalYearDividendsNet) + " · " + C.fmtPct(active.finalNetYieldPct, 2) + " of value (after tax)");
 
     U.setText("out-drip-gain", C.fmtMoney(result.dripOn.finalValue - result.dripOff.finalValue));
 
@@ -363,7 +363,7 @@
       var i = last.input;
       var a = last.active;
       var text = [
-        "DiviCalc — " + TICKER + " dividend projection",
+        "WebCalcHub — " + TICKER + " dividend projection",
         i.years + " years · " + C.fmtPct(i.yieldPct, 2) + " yield · " + C.fmtPct(i.divGrowthPct, 1) +
           " dividend growth · " + C.fmtPct(i.priceGrowthPct, 1) + " price growth · " +
           C.fmtPct(i.taxPct, 0) + " tax · DRIP " + (i.drip ? "on" : "off"),

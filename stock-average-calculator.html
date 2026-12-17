@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock Average Down Calculator — Break-Even Price | DiviCalc</title>
+<title>Stock Average Down Calculator — Break-Even Price | WebCalcHub</title>
 <meta name="description" content="Average down your cost basis across up to four buys. See the new average price, total invested, the rise needed to break even and a target-average solver.">
 <link rel="canonical" href="https://webcalchub.com/stock-average-calculator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DiviCalc">
+<meta property="og:site_name" content="WebCalcHub">
 <meta property="og:title" content="Stock Average Down Calculator">
 <meta property="og:description" content="Average your cost basis across multiple buys and see the exact rise you need to break even.">
 <meta property="og:url" content="https://webcalchub.com/stock-average-calculator">
@@ -34,7 +34,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "DiviCalc", "item": "https://webcalchub.com/" },
+        { "@type": "ListItem", "position": 1, "name": "WebCalcHub", "item": "https://webcalchub.com/" },
         { "@type": "ListItem", "position": 2, "name": "Stock Average Down", "item": "https://webcalchub.com/stock-average-calculator" }
       ]
     },
@@ -84,11 +84,11 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="DiviCalc home">
+    <a class="brand" href="./" aria-label="WebCalcHub home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>DiviCalc<small>Dividend calculators</small></span>
+      <span>WebCalcHub<small>Dividend calculators</small></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -130,7 +130,7 @@
             <span class="lot-head">Price paid per share</span>
             <span></span>
           </div>
-          <div id="lots"></div>
+          <div id="lots"><div class="lot-row" data-index="0"><span class="leg-num">1</span><div><label class="sr-only" for="lot-shares-0">Shares in buy 1</label><div class="input-shell"><input id="lot-shares-0" data-field="shares" type="number" min="0" step="1" inputmode="numeric" value="100"></div></div><div><label class="sr-only" for="lot-price-0">Price per share in buy 1</label><div class="input-shell"><span class="affix">$</span><input id="lot-price-0" data-field="price" type="number" min="0" step="0.5" inputmode="decimal" value="100"></div></div><span></span></div><div class="lot-row" data-index="1"><span class="leg-num">2</span><div><label class="sr-only" for="lot-shares-1">Shares in buy 2</label><div class="input-shell"><input id="lot-shares-1" data-field="shares" type="number" min="0" step="1" inputmode="numeric" value="50"></div></div><div><label class="sr-only" for="lot-price-1">Price per share in buy 2</label><div class="input-shell"><span class="affix">$</span><input id="lot-price-1" data-field="price" type="number" min="0" step="0.5" inputmode="decimal" value="78"></div></div><button type="button" class="remove" data-remove="1" aria-label="Remove buy 2">×</button></div></div>
 
           <div class="btn-row" style="margin:4px 0 20px">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-add-buy">+ Add another buy</button>
@@ -156,29 +156,29 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label">New average price</div>
-            <div class="rh-value" id="out-average">$0.00</div>
-            <div class="rh-sub" id="out-average-sub">&nbsp;</div>
+            <div class="rh-value" id="out-average">$92.67</div>
+            <div class="rh-sub" id="out-average-sub">was $100.00 · down 7.3%</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
               <div class="s-label">Total shares</div>
-              <div class="s-value" id="out-shares">0</div>
-              <div class="s-note" id="out-shares-note">added 0</div>
+              <div class="s-value" id="out-shares">150</div>
+              <div class="s-note" id="out-shares-note">added 50 · $3,900</div>
             </div>
             <div class="stat">
               <div class="s-label">Total invested</div>
-              <div class="s-value" id="out-cost">$0</div>
-              <div class="s-note" id="out-cost-note">in cost basis</div>
+              <div class="s-value" id="out-cost">$13,900</div>
+              <div class="s-note" id="out-cost-note">avg $92.67 per share</div>
             </div>
             <div class="stat accent">
               <div class="s-label">Rise to break even</div>
-              <div class="s-value" id="out-breakeven">—</div>
-              <div class="s-note" id="out-breakeven-note">from current price</div>
+              <div class="s-value" id="out-breakeven">+18.8%</div>
+              <div class="s-note" id="out-breakeven-note">to $92.67 from $78.00</div>
             </div>
             <div class="stat">
               <div class="s-label">Unrealised P/L</div>
-              <div class="s-value" id="out-pl">$0</div>
-              <div class="s-note" id="out-pl-note">at current price</div>
+              <div class="s-value" id="out-pl">−$2,200</div>
+              <div class="s-note" id="out-pl-note">−15.8% at the current price</div>
             </div>
           </div>
         </div>
@@ -192,7 +192,7 @@
               <input id="in-target-avg" type="number" min="0" max="100000" step="0.5" value="85" inputmode="decimal">
             </div>
           </div>
-          <p class="small" id="out-target" style="margin:0;color:var(--muted)">—</p>
+          <p class="small" id="out-target" style="margin:0;color:var(--muted)">Buy about 165 more shares at $78.00 (≈ $12,870) to bring your average to $85.00.</p>
         </div>
       </aside>
     </div>
@@ -228,7 +228,7 @@
               <th scope="col">Average after</th>
             </tr>
           </thead>
-          <tbody id="legs-body"></tbody>
+          <tbody id="legs-body"><tr><td>Buy 1</td><td>100</td><td>$100.00</td><td>$10,000</td><td>100</td><td>$100.00</td></tr><tr><td>Buy 2</td><td>50</td><td>$78.00</td><td>$3,900</td><td>150</td><td>$92.67</td></tr><tr class="hl"><td>Position after all buys</td><td>150</td><td>—</td><td>$13,900</td><td>150</td><td>$92.67</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">Prices are the amounts you actually paid per share. Broker commissions and FX fees are not included — add them to the price yourself if you want a fully loaded average.</p>
@@ -342,7 +342,7 @@
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span>DiviCalc</span>
+          <span>WebCalcHub</span>
         </a>
         <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
       </div>
@@ -366,9 +366,9 @@
         <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
       </div>
     </div>
-    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <p class="footer-disclaimer">WebCalcHub is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>© <span data-year>2026</span> WebCalcHub</span>
       <span>Built for long-term dividend investors.</span>
     </div>
   </div>

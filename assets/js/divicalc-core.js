@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DiviCalc — calculation core
+   WebCalcHub — calculation core
    Pure functions only: no DOM, no globals. Loaded by every page as
-   window.DiviCalc, and required directly by the Node test suite
+   window.WebCalcHub, and required directly by the Node test suite
    (tests/core.test.js), so the numbers on the site and the numbers the
    tests check are produced by exactly the same code.
    ========================================================================== */
@@ -9,7 +9,7 @@
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
   } else {
-    root.DiviCalc = factory();
+    root.WebCalcHub = factory();
   }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
@@ -175,6 +175,9 @@
       finalYearMonthlyGross: last ? last.monthlyDividendGross : 0,
       finalYearMonthlyNet: last ? last.monthlyDividendNet : 0,
       finalYieldPct: last && last.totalValue > 0 ? (last.dividendsGross / last.totalValue) * 100 : 0,
+      /* The card above it prints after-tax dividends, so the ratio beside them
+         must be after tax too — otherwise the two numbers do not agree. */
+      finalNetYieldPct: last && last.totalValue > 0 ? (last.dividendsNet / last.totalValue) * 100 : 0,
       totalReturn: finalValue - contributions,
       growthMultiple: contributions > 0 ? finalValue / contributions : 0,
       years: years

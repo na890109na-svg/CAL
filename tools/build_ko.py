@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-webcalchub — /ko/ 페이지 빌드 스크립트.
+WebCalcHub — /ko/ 페이지 빌드 스크립트.
 
     python3 tools/build_ko.py
 
@@ -71,7 +71,7 @@ def head(t, slug, canonical_ko, canonical_en, canonical_ja=None):
 {ja_link}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="webcalchub">
+<meta property="og:site_name" content="WebCalcHub">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="{title}">
@@ -95,11 +95,11 @@ def head(t, slug, canonical_ko, canonical_en, canonical_ja=None):
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="webcalchub 홈">
+    <a class="brand" href="./" aria-label="WebCalcHub 홈">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>DiviCalc<small>배당금 계산기</small></span>
+      <span>WebCalcHub<small>배당금 계산기</small></span>
     </a>
     <div class="lang-switch" aria-label="언어 선택">
       <a href="{canonical_en.replace(BASE, '') or '/'}" hreflang="en" lang="en">EN</a>
@@ -194,11 +194,11 @@ def inputs(t):
             <div class="field">
               <label for="in-tax">배당소득세율</label>
               <div class="input-shell">
-                <input id="in-tax" type="number" min="0" max="60" step="0.1" value="15.4" inputmode="decimal">
+                <input id="in-tax" type="number" min="0" max="60" step="0.1" value="15.0" inputmode="decimal">
                 <span class="affix suffix">%</span>
               </div>
-              <input id="in-tax-range" type="range" min="0" max="45" step="0.1" value="15.4" aria-label="배당소득세율 슬라이더">
-              <p class="hint">15.4% = 소득세 14% + 지방소득세 1.4%. 보수적으로 보려면 16.4%로.</p>
+              <input id="in-tax-range" type="range" min="0" max="45" step="0.1" value="15.0" aria-label="배당소득세율 슬라이더">
+              <p class="hint">미국 배당 15.0% = 미국 원천징수 15%. 국내 상장 ETF·한국 주식은 15.4%.</p>
             </div>
           </div>
 
@@ -277,7 +277,7 @@ def results():
             <div class="stat accent">
               <div class="s-label">세후 배당 합계</div>
               <div class="s-value" id="out-divs">0원</div>
-              <div class="s-note" id="out-divs-note">세율 15.4%</div>
+              <div class="s-note" id="out-divs-note">세율 15.0%</div>
             </div>
             <div class="stat accent">
               <div class="s-label">마지막 해 월 배당금</div>
@@ -474,7 +474,7 @@ def footer():
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span>DiviCalc</span>
+          <span>WebCalcHub</span>
         </a>
         <p class="about">배당금·투자 계산기. 회원가입도, 서버 저장도 없이 브라우저에서 바로 계산합니다.</p>
       </div>
@@ -489,7 +489,7 @@ def footer():
       </div>
       <div>
         <h4>English</h4>
-        <a href="/">DiviCalc (English)</a>
+        <a href="/">WebCalcHub (English)</a>
         <a href="/about">About &amp; formulas</a>
         <a href="/privacy">Privacy policy</a>
         <a href="/contact">Contact</a>
@@ -499,9 +499,9 @@ def footer():
         <p class="about">교육용 계산기입니다. 투자·세무·법률 조언이 아니며, 원금 손실 위험이 있습니다.</p>
       </div>
     </div>
-    <p class="footer-disclaimer">webcalchub는 브로커·자문업자·금융기관이 아닙니다. 모든 수치는 입력한 가정으로 계산한 가상의 결과이고 실제와 다를 수 있습니다. 세율과 세법은 개인 상황에 따라 달라지므로 납세 전 전문가 확인을 권합니다.</p>
+    <p class="footer-disclaimer">WebCalcHub는 브로커·자문업자·금융기관이 아닙니다. 모든 수치는 입력한 가정으로 계산한 가상의 결과이고 실제와 다를 수 있습니다. 세율과 세법은 개인 상황에 따라 달라지므로 납세 전 전문가 확인을 권합니다.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> webcalchub</span>
+      <span>© <span data-year>2026</span> WebCalcHub</span>
       <span>서학개미를 위한 배당금 계산기</span>
     </div>
   </div>
@@ -690,8 +690,8 @@ HUB_FAQ = [
         "원화 투자금과 배당률만 넣으면 됩니다. 초기 투자금, 매월 추가 투자금, 배당률, 배당 성장률, 주가 상승률, 배당소득세율, 투자 기간을 입력하면 세후 월 배당금과 최종 평가액이 바로 계산됩니다. 결과는 입력을 바꿀 때마다 다시 계산되고, 서버에는 아무것도 저장되지 않습니다.",
     ),
     (
-        "배당소득세 15.4%는 어떻게 계산된 건가요?",
-        "소득세 14%와 지방소득세 1.4%를 더한 값입니다. 미국 배당은 미국이 먼저 15%를 원천징수하고, 국내에서 15.4%를 신고하면서 외국납부세액공제로 미국에서 낸 세금을 빼줍니다. 그래서 실제 추가 부담은 0.4% 남짓이고 총부담이 15%대가 됩니다. 지방소득세 정산을 보수적으로 반영하려면 16.4%로 바꿔 계산하세요.",
+        "배당소득세 15.0%는 어떻게 계산된 건가요?",
+        "금융소득이 연 2,000만 원 이하이면 미국 배당소득은 미국 원천징수 15%로 과세가 종결되고, 한국에 따로 신고할 필요가 없습니다. 미국이 조세조약에 따라 15%를 떼고, 한국의 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)는 외국납부세액공제로 상계되어 국내 추가 부담이 없기 때문입니다. 국내 상장 ETF·한국 주식 배당은 15.4%가 그대로 원천징수되고, 금융소득이 2,000만 원을 넘으면 종합소득세 신고 대상이 되어 실효세율이 올라갑니다.",
     ),
     (
         "배당 재투자(DRIP)를 끄면 결과가 어떻게 달라지나요?",
@@ -721,12 +721,12 @@ def hub_page():
     url_en = f"{BASE}/"
 
     t = {
-        "title": "배당금 계산기 — 배당소득세 15.4%·원화 실수령액 (2026) | webcalchub",
-        "desc": "원화 투자금으로 배당금을 계산합니다. 배당소득세 15.4%를 뗀 월 실수령액, 배당 재투자 20년 시뮬레이션, 서학개미 인기 10종(SCHD·JEPI·QQQI·리얼티인컴) 계산기.",
+        "title": "배당금 계산기 — 배당소득세 15.0%·원화 실수령액 (2026) | WebCalcHub",
+        "desc": "원화 투자금으로 배당금을 계산합니다. 미국 배당 원천징수 15.0%를 뗀 월 실수령액, 배당 재투자 20년 시뮬레이션, 서학개미 인기 10종(SCHD·JEPI·QQQI·리얼티인컴) 계산기.",
         "eyebrow": "한국어 배당금 계산기",
         "h1": "배당금 계산기: 배당 재투자로 월 배당금은 얼마까지 커질까",
-        "lede": "원화 투자금과 배당률만 넣으면 배당소득세 15.4%를 뗀 월 실수령액과 20년 뒤 배당금이 바로 나옵니다. 서학개미가 많이 찾는 10종 전용 계산기도 함께 있습니다.",
-        "chips": ["원화 실수령액", "배당소득세 15.4% 기본", "배당 재투자 시뮬레이션"],
+        "lede": "원화 투자금과 배당률만 넣으면 미국 원천징수 15.0%를 뗀 월 실수령액과 20년 뒤 배당금이 바로 나옵니다. 서학개미가 많이 찾는 10종 전용 계산기도 함께 있습니다.",
+        "chips": ["원화 실수령액", "배당소득세 15.0% 기본", "배당 재투자 시뮬레이션"],
         "ticker": "배당 포트폴리오",
         "ticker_yield_label": "연 배당률",
         "yield": 3.14,
@@ -745,19 +745,19 @@ def hub_page():
         <h2 id="what">배당금 계산기가 답하는 세 가지 질문</h2>
         <p>배당 투자를 시작할 때 사람들이 실제로 궁금한 것은 세 가지입니다. 지금 얼마를 받는지, 그 돈이 매년 얼마나 커지는지, 세금을 떼면 손에 얼마가 남는지. 이 계산기는 그 셋을 한 화면에서 답합니다. 배당률 하나만 넣어도 되고, 배당 성장률과 주가 상승률까지 직접 정할 수도 있습니다.</p>
         <p>계산기는 매달 단위로 움직입니다. 이번 달에 받은 배당이 다음 달 주식을 사고, 그 주식이 다시 배당을 만듭니다. 1년 단위로 어림하면 20년 뒤에 눈에 띄게 틀어지기 때문에, 월 단위로 굴려서 표와 차트에 그대로 보여줍니다. 배당 재투자를 끄면 같은 조건에서 배당을 현금으로만 받았을 때의 결과가 나옵니다.</p>
-        <p>한국 투자자에게 중요한 것은 세금과 환율입니다. 이 계산기는 배당소득세 15.4%를 기본값으로 두고 결과를 모두 원화로 보여줍니다. 환율 칸은 미국 종목의 주가와 배당을 원화로 환산할 때 쓰이고, 종목별 페이지에서는 1,000만 원·1억 원을 넣었을 때의 세후 실수령액까지 바로 확인할 수 있습니다. 미국 배당은 달러로 들어오지만 생활비는 원화로 쓰기 때문에, 두 숫자를 함께 봐야 실제 감이 잡힙니다.</p>
+        <p>한국 투자자에게 중요한 것은 세금과 환율입니다. 이 계산기는 미국 원천징수 15.0%를 기본값으로 두고 결과를 모두 원화로 보여줍니다. 국내 상장 ETF는 15.4%로 바꿔 계산할 수 있습니다. 환율 칸은 미국 종목의 주가와 배당을 원화로 환산할 때 쓰이고, 종목별 페이지에서는 1,000만 원·1억 원을 넣었을 때의 세후 실수령액까지 바로 확인할 수 있습니다. 미국 배당은 달러로 들어오지만 생활비는 원화로 쓰기 때문에, 두 숫자를 함께 봐야 실제 감이 잡힙니다.</p>
         """,
         K.section_tax(n),
         K.section_account(n),
         """
         <h2 id="compare">서학개미 인기 10종, 숫자로 비교</h2>
-        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,345원, 세율은 15.4%를 적용했습니다.</p>
+        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,345원, 세율은 15.0%를 적용했습니다.</p>
         {table}
         <p>표를 읽는 방법은 간단합니다. SCHD·VIG·VOO·KO는 배당률이 낮은 대신 배당이 매년 늘고 주가도 함께 오르는 구조입니다. JEPI·JEPQ·SPYI·QQQI는 옵션 프리미엄으로 당장의 현금흐름을 만들지만 원금 성장은 느립니다. O와 MAIN은 월배당이 꾸준하고, MAIN은 추가배당이 붙습니다. 어느 쪽이 나은지는 '지금 쓸 돈'이 필요한지 '20년 뒤 큰돈'이 필요한지로 갈립니다.</p>
         """,
         """
         <h2 id="how">계산기가 쓰는 가정</h2>
-        <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.4% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
+        <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.0% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
         <p>환율은 2026-12-17 서울 외환시장 주간거래 종가 1,344.80원을 1,345원으로 반올림해 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         """,
         K.section_limits(n),

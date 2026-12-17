@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DiviCalc — tiny SVG chart library (no dependencies)
+   WebCalcHub — tiny SVG chart library (no dependencies)
    Two renderers: DiviCharts.line() and DiviCharts.bars().
    Both are responsive (re-draw on resize), keyboard/screen-reader friendly
    (the data also lives in the table below each chart) and have a hover

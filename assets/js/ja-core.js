@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DiviCalc — Japanese layer (¥ formatting, 円/ドル rate, per-1,000,000円 math)
+   WebCalcHub — Japanese layer (¥ formatting, 円/ドル rate, per-1,000,000円 math)
 
    Used only by the /ja/ pages. The projection itself comes from
    divicalc-core.js, which is currency-agnostic — it works in percentages, so

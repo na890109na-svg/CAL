@@ -59,7 +59,7 @@ TICKERS: list[tuple[str, int]] = [
     ("SPYD", 4),
     ("DIVO", 12),
     ("DGRO", 4),
-    ("HDV", 12),
+    ("HDV", 4),
     ("VOO", 4),
     ("SPYI", 12),
     ("QQQI", 12),

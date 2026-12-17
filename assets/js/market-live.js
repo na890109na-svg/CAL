@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DiviCalc — live market data bridge
+   WebCalcHub — live market data bridge
 
    assets/data/market-data.json is refreshed every weekday morning by
    .github/workflows/update-market-data.yml (tools/update_market_data.py).

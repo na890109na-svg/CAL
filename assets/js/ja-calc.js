@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DiviCalc — /ja/ page controller
+   WebCalcHub — /ja/ page controller
    One controller for the Japanese hub and the ten Japanese ticker calculators.
    The page supplies window.DIVICALC_PAGE (ticker facts + presets) before this
    script runs; every number on screen is computed here from
-   DiviCalc.snowball(), the same model the English and Korean pages use.
+   WebCalcHub.snowball(), the same model the English and Korean pages use.
 
    Japanese-specific behaviour:
      * inputs and results are in 円 (JPY)
@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var J = window.DiviJA;
   var U = window.DiviUI;
   var D = document;
@@ -341,7 +341,7 @@
     U.setText("out-monthly", J.fmtJpy(active.finalYearMonthlyNet));
     U.setText(
       "out-annual-note",
-      "年 " + J.fmtJpyCompact(active.finalYearDividendsNet) + " ・ 評価額の " + J.fmtPct(active.finalYieldPct, 2)
+      "年 " + J.fmtJpyCompact(active.finalYearDividendsNet) + " ・ 評価額比 " + J.fmtPct(active.finalNetYieldPct, 2) + "（税引後ベース）"
     );
 
     U.setText("out-drip-gain", J.fmtJpy(result.dripOn.finalValue - result.dripOff.finalValue));
@@ -552,7 +552,7 @@
       var i = last.input;
       var a = last.active;
       var text = [
-        "webcalchub — " + TICKER + " の配当金計算",
+        "WebCalcHub — " + TICKER + " の配当金計算",
         i.years + "年 ・ 利回り " + J.fmtPct(i.yieldPct, 2) + " ・ 分配金成長 " + J.fmtPct(i.divGrowthPct, 1) +
           " ・ 株価上昇 " + J.fmtPct(i.priceGrowthPct, 1) + " ・ 税率 " + J.fmtPct(i.taxPct, 3) +
           " ・ 再投資 " + (i.drip ? "オン" : "オフ") + " ・ " + J.fmtFx(i.fx) + "/$",

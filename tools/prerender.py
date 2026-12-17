@@ -247,6 +247,9 @@ def simulate_snowball(cfg):
         "finalYearMonthlyNet": last["monthlyDividendNet"] if last else 0.0,
         "finalYieldPct": (last["dividendsGross"] / last["totalValue"]) * 100
         if last and last["totalValue"] > 0 else 0.0,
+        # 결과 카드의 금액이 세후이므로 비율도 세후 기준으로 맞춘다
+        "finalNetYieldPct": (last["dividendsNet"] / last["totalValue"]) * 100
+        if last and last["totalValue"] > 0 else 0.0,
         "totalReturn": final_value - contributions,
         "growthMultiple": final_value / contributions if contributions > 0 else 0.0,
         "years": years,
@@ -337,7 +340,7 @@ def ko_values(cfg):
         "out-monthly": fmt_krw(active["finalYearMonthlyNet"]),
         "out-annual-note": (
             "연 " + fmt_krw_compact(active["finalYearDividendsNet"])
-            + " · 평가액의 " + fmt_pct(active["finalYieldPct"], 2)
+            + " · 평가액 대비 " + fmt_pct(active["finalNetYieldPct"], 2) + " (세후 기준)"
         ),
         "out-drip-gain": fmt_krw(r["dripOn"]["finalValue"] - r["dripOff"]["finalValue"]),
         "out-quick": (
@@ -448,7 +451,7 @@ def ja_values(cfg):
         "out-monthly": fmt_jpy(active["finalYearMonthlyNet"]),
         "out-annual-note": (
             "年 " + fmt_jpy_compact(active["finalYearDividendsNet"])
-            + " ・ 評価額の " + fmt_pct(active["finalYieldPct"], 2)
+            + " ・ 評価額比 " + fmt_pct(active["finalNetYieldPct"], 2) + "（税引後ベース）"
         ),
         "out-drip-gain": fmt_jpy(r["dripOn"]["finalValue"] - r["dripOff"]["finalValue"]),
         "out-quick": (

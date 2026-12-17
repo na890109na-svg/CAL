@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yield on Cost Calculator (YoC) — Dividend Growth | DiviCalc</title>
+<title>Yield on Cost Calculator (YoC) — Dividend Growth | WebCalcHub</title>
 <meta name="description" content="Compare today's dividend yield with the yield on what you paid. Enter your average cost, dividend per share and growth rate to project your YoC in 5 and 10 years.">
 <link rel="canonical" href="https://webcalchub.com/yield-on-cost">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DiviCalc">
+<meta property="og:site_name" content="WebCalcHub">
 <meta property="og:title" content="Yield on Cost Calculator (YoC)">
 <meta property="og:description" content="See what your dividend is worth against the price you actually paid — and where it goes in 5 and 10 years.">
 <meta property="og:url" content="https://webcalchub.com/yield-on-cost">
@@ -34,7 +34,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "DiviCalc", "item": "https://webcalchub.com/" },
+        { "@type": "ListItem", "position": 1, "name": "WebCalcHub", "item": "https://webcalchub.com/" },
         { "@type": "ListItem", "position": 2, "name": "Yield on Cost", "item": "https://webcalchub.com/yield-on-cost" }
       ]
     },
@@ -84,11 +84,11 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="DiviCalc home">
+    <a class="brand" href="./" aria-label="WebCalcHub home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>DiviCalc<small>Dividend calculators</small></span>
+      <span>WebCalcHub<small>Dividend calculators</small></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -179,29 +179,29 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label">Yield on cost today</div>
-            <div class="rh-value" id="out-yoc">0.00%</div>
-            <div class="rh-sub" id="out-yoc-sub">&nbsp;</div>
+            <div class="rh-value" id="out-yoc">4.00%</div>
+            <div class="rh-sub" id="out-yoc-sub">on a cost of $50.00 with a $2.00 dividend</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
               <div class="s-label">Current yield</div>
-              <div class="s-value" id="out-current">0.00%</div>
-              <div class="s-note" id="out-current-note">on today's price</div>
+              <div class="s-value" id="out-current">2.67%</div>
+              <div class="s-note" id="out-current-note">1.33% more than current yield</div>
             </div>
             <div class="stat accent">
               <div class="s-label">YoC in 5 years</div>
-              <div class="s-value" id="out-yoc5">0.00%</div>
-              <div class="s-note" id="out-yoc5-note">dividend per share $0.00</div>
+              <div class="s-value" id="out-yoc5">5.35%</div>
+              <div class="s-note" id="out-yoc5-note">dividend per share $2.68</div>
             </div>
             <div class="stat accent">
               <div class="s-label">YoC in 10 years</div>
-              <div class="s-value" id="out-yoc10">0.00%</div>
-              <div class="s-note" id="out-yoc10-note">dividend per share $0.00</div>
+              <div class="s-value" id="out-yoc10">7.16%</div>
+              <div class="s-note" id="out-yoc10-note">dividend per share $3.58</div>
             </div>
             <div class="stat">
               <div class="s-label">Gain on your cost</div>
-              <div class="s-value" id="out-gain">0.0%</div>
-              <div class="s-note" id="out-gain-note">price vs your average</div>
+              <div class="s-value" id="out-gain">+50.0%</div>
+              <div class="s-note" id="out-gain-note">price vs your $50.00 average</div>
             </div>
           </div>
         </div>
@@ -210,10 +210,10 @@
           <div class="card-head"><h3>Income check</h3><span class="sub">per 100 shares</span></div>
           <div class="card-pad" style="padding-top:6px">
             <ul class="milestone-list">
-              <li><span class="m-label">Income today</span><span class="m-val" id="out-income-now">$0</span></li>
-              <li><span class="m-label">Income at year <span id="out-income-year">10</span></span><span class="m-val" id="out-income-horizon">$0</span></li>
-              <li><span class="m-label">Dividends collected per share</span><span class="m-val" id="out-total-dps">$0</span></li>
-              <li><span class="m-label">Dividend doubles every</span><span class="m-val" id="out-doubling">—</span></li>
+              <li><span class="m-label">Income today</span><span class="m-val" id="out-income-now">$200.00</span></li>
+              <li><span class="m-label">Income at year <span id="out-income-year">10</span></span><span class="m-val" id="out-income-horizon">$358.17</span></li>
+              <li><span class="m-label">Dividends collected per share</span><span class="m-val" id="out-total-dps">$26.36</span></li>
+              <li><span class="m-label">Dividend doubles every</span><span class="m-val" id="out-doubling">11.9 years</span></li>
             </ul>
           </div>
         </div>
@@ -250,7 +250,7 @@
               <th scope="col">Income per 100 shares</th>
             </tr>
           </thead>
-          <tbody id="yoc-body"></tbody>
+          <tbody id="yoc-body"><tr><td>Year 1</td><td>$2.12</td><td>4.24%</td><td>2.83%</td><td>$212</td></tr><tr><td>Year 2</td><td>$2.25</td><td>4.49%</td><td>3.00%</td><td>$225</td></tr><tr><td>Year 3</td><td>$2.38</td><td>4.76%</td><td>3.18%</td><td>$238</td></tr><tr><td>Year 4</td><td>$2.52</td><td>5.05%</td><td>3.37%</td><td>$252</td></tr><tr><td>Year 5</td><td>$2.68</td><td>5.35%</td><td>3.57%</td><td>$268</td></tr><tr><td>Year 6</td><td>$2.84</td><td>5.67%</td><td>3.78%</td><td>$284</td></tr><tr><td>Year 7</td><td>$3.01</td><td>6.01%</td><td>4.01%</td><td>$301</td></tr><tr><td>Year 8</td><td>$3.19</td><td>6.38%</td><td>4.25%</td><td>$319</td></tr><tr><td>Year 9</td><td>$3.38</td><td>6.76%</td><td>4.51%</td><td>$338</td></tr><tr><td>Year 10</td><td>$3.58</td><td>7.16%</td><td>4.78%</td><td>$358</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">The “yield on price” column assumes the share price stays at today's level while the dividend grows. If the price also rises, the yield on price stays closer to flat and the yield on cost keeps climbing.</p>
@@ -280,10 +280,10 @@
         <h2>A worked example</h2>
         <p>You bought shares at an average cost of $50. The stock now trades at $75 and pays $2.00 a year, growing 6% annually:</p>
         <ul>
-          <li>Current yield: $2.00 ÷ $75 = <strong id="ex-current">—</strong>. That is what a new buyer gets today.</li>
-          <li>Your yield on cost: $2.00 ÷ $50 = <strong id="ex-yoc">—</strong>, half again as high because you paid two-thirds of the current price.</li>
-          <li>In five years the dividend is about $2.68, so your YoC reaches <strong id="ex-yoc5">—</strong>; in ten years it is about $3.58 and your YoC is <strong id="ex-yoc10">—</strong>.</li>
-          <li>Across ten years you collect roughly <strong id="ex-total">—</strong> of dividends per share, and your capital gain is <strong id="ex-gain">—</strong>.</li>
+          <li>Current yield: $2.00 ÷ $75 = <strong id="ex-current">2.67%</strong>. That is what a new buyer gets today.</li>
+          <li>Your yield on cost: $2.00 ÷ $50 = <strong id="ex-yoc">4.00%</strong>, half again as high because you paid two-thirds of the current price.</li>
+          <li>In five years the dividend is about $2.68, so your YoC reaches <strong id="ex-yoc5">5.35%</strong>; in ten years it is about $3.58 and your YoC is <strong id="ex-yoc10">7.16%</strong>.</li>
+          <li>Across ten years you collect roughly <strong id="ex-total">$26.36</strong> of dividends per share, and your capital gain is <strong id="ex-gain">50.0%</strong>.</li>
         </ul>
         <p>Nothing in that list required a single decision after the purchase. The dividend grew because the company raised it, and the yield on cost rose as a mechanical consequence.</p>
 
@@ -365,7 +365,7 @@
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span>DiviCalc</span>
+          <span>WebCalcHub</span>
         </a>
         <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
       </div>
@@ -389,9 +389,9 @@
         <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
       </div>
     </div>
-    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <p class="footer-disclaimer">WebCalcHub is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> DiviCalc</span>
+      <span>© <span data-year>2026</span> WebCalcHub</span>
       <span>Built for long-term dividend investors.</span>
     </div>
   </div>

@@ -65,9 +65,24 @@ produces every figure, including the prose examples.
 Trailing yields/distributions were read from stockanalysis.com (S&P Global
 Market Intelligence data) and the issuers' pages on 2026-12-15 (first ten
 tickers) and 2026-12-16/17 (the ten added on 2026-12-17), and are quoted with
-that date on every page. When refreshing, update the page's
-`window.DIVICALC_PAGE` numbers, the snapshot strip, the assumptions table and
-the FAQ answers that quote a dollar figure, then re-check `sitemap.xml`.
+that date on every page. Rather than editing those figures by hand, run the two
+scripts that keep the English HTML in step with the daily data file:
+
+```
+python3 tools/sync_presets_en.py     # preset, snapshot, ticker cards and the prose
+                                     # numbers that quote them ← market-data.json
+python3 tools/prerender_en.py        # fills the result panel, $10,000 card and
+                                     # the 20-row year table with what the page
+                                     # controller renders on first load
+```
+
+`tools/prerender_en.js` (Node, run by the Python wrapper) requires
+`assets/js/divicalc-core.js` — the same model the browser runs — and copies the
+string assembly from `page-ticker.js`, `page-snowball.js`, `page-goal.js`,
+`page-average.js` and `page-yoc.js`. It reads the inputs out of each HTML file,
+so the baked answer is what a visitor with JavaScript off or a crawler actually
+receives. `tests/e2e_en.py` compares all 24 pages' static values against the
+browser rendering with `market-data.json` blocked and fails on any drift.
 
 ## Korean pages (`/ko/`)
 
@@ -91,7 +106,10 @@ python3 tools/build_ko.py      # writes ko/index.html + ko/<slug>.html, patches 
   (default 1,345원 = 2026-12-17 Seoul close 1,344.80), and the 1,000만 원 /
   1억 원 payout math.
 - `assets/js/ko-calc.js` — one controller for the hub and the ticker pages.
-  Tax preset is Korea's 15.4% (14% + 1.4% local), editable to 0% or 16.4%.
+  Tax preset is 15.0%: US withholding on a US-listed dividend, with the Korean
+  15.4% (14% + 1.4% local) fully offset by the foreign tax credit, so nothing
+  more is withheld or filed below the 2,000만 원 financial-income threshold.
+  Domestic-listed ETFs and Korean stocks keep 15.4% — editable to 0% or 15.4%.
 - `tools/prerender.py` — fills the result card, the payout cards and the 20-row
 yearly table with the numbers the default inputs produce, so the HTML a crawler
 receives is a filled calculator rather than `0원`. It ports `snowball()` and the
@@ -148,6 +166,12 @@ pairs, JSON-LD, FAQ count, duplicate ids, broken links, 600+ words of prose,
 49-URL sitemap) and `python3 tests/e2e_ko.py` (headless Chromium — every
 calculator, the 원 payout cards, tax/FX/DRIP inputs, hub presets, mobile width,
 zero console errors).
+
+English pages: `python3 tests/e2e_en.py` (headless Chromium — the result
+panel, $10,000 card and year table are filled on all 24 pages; every static
+value equals the browser rendering with `market-data.json` blocked; every
+preset equals `market-data.json`; the brand is `WebCalcHub` everywhere; HDV is
+quarterly; zero console errors).
 
 Japanese pages: `python3 tests/check_ja.py` (static — hreflang quad, JSON-LD in
 Japanese, tax explainer present, 1,200+ characters of prose, 49-URL sitemap, and

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-webcalchub — /ja/ ページビルドスクリプト。
+WebCalcHub — /ja/ ページビルドスクリプト。
 
     python3 tools/build_ja.py
 
@@ -74,7 +74,7 @@ def head(page, slug, canon_ja, canon_en):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1e33">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="webcalchub">
+<meta property="og:site_name" content="WebCalcHub">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -99,11 +99,11 @@ def head(page, slug, canon_ja, canon_en):
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="webcalchub ホーム">
+    <a class="brand" href="./" aria-label="WebCalcHub ホーム">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>DiviCalc<small>配当金計算ツール</small></span>
+      <span>WebCalcHub<small>配当金計算ツール</small></span>
     </a>
     <div class="lang-switch" aria-label="言語の切り替え">
       <a href="{canon_en.replace(BASE, '') or '/'}" hreflang="en" lang="en">EN</a>
@@ -508,7 +508,7 @@ def footer():
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span>DiviCalc</span>
+          <span>WebCalcHub</span>
         </a>
         <p class="about">配当金・分配金の計算ツール。会員登録もサーバー保存もなく、ブラウザだけで計算します。</p>
       </div>
@@ -531,14 +531,14 @@ def footer():
       </div>
       <div>
         <h4>ほかの言語</h4>
-        <a href="/">DiviCalc（English）</a>
+        <a href="/">WebCalcHub（English）</a>
         <a href="/ko/">배당금 계산기（한국어）</a>
         <p class="about">本サイトは投資・税務・法律の助言を行うものではなく、金融商品取引業者でもありません。</p>
       </div>
     </div>
-    <p class="footer-disclaimer">webcalchub はブローカー・投資助言者・金融機関ではありません。表示される数値はすべて入力した前提から計算した仮定の結果で、実際の結果とは異なります。税率と口座の条件は人によって異なるため、納税の前に専門家へ確認してください。</p>
+    <p class="footer-disclaimer">WebCalcHub はブローカー・投資助言者・金融機関ではありません。表示される数値はすべて入力した前提から計算した仮定の結果で、実際の結果とは異なります。税率と口座の条件は人によって異なるため、納税の前に専門家へ確認してください。</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> webcalchub</span>
+      <span>© <span data-year>2026</span> WebCalcHub</span>
       <span>米国株の配当金を円で計算する</span>
     </div>
   </div>
@@ -745,7 +745,7 @@ HUB_FAQ = [
     ),
     (
         "新NISAだと税金はどう変わりますか？",
-        "新NISAの成長投資枠で買った米国株・ETFの分配金は、日本国内では非課税です。米国の源泉徴収10%だけが引かれるので、手取りは分配金の90%。特定口座（実効28.285%）と比べて年間で約18.3ポイント手取りが増えます。ただし年間投資枠（成長投資枠240万円、生涯1,200万円）の範囲内であることが条件です。",
+        "新NISAの成長投資枠で買った米国株・ETFの分配金は、日本国内では非課税です。米国の源泉徴収10%だけが引かれるので、手取りは分配金の90%。特定口座（実効28.285%）と比べて年間で約18.3ポイント手取りが増えます。ただし年間投資枠（成長投資枠240万円、生涯1,200万円）の範囲内であることが条件です。また非課税で受け取るには、証券会社の口座で受け取る「株式数比例配分方式」を選んでおく必要があります。配当金領収証方式や登録配当金受領口座方式ではNISAの非課税が適用されません。",
     ),
     (
         "分配金の再投資（複利）を切るとどうなりますか？",

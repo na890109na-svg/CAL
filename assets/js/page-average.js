@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DiviCalc — page controller: Stock Average Down
+   WebCalcHub — page controller: Stock Average Down
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var U = window.DiviUI;
   var D = document;
 

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DiviCalc — page controller: Dividend snowball & SCHD calculator (index)
+   WebCalcHub — page controller: Dividend snowball & SCHD calculator (index)
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var U = window.DiviUI;
   var D = document;
 
@@ -179,7 +179,7 @@
     U.setText("out-divs-note", "after " + C.fmtNumber(result.input.taxPct, 0) + "% tax · gross " + C.fmtMoney(active.totalDividendsGross));
 
     U.setText("out-monthly", C.fmtMoney(active.finalYearMonthlyNet));
-    U.setText("out-annual-note", "annual: " + C.fmtMoney(active.finalYearDividendsNet) + " · " + C.fmtPct(active.finalYieldPct, 2) + " of value");
+    U.setText("out-annual-note", "annual: " + C.fmtMoney(active.finalYearDividendsNet) + " · " + C.fmtPct(active.finalNetYieldPct, 2) + " of value (after tax)");
 
     var dripGain = result.dripOn.finalValue - result.dripOff.finalValue;
     U.setText("out-drip-gain", C.fmtMoney(dripGain));
@@ -283,7 +283,7 @@
       var i = last.input;
       var a = last.active;
       var text = [
-        "DiviCalc — dividend snowball projection",
+        "WebCalcHub — dividend snowball projection",
         i.years + " years · " + C.fmtPct(i.yieldPct, 1) + " yield · " + C.fmtPct(i.divGrowthPct, 1) + " dividend growth · " +
           C.fmtPct(i.priceGrowthPct, 1) + " price growth · " + C.fmtPct(i.taxPct, 0) + " tax · DRIP " + (i.drip ? "on" : "off"),
         "Initial " + C.fmtMoney(i.initial) + " + " + C.fmtMoney(i.monthly) + "/month",

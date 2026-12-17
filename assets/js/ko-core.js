@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DiviCalc — Korean layer (₩ formatting, FX, per-10-million payout math)
+   WebCalcHub — Korean layer (₩ formatting, FX, per-10-million payout math)
    Used only by the /ko/ pages. The projection itself comes from
    divicalc-core.js, which is currency-agnostic: it works in percentages,
    so feeding it won amounts and printing them in 원 is exact.

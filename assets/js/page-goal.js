@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DiviCalc — page controller: Monthly Dividend Goal
+   WebCalcHub — page controller: Monthly Dividend Goal
    ========================================================================== */
 (function () {
   "use strict";
 
-  var C = window.DiviCalc;
+  var C = window.WebCalcHub;
   var U = window.DiviUI;
   var D = document;
 
