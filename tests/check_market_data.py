@@ -77,6 +77,16 @@ def main() -> int:
     fx = data.get("usdkrw")
     check(isinstance(fx, (int, float)) and 500 <= fx <= 3000, f"usdkrw {fx!r}")
 
+    # 円/ドル — the /ja/ pages convert with this; 70〜250 catches a wrong quote.
+    jpy = data.get("usdjpy")
+    check(isinstance(jpy, (int, float)) and 70 <= jpy <= 250, f"usdjpy {jpy!r}")
+    jpy_asof = data.get("jpyAsOf")
+    try:
+        age = (datetime.now().date() - date.fromisoformat(str(jpy_asof))).days
+        check(0 <= age <= args.max_age_days + 2, f"jpyAsOf {jpy_asof} is {age} days old")
+    except ValueError:
+        problems.append(f"jpyAsOf {jpy_asof!r} is not a date")
+
     if problems:
         print(f"{len(problems)} problem(s) in {DATA.relative_to(ROOT)}:")
         for p in problems:
@@ -85,7 +95,7 @@ def main() -> int:
 
     print(
         f"market-data.json ok — {len(tickers)} tickers, asOf {data.get('asOf')}, "
-        f"USDKRW {fx} ({data.get('fxAsOf')})"
+        f"USDKRW {fx} ({data.get('fxAsOf')}), USDJPY {jpy} ({jpy_asof})"
     )
     return 0
 

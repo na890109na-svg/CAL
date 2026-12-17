@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米国株・ETFの配当金計算ツール｜手取り28.285%・新NISA対応</title>
+<meta name="description" content="米国株・ETFの配当金（分配金）を円で計算。米国10%＋日本20.315%の二重課税を反映した手取り、新NISA（成長投資枠）なら10%だけの手取り、100万円・1,000万円の月額、20年の再投資まで無料で確認できます。">
+<link rel="canonical" href="https://webcalchub.com/ja/">
+<link rel="alternate" hreflang="ja" href="https://webcalchub.com/ja/">
+<link rel="alternate" hreflang="en" href="https://webcalchub.com/">
+<link rel="alternate" hreflang="ko" href="https://webcalchub.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://webcalchub.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webcalchub">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="米国株・ETFの配当金計算ツール｜手取り28.285%・新NISA対応">
+<meta property="og:description" content="米国株・ETFの配当金（分配金）を円で計算。米国10%＋日本20.315%の二重課税を反映した手取り、新NISA（成長投資枠）なら10%だけの手取り、100万円・1,000万円の月額、20年の再投資まで無料で確認できます。">
+<meta property="og:url" content="https://webcalchub.com/ja/">
+<meta property="og:image" content="https://webcalchub.com/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="米国株・ETFの配当金計算ツール｜手取り28.285%・新NISA対応">
+<meta name="twitter:description" content="米国株・ETFの配当金（分配金）を円で計算。米国10%＋日本20.315%の二重課税を反映した手取り、新NISA（成長投資枠）なら10%だけの手取り、100万円・1,000万円の月額、20年の再投資まで無料で確認できます。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/ja.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "米国株の配当金計算ツール",
+      "url": "https://webcalchub.com/ja/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScriptが必要です",
+      "inLanguage": "ja",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "description": "米国株・ETFの配当金（分配金）を円で計算。米国10%＋日本20.315%の二重課税を反映した手取り、新NISA（成長投資枠）なら10%だけの手取り、100万円・1,000万円の月額、20年の再投資まで無料で確認できます。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "配当金計算ツール",
+          "item": "https://webcalchub.com/ja/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "配当金計算ツールはどう使いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "円での投資額と分配金利回りを入れるだけです。初期投資額、毎月の積立額、ドル円レート、税率、利回り、分配金の成長率、株価の上昇率、期間を変えると、税引後の月平均分配金と最終的な評価額がその場で計算されます。計算はすべてブラウザの中で行われ、入力内容がサーバーに送られることはありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "税金は28.285%で合っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "特定口座（源泉徴収あり）で、確定申告をしない場合の実効税率です。米国が日米租税条約で10%を源泉徴収し、日本が20.315%（所得税15.315%＋住民税5%）を、米国で引かれた後の90%に対して課税します。10%＋20.315%×0.9＝28.285%が、受け取り時に引かれる合計になります。確定申告で外国税額控除を申請すれば米国分が戻り、実効約20.3%になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "新NISAだと税金はどう変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新NISAの成長投資枠で買った米国株・ETFの分配金は、日本国内では非課税です。米国の源泉徴収10%だけが引かれるので、手取りは分配金の90%。特定口座（実効28.285%）と比べて年間で約18.3ポイント手取りが増えます。ただし年間投資枠（成長投資枠240万円、生涯1,200万円）の範囲内であることが条件です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "分配金の再投資（複利）を切るとどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "受け取った分配金が新しい株を買わずに現金として積み上がります。総資産には加わりますが複利が働かないため、20年続けると再投資した場合と大きな差になります。グラフが両方を並べて表示し、「再投資効果」の欄がその差を円で示します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為替は結果にどう影響しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ドル円レートの欄は、株価と分配金の円換算、そして買える株数に使われます。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、レートそのものが金額を変えるわけではありません。ただし実際の入金額は、ドルの分配金を円に換える時点のレートで決まります。円安になれば同じ分配金の円換算額は増え、円高なら減ります。この計算機は今日の1本のレートで換算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "月10万円の分配金を受け取るには、いくら必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "特定口座（実効28.285%）で月10万円の手取りを得るには、税引前で年約167万円の分配金が必要です。利回り3%なら約5,580万円、4%なら約4,180万円、6%なら約2,790万円、8%なら約2,090万円。下の逆算表で目標額ごとに確認できます。利回りが高いほど必要な元本は減りますが、その分だけ元本の変動と減配のリスクが大きくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "計算結果をそのまま信じてもよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。市場から取っているのは分配金利回りだけで、成長率と税率は前提です。分配金が減ったり株価が下がったりすれば結果は変わり、外国税額控除・社会保険料・為替手数料は反映していません。「この前提ならこのくらい」という範囲として読み、利回りを低く、成長率を0%にして、もう一度計算してみてください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">計算機へスキップ</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="webcalchub ホーム">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>配当金計算ツール</small></span>
+    </a>
+    <div class="lang-switch" aria-label="言語の切り替え">
+      <a href="/" hreflang="en" lang="en">EN</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      <span class="on" lang="ja">日本語</span>
+    </div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
+      <a href="./">配当金計算ツール</a>
+      <a href="./#ticker-calculators">人気10銘柄</a>
+      <a href="#tax">税金とNISA</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">日本語の配当金計算ツール</span>
+      <h1>米国株の配当金計算ツール：手取りは月いくらになるか</h1>
+      <p class="lede">円での投資額と分配金利回りを入れるだけで、米国10%＋日本20.315%を引いた手取りと、20年後に月いくらになるかがすぐ出ます。人気10銘柄の専用計算ツールも揃っています。</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>手取りベースで計算</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>特定口座28.285%／新NISA10%</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>再投資の複利シミュレーション</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="calculator">
+    <div class="calc-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <div class="card-head">
+          <h2 id="inputs-title">あなたの配当プラン</h2>
+          <span class="sub">入力するとすぐ計算します</span>
+        </div>
+        <div class="card-pad">
+          <p class="field-label" id="presets-label">銘柄プリセット <span class="tag">参考値</span></p>
+          <div class="presets" role="group" aria-labelledby="presets-label">
+            <button type="button" class="preset" data-preset="schd" aria-pressed="true">
+              <span class="p-name">SCHD</span><span class="p-meta">3.2% ・ 増配重視</span>
+            </button>
+            <button type="button" class="preset" data-preset="jepi" aria-pressed="false">
+              <span class="p-name">JEPI</span><span class="p-meta">8.4% ・ 毎月分配</span>
+            </button>
+            <button type="button" class="preset" data-preset="voo" aria-pressed="false">
+              <span class="p-name">VOO</span><span class="p-meta">1.2% ・ S&amp;P500</span>
+            </button>
+            <button type="button" class="preset" data-preset="o" aria-pressed="false">
+              <span class="p-name">O ・ リアルティ</span><span class="p-meta">5.6% ・ 毎月分配</span>
+            </button>
+          </div>
+          <p class="hint" style="margin:-8px 0 18px">実際の分配金利回りを読み込んだプリセットです。選んだあともすべての値を変更できます。</p>
+
+          <p class="field-label" id="tax-presets-label">税金の前提 <span class="tag">切り替え</span></p>
+          <div class="tax-presets" role="group" aria-labelledby="tax-presets-label">
+            <button type="button" class="preset" data-tax="10" aria-pressed="false">
+              <span class="p-name">新NISA</span><span class="p-meta">米国10%のみ</span>
+            </button>
+            <button type="button" class="preset" data-tax="28.285" aria-pressed="true">
+              <span class="p-name">特定口座</span><span class="p-meta">実効28.285%</span>
+            </button>
+            <button type="button" class="preset" data-tax="0" aria-pressed="false">
+              <span class="p-name">税引前</span><span class="p-meta">税金なし</span>
+            </button>
+          </div>
+          <p class="hint tax-note" id="tax-preset-note">特定口座（源泉徴収あり）: 米国10%＋日本の20.315%（米国源泉後の90%に対して）＝実効28.285%。申告は原則不要です。</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-initial">初期投資額 <span class="tag">円</span></label>
+              <div class="input-shell">
+                <span class="affix">¥</span>
+                <input id="in-initial" type="text" inputmode="numeric" autocomplete="off" value="1,000,000" aria-describedby="in-initial-help">
+              </div>
+              <input id="in-initial-range" type="range" min="0" max="100000000" step="100000" value="1000000" aria-label="初期投資額のスライダー">
+              <p class="hint" id="in-initial-help">カンマなしでも入力できます。100万円 = 1,000,000円</p>
+            </div>
+            <div class="field">
+              <label for="in-monthly">毎月の積立額 <span class="tag">円</span></label>
+              <div class="input-shell">
+                <span class="affix">¥</span>
+                <input id="in-monthly" type="text" inputmode="numeric" autocomplete="off" value="30,000">
+              </div>
+              <input id="in-monthly-range" type="range" min="0" max="1000000" step="10000" value="30000" aria-label="毎月の積立額のスライダー">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-fx">ドル円レート</label>
+              <div class="input-shell">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.85" inputmode="decimal">
+                <span class="affix suffix">円</span>
+              </div>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.85" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-17 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+            </div>
+            <div class="field">
+              <label for="in-tax">税率（分配金）</label>
+              <div class="input-shell">
+                <input id="in-tax" type="number" min="0" max="60" step="0.005" value="28.285" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-tax-range" type="range" min="0" max="40" step="0.005" value="28.285" aria-label="税率のスライダー">
+              <p class="hint">28.285% = 米国10% + 日本20.315%×0.9。新NISAなら米国10%のみ、確定申告で外国税額控除を受けるなら20.3%前後です。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-yield">分配金利回り</label>
+            <div class="input-shell">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.19" inputmode="decimal">
+              <span class="affix suffix">%</span>
+            </div>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.19" aria-label="分配金利回りのスライダー">
+            <p class="hint" id="yield-hint">SCHDの直近12か月の利回り3.19%で始まります。狙いたい利回りに変えてください。</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="in-divgrowth">分配金の成長率（年）</label>
+              <div class="input-shell">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="5" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.1" value="5" aria-label="分配金の成長率のスライダー">
+            </div>
+            <div class="field">
+              <label for="in-pricegrowth">株価の上昇率（年）</label>
+              <div class="input-shell">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="5" inputmode="decimal">
+                <span class="affix suffix">%</span>
+              </div>
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.1" value="5" aria-label="株価の上昇率のスライダー">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-years">投資期間</label>
+            <div class="input-shell">
+              <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+              <span class="affix suffix">年</span>
+            </div>
+            <input id="in-years-range" type="range" min="1" max="50" step="1" value="20" aria-label="投資期間のスライダー">
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="in-drip" style="margin:0;cursor:pointer">
+              <span class="switch-copy">
+                <strong>分配金の再投資（複利）</strong>
+                <span id="drip-note">オン: 受け取った分配金で毎月買い増します</span>
+              </span>
+              <span class="switch">
+                <input id="in-drip" type="checkbox" checked aria-label="分配金の再投資">
+                <span class="track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top:14px">入力値はこのブラウザにだけ保存されます。サーバーには送信しません。</p>
+        </div>
+      </section>
+
+      <aside class="result-panel" aria-label="計算結果">
+        <div class="card">
+          <div class="result-hero">
+            <div class="rh-label" id="out-final-label">20年後の評価額（予想）</div>
+            <div class="rh-value" id="out-final">0円</div>
+            <div class="rh-sub" id="out-final-sub">&nbsp;</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="s-label">累計投資額</div>
+              <div class="s-value" id="out-contrib">0円</div>
+              <div class="s-note">自分で入れたお金</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">税引後の分配金合計</div>
+              <div class="s-value" id="out-divs">0円</div>
+              <div class="s-note" id="out-divs-note">税率 28.285%</div>
+            </div>
+            <div class="stat accent">
+              <div class="s-label">最終年の月平均分配金</div>
+              <div class="s-value" id="out-monthly">0円</div>
+              <div class="s-note" id="out-annual-note">年 0円</div>
+            </div>
+            <div class="stat">
+              <div class="s-label">再投資効果</div>
+              <div class="s-value" id="out-drip-gain">0円</div>
+              <div class="s-note">現金で受け取った場合との差</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">—</span></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card chart-card" aria-labelledby="chart-title" style="margin-top:22px">
+      <div class="card-head">
+        <h2 id="chart-title">再投資と現金受け取りの比較</h2>
+        <div class="chart-toolbar">
+          <div class="seg" role="group" aria-label="グラフの指標">
+            <button type="button" data-metric="value" aria-pressed="true">評価額</button>
+            <button type="button" data-metric="income" aria-pressed="false">年間分配金</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <div class="legend">
+          <span class="lg"><i style="background:#0fa968"></i> 再投資</span>
+          <span class="lg dashed"><i></i> 現金で受け取り</span>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="table-title" style="margin-top:22px">
+      <div class="card-head">
+        <h2 id="table-title"><span id="table-ticker">配当</span> の年次シミュレーション</h2>
+        <span class="sub" id="table-sub">分配金を再投資</span>
+      </div>
+      <div class="table-scroll" style="max-height:430px">
+        <table class="data-table" id="year-table">
+          <thead>
+            <tr>
+              <th scope="col">年</th>
+              <th scope="col">累計投資額</th>
+              <th scope="col">評価額</th>
+              <th scope="col">年間分配金</th>
+              <th scope="col">累計分配金</th>
+              <th scope="col">月平均分配金</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">分配金は入力した税率を適用した税引後の金額です。「月平均分配金」はその年の分配金を12で割った平均で、実際の支払い頻度とは異なります。</p>
+    </section>
+
+    <section class="section">
+      <div class="article">
+
+        <h2 id="what">この計算ツールが答える3つの問い</h2>
+        <p>米国株の配当金を計算するとき、実際に知りたいことは3つです。いまいくら受け取れるのか、その金額は毎年どれくらい増えるのか、税金と為替を引いたら手元にいくら残るのか。この計算ツールはその3つを1画面で答えます。利回りだけ入れても計算でき、分配金の成長率や株価の上昇率まで自分で決めることもできます。</p>
+        <p>計算は1か月単位で進みます。今月受け取った分配金が来月の株を買い、その株がまた分配金を生む。1年単位でざっくり計算すると20年後に大きくずれるため、月単位で回して表とグラフにそのまま出しています。分配金の再投資を切れば、同じ条件で現金として受け取った場合の結果が並びます。</p>
+        <p>日本の投資家にとって重要なのは、税金と為替です。この計算ツールは特定口座（源泉徴収あり）の実効税率28.285%を初期値にして、結果をすべて円で表示します。ドル円レートの欄は米国株の株価と分配金を円に換算するのに使い、銘柄別ページでは100万円・1,000万円を投資したときの税引後の手取りまでその場で確認できます。分配金はドルで入りますが、生活費は円で払うので、両方の数字を並べて見る必要があります。</p>
+        
+
+        <h2 id="tax">日本の投資家の手取り：10%＋20.315%＝実効28.285%</h2>
+        <p>米国株・米国ETFの分配金は、二段階で課税されます。まず米国が日米租税条約に基づいて<strong>10%</strong>を源泉徴収します（W-8BENの提出が前提）。残りが日本に渡り、日本で<strong>20.315%</strong>（所得税15.315%＋住民税5%）がかかります。日本の税は、米国で引かれた後の90%に対して計算されるため、受け取り時に引かれる合計は<strong>10%＋20.315%×0.9＝28.285%</strong>。これがこの計算機の既定値であり、「特定口座（源泉徴収あり）」で何もしない場合の手取りです。</p>
+        <p>取り戻す道もあります。確定申告で<strong>外国税額控除</strong>を申請すると、米国で払った10%分が日本の税から差し引かれ、実効負担は約20.3%まで下がります。ただし特定口座（源泉徴収あり）は「申告しなくてよい」が既定なので、取り戻すには自分で申告する必要があります。計算機の税率欄を20.3に変えれば、その場合の手取りがそのまま出ます。</p>
+        <p>もう一つの分岐が<strong>新NISA（成長投資枠）</strong>です。NISA口座で買った分配金は日本国内では非課税で、米国の10%だけが引かれます。つまり手取りは分配金の90%。利回り3%台のETFのように分配金そのものが目的の商品では、この18.3ポイントの差が毎年効いてきます。ただしNISA口座でも米国の源泉徴収は逃げられず、年間投資枠（成長投資枠240万円、生涯1,200万円）の管理も必要です。</p>
+        <p>分配金は「配当所得」として扱われ、利回り3%台のETFだけを売買している分には確定申告が不要でも、他に副収入がある場合や、国民健康保険に加入している場合は保険料の算定に影響することがあります。税額はひとつの数字で決まらない、という前提で読んでください。</p>
+
+
+        <h2 id="account">新NISA・特定口座・一般口座、どれで持つか</h2>
+        <p><strong>新NISA（成長投資枠）</strong>は、分配金の日本国内課税が0%になります。米国10%だけが引かれるので手取りは90%。年間240万円・生涯1,200万円の枠があり、米国ETFや個別株は成長投資枠の対象です（つみたて投資枠は対象商品が限定され、米国ETFは基本的に対象外）。売却しても枠は翌年に復活しますが、年間枠を超えた分は特定口座に戻すことになります。</p>
+        <p><strong>特定口座（源泉徴収あり）</strong>は、受け取り時に米国10%と日本20.315%が引かれ、実効28.285%。確定申告は原則不要で、手間が最も少ない持ち方です。外国税額控除で取り戻したい場合だけ、自分で申告します。</p>
+        <p><strong>一般口座・特定口座（源泉徴収なし）</strong>は、自分で年間の損益を計算して申告します。分配金からも自分で納税することになり、外国税額控除もこの申告で受けます。手間は増えますが、他の所得と通算できる余地があります。</p>
+        <p>計算機の税率欄に10を入れれば新NISA、28.285のままなら特定口座、0にすれば税引前の金額です。同じ投資額・同じ銘柄でも、置き場所だけで毎年の手取りが2割前後変わることを、数字で確かめてください。</p>
+
+
+        <h2 id="compare">人気10銘柄を、数字で比べる</h2>
+        <p>利回りだけを見ればJEPQやJEPIが圧倒的です。ただし利回りの高い商品は、その分だけ元本の変動が大きく、分配金の性格も異なります。下の表は100万円と1,000万円を投資したときの、特定口座（実効28.285%）での月平均の手取りを同じ条件で並べたものです。</p>
+        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">ティッカー</th><th scope="col">商品</th><th scope="col">分配金利回り</th><th scope="col">支払頻度</th><th scope="col">100万円の月額（税引後）</th><th scope="col">1,000万円の月額（税引後）</th></tr></thead><tbody><tr><td><a href="vym-dividend-calculator">VYM</a></td><td>バンガード・ハイ・ディビデンド・イールドETF</td><td>2.40%</td><td>四半期分配</td><td>1,431円</td><td>14,314円</td></tr><tr><td><a href="hdv-dividend-calculator">HDV</a></td><td>iShares Core 高配当ETF</td><td>3.16%</td><td>四半期分配</td><td>1,886円</td><td>18,864円</td></tr><tr><td><a href="spyd-dividend-calculator">SPYD</a></td><td>SPDRポートフォリオ S&amp;P500 高配当ETF</td><td>4.43%</td><td>四半期分配</td><td>2,646円</td><td>26,458円</td></tr><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>シュワブ 米国配当株式ETF</td><td>3.19%</td><td>四半期分配</td><td>1,904円</td><td>19,044円</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JPモルガン エクイティ・プレミアム・インカムETF</td><td>8.44%</td><td>毎月分配</td><td>5,045円</td><td>50,445円</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</td><td>13.34%</td><td>毎月分配</td><td>7,974円</td><td>79,740円</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>バンガード S&amp;P500 ETF</td><td>1.16%</td><td>四半期分配</td><td>694円</td><td>6,938円</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>リアルティ・インカム（リート）</td><td>5.61%</td><td>毎月分配</td><td>3,354円</td><td>33,540円</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>コカ・コーラ（個別株）</td><td>2.28%</td><td>四半期配当</td><td>1,360円</td><td>13,603円</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>メイン・ストリート・キャピタル（BDC）</td><td>7.79%</td><td>毎月配当</td><td>4,655円</td><td>46,547円</td></tr></tbody></table></div>
+        <p>読み方はかんたんです。SCHD・VYM・VOO・KOは利回りが低い代わりに分配金が毎年増え、株価も一緒に上がる構造です。JEPI・JEPQ・SPYDはオプションや高配当セクターで当面の現金を作りますが、元本の成長は緩やかです。OとMAINは毎月の分配が安定していて、MAINは特別配当が付きます。どれが優れているかではなく、「いま使うお金」が必要なのか「20年後の大きな金額」が必要なのかで選ぶ問題です。</p>
+        
+
+        <h2 id="reverse">月いくらほしいかから、必要なお金を逆算する</h2>
+        <p>「毎月10万円の分配金がほしい」という目標から逆算すると、必要な元本がはっきりします。下の表は特定口座（実効28.285%）でその手取りを得るために、利回りごとに必要な投資額を計算したものです。税引前の年間分配金は、月の目標額×12を0.71715で割って求めています。</p>
+        <div class="table-scroll" id="reverse-table"><table class="data-table"><thead><tr><th scope="col">ほしい手取り（月）</th><th scope="col">3%</th><th scope="col">4%</th><th scope="col">6%</th><th scope="col">8%</th></tr></thead><tbody><tr><td>月3万円</td><td>1,673万円</td><td>1,255万円</td><td>837万円</td><td>627万円</td></tr><tr><td>月5万円</td><td>2,789万円</td><td>2,092万円</td><td>1,394万円</td><td>1,046万円</td></tr><tr><td>月10万円</td><td>5,578万円</td><td>4,183万円</td><td>2,789万円</td><td>2,092万円</td></tr><tr><td>月20万円</td><td>1億1,155万円</td><td>8,366万円</td><td>5,578万円</td><td>4,183万円</td></tr></tbody></table></div>
+        <p>表から分かるのは、利回りを上げるほど必要な元本は減るけれど、その分だけ元本が大きく振れるということです。利回り8%で月10万円を狙うなら約2,090万円。同じ2,090万円を利回り6%の商品に入れれば月7万5千円ほどにしかなりませんが、元本の下落は小さくなります。目標額と、耐えられる変動幅の両方から選んでください。</p>
+        
+
+        <h2 id="how">計算機が置いている前提</h2>
+        <p>分配金利回りは各商品の直近12か月の分配金を現在の株価で割った値です。分配金の成長率と株価の上昇率は、過去の記録と商品の構造から選んだ仮定で、画面から自由に変えられます。税率は28.285%の単一値で、外国税額控除や社会保険料の算定は反映していません。</p>
+        <p>ドル円レートは2026年12月17日時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
+        
+
+        <h2 id="limits">この計算機がやっていないこと</h2>
+        <p>為替は今日の1本のレートに固定しています。円で投資した米国資産の円建てリターンは、株価と為替の両方で決まりますが、このモデルはドル建ての成長率だけを反映し、為替の変動は入れていません。円安になれば同じドルの分配金の円換算額は増え、円高なら減ります。1ドル＝161.85円から150円になれば、円建ての取り分は7%ほど目減りします。為替欄を動かせば、買える株数と円換算の株価がどう変わるかがすぐ分かります。</p>
+        <p>税率はひとつの数字です。外国税額控除、住民税の均等割、国民健康保険料の算定、為替手数料、証券会社の手数料、分配金の増減や減配、NISA枠の使い残しは入っていません。利回り3%台のETFの分配金が将来も同じ額で続く保証もありません。計算結果は予測ではなく、置いた前提を数字に変えたものです。</p>
+
+        <div class="callout">
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026年12月時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">よくある質問</h2>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>配当金計算ツールはどう使いますか？</summary>
+          <div class="a"><p>円での投資額と分配金利回りを入れるだけです。初期投資額、毎月の積立額、ドル円レート、税率、利回り、分配金の成長率、株価の上昇率、期間を変えると、税引後の月平均分配金と最終的な評価額がその場で計算されます。計算はすべてブラウザの中で行われ、入力内容がサーバーに送られることはありません。</p></div>
+        </details>
+        <details>
+          <summary>税金は28.285%で合っていますか？</summary>
+          <div class="a"><p>特定口座（源泉徴収あり）で、確定申告をしない場合の実効税率です。米国が日米租税条約で10%を源泉徴収し、日本が20.315%（所得税15.315%＋住民税5%）を、米国で引かれた後の90%に対して課税します。10%＋20.315%×0.9＝28.285%が、受け取り時に引かれる合計になります。確定申告で外国税額控除を申請すれば米国分が戻り、実効約20.3%になります。</p></div>
+        </details>
+        <details>
+          <summary>新NISAだと税金はどう変わりますか？</summary>
+          <div class="a"><p>新NISAの成長投資枠で買った米国株・ETFの分配金は、日本国内では非課税です。米国の源泉徴収10%だけが引かれるので、手取りは分配金の90%。特定口座（実効28.285%）と比べて年間で約18.3ポイント手取りが増えます。ただし年間投資枠（成長投資枠240万円、生涯1,200万円）の範囲内であることが条件です。</p></div>
+        </details>
+        <details>
+          <summary>分配金の再投資（複利）を切るとどうなりますか？</summary>
+          <div class="a"><p>受け取った分配金が新しい株を買わずに現金として積み上がります。総資産には加わりますが複利が働かないため、20年続けると再投資した場合と大きな差になります。グラフが両方を並べて表示し、「再投資効果」の欄がその差を円で示します。</p></div>
+        </details>
+        <details>
+          <summary>為替は結果にどう影響しますか？</summary>
+          <div class="a"><p>ドル円レートの欄は、株価と分配金の円換算、そして買える株数に使われます。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、レートそのものが金額を変えるわけではありません。ただし実際の入金額は、ドルの分配金を円に換える時点のレートで決まります。円安になれば同じ分配金の円換算額は増え、円高なら減ります。この計算機は今日の1本のレートで換算します。</p></div>
+        </details>
+        <details>
+          <summary>月10万円の分配金を受け取るには、いくら必要ですか？</summary>
+          <div class="a"><p>特定口座（実効28.285%）で月10万円の手取りを得るには、税引前で年約167万円の分配金が必要です。利回り3%なら約5,580万円、4%なら約4,180万円、6%なら約2,790万円、8%なら約2,090万円。下の逆算表で目標額ごとに確認できます。利回りが高いほど必要な元本は減りますが、その分だけ元本の変動と減配のリスクが大きくなります。</p></div>
+        </details>
+        <details>
+          <summary>計算結果をそのまま信じてもよいですか？</summary>
+          <div class="a"><p>いいえ。市場から取っているのは分配金利回りだけで、成長率と税率は前提です。分配金が減ったり株価が下がったりすれば結果は変わり、外国税額控除・社会保険料・為替手数料は反映していません。「この前提ならこのくらい」という範囲として読み、利回りを低く、成長率を0%にして、もう一度計算してみてください。</p></div>
+        </details>
+      </div>
+
+    </section>
+
+    <section class="section" id="ticker-calculators" aria-labelledby="tick-title">
+      <div class="section-head">
+        <p class="kicker">銘柄別の計算ツール</p>
+        <h2 id="tick-title">人気10銘柄の配当金計算ツール</h2>
+        <p>各ページはその商品の実際の分配金利回りと支払頻度で始まります。カードの金額は100万円を投資したときの、特定口座（実効28.285%）での月平均の手取りです。</p>
+      </div>
+      <div class="tick-grid">
+        <a class="tick-card" href="vym-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.40%</span></span>
+          <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,431円</span>
+        </a>
+        <a class="tick-card" href="hdv-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.16%</span></span>
+          <span class="tick-name">iShares Core 高配当ETF</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,886円</span>
+        </a>
+        <a class="tick-card" href="spyd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.43%</span></span>
+          <span class="tick-name">SPDRポートフォリオ S&amp;P500 高配当ETF</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,646円</span>
+        </a>
+        <a class="tick-card" href="schd-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.19%</span></span>
+          <span class="tick-name">シュワブ 米国配当株式ETF</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,904円</span>
+        </a>
+        <a class="tick-card" href="jepi-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.44%</span></span>
+          <span class="tick-name">JPモルガン エクイティ・プレミアム・インカムETF</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 5,045円</span>
+        </a>
+        <a class="tick-card" href="jepq-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.34%</span></span>
+          <span class="tick-name">JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,974円</span>
+        </a>
+        <a class="tick-card" href="voo-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.16%</span></span>
+          <span class="tick-name">バンガード S&amp;P500 ETF</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 694円</span>
+        </a>
+        <a class="tick-card" href="realty-income-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.61%</span></span>
+          <span class="tick-name">リアルティ・インカム（リート）</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,354円</span>
+        </a>
+        <a class="tick-card" href="ko-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
+          <span class="tick-name">コカ・コーラ（個別株）</span>
+          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,360円</span>
+        </a>
+        <a class="tick-card" href="main-dividend-calculator">
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.79%</span></span>
+          <span class="tick-name">メイン・ストリート・キャピタル（BDC）</span>
+          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,655円</span>
+        </a>
+      </div>
+      <p class="hint">分配金利回りは2026年12月時点の確認値です。投資助言ではありません。</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">配当金・分配金の計算ツール。会員登録もサーバー保存もなく、ブラウザだけで計算します。</p>
+      </div>
+      <div>
+        <h4>計算ツール</h4>
+        <a href="./">配当金計算ツール</a>
+        <a href="schd-dividend-calculator">SCHD</a>
+        <a href="jepi-dividend-calculator">JEPI</a>
+        <a href="voo-dividend-calculator">VOO</a>
+        <a href="realty-income-dividend-calculator">リアルティ・インカム（O）</a>
+        <a href="#ticker-calculators">10銘柄すべて</a>
+      </div>
+      <div>
+        <h4>サイト情報</h4>
+        <a href="/about">運営者情報</a>
+        <a href="/privacy">プライバシーポリシー</a>
+        <a href="/terms">利用規約</a>
+        <a href="/disclaimer">免責事項</a>
+        <a href="/contact">お問い合わせ</a>
+      </div>
+      <div>
+        <h4>ほかの言語</h4>
+        <a href="/">DiviCalc（English）</a>
+        <a href="/ko/">배당금 계산기（한국어）</a>
+        <p class="about">本サイトは投資・税務・法律の助言を行うものではなく、金融商品取引業者でもありません。</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">webcalchub はブローカー・投資助言者・金融機関ではありません。表示される数値はすべて入力した前提から計算した仮定の結果で、実際の結果とは異なります。税率と口座の条件は人によって異なるため、納税の前に専門家へ確認してください。</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> webcalchub</span>
+      <span>米国株の配当金を円で計算する</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.DIVICALC_PAGE = {"ticker": "配当ポートフォリオ", "key": "hub", "slug": "", "unit": "株", "yieldPct": 3.19, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.285, "price": 0, "perShare": 0, "paymentsPerYear": 4, "fx": 161.85};
+</script>
+<script src="../assets/js/divicalc-core.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/market-live.js"></script>
+<script src="../assets/js/ja-core.js"></script>
+<script src="../assets/js/ja-calc.js"></script>
+</body>
+</html>

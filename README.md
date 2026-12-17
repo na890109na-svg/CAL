@@ -19,6 +19,10 @@ Deploy target: Cloudflare Pages with **no build command** and an empty output di
 | `404.html` | Not-found page |
 | `ko/index.html` | Korean hub (`/ko/`) — 배당금 계산기 in 원, presets, 10-ticker comparison |
 | `ko/*.html` | Korean per-ticker calculators (10 stocks, 1:1 with the English slugs) |
+| `ja/index.html` | Japanese hub (`/ja/`) — 配当金計算ツール in 円, 新NISA presets, 10-ticker comparison |
+| `ja/*.html` | Japanese per-ticker calculators (10 stocks, 1:1 with the English slugs) |
+| `terms.html` | Terms of use (with a Japanese summary) |
+| `disclaimer.html` | Investment disclaimer (with a Japanese summary) |
 | `sitemap.xml`, `robots.txt` | SEO |
 
 ## Structure
@@ -95,6 +99,35 @@ When refreshing a ticker, change the numbers in `tools/ko_content.py` and any
 sentence that quotes a figure, then re-run the build. The FX preset lives in
 `ko_content.py` (`FX`) and `assets/js/ko-core.js` (`FX_DEFAULT`) — update both.
 
+## Japanese pages (`/ja/`)
+
+Eleven Japanese pages: a hub at `/ja/` and ten ticker calculators (`vym-`,
+`hdv-`, `spyd-`, `schd-`, `jepi-`, `jepq-`, `voo-`, `realty-income-`, `ko-`,
+`main-`). Each page carries `hreflang="ja"` / `en` / `ko` (where a Korean page
+exists) / `x-default` and an `EN | 한국어 | 日本語` switch in the header.
+
+```
+python3 tools/build_ja.py      # writes ja/index.html + ja/<slug>.html, patches the
+                               # English/Korean pages, refreshes sitemap.xml
+```
+
+- `tools/ja_content.py` — per-ticker Japanese copy, growth assumptions and FAQ.
+  **Prices, trailing distributions and the USD/JPY rate are not in this file:**
+  the build reads `assets/data/market-data.json` (`usdjpy`) and computes every
+  yen figure from it, so a rebuild picks up the latest close.
+- `assets/js/ja-core.js` — 円 formatting (1,234,567円, 万円/億円), the ドル円 rate,
+  and the 100万円 / 1,000万円 payout math.
+- `assets/js/ja-calc.js` — one controller for the hub and the ticker pages, with
+  the three Japanese tax presets: 新NISA (10% US only) / 特定口座 (28.285% =
+  10% + 20.315% × 0.9) / 税引前 (0%).
+- `assets/css/ja.css` — Japanese typography (Hiragino/Noto Sans JP/Yu Gothic
+  fallback) plus the payout cards and the tax-preset selector.
+
+`usdjpy` and `jpyAsOf` are written by `tools/update_market_data.py` alongside
+`usdkrw`, so the daily refresh keeps all three language versions current.
+Rebuild the pages (`build_ja.py` / `build_ko.py`) after a data change if you
+want the article prose to quote the new figures as well.
+
 ## Tests
 
 `tests/check_tickers.py` loads every per-ticker page in headless Chromium and
@@ -103,9 +136,16 @@ ticker grid: `python3 tests/check_tickers.py` (needs Playwright).
 
 Korean pages have their own pair: `python3 tests/check_ko.py` (static — hreflang
 pairs, JSON-LD, FAQ count, duplicate ids, broken links, 600+ words of prose,
-38-URL sitemap) and `python3 tests/e2e_ko.py` (headless Chromium — every
+49-URL sitemap) and `python3 tests/e2e_ko.py` (headless Chromium — every
 calculator, the 원 payout cards, tax/FX/DRIP inputs, hub presets, mobile width,
-zero console errors). The formula
+zero console errors).
+
+Japanese pages: `python3 tests/check_ja.py` (static — hreflang quad, JSON-LD in
+Japanese, tax explainer present, 1,200+ characters of prose, 49-URL sitemap, and
+that the English/Korean counterparts link back) and `python3 tests/e2e_ja.py`
+(headless Chromium — 円 results, 100万円/1,000万円 cards against the Python model,
+the three tax presets, USD/JPY from `market-data.json`, DRIP, money inputs,
+mobile width, zero console errors). The formula
 test suite and the link/SEO checker used during development are kept outside this
 repository so the deployment stays a pure static bundle.
 

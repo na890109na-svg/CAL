@@ -7,6 +7,8 @@
    API key on the page.
 
    The page controllers call DiviMarket.load(function (data) { ... }) once.
+   The file carries the last close, the trailing distribution, the 원/달러 rate
+   (usdkrw) and the 円/ドル rate (usdjpy).
    If the fetch fails — offline visitor, a Cloudflare hiccup, a deploy in
    flight — the callback gets null and the calculator keeps the values that
    were baked into the HTML, so nothing on the page breaks.
@@ -23,9 +25,19 @@
 
   function clean(src) {
     if (!src || typeof src !== "object" || !src.tickers) return null;
-    var out = { asOf: src.asOf || null, usdkrw: 0, fxAsOf: src.fxAsOf || null, tickers: {} };
+    var out = {
+      asOf: src.asOf || null,
+      usdkrw: 0,
+      fxAsOf: src.fxAsOf || null,
+      usdjpy: 0,
+      jpyAsOf: src.jpyAsOf || null,
+      tickers: {}
+    };
     var fx = Number(src.usdkrw);
     if (isFinite(fx) && fx > 0) out.usdkrw = fx;
+    /* 円/ドル — the /ja/ pages convert with it; 70〜250 is a sanity band. */
+    var jpy = Number(src.usdjpy);
+    if (isFinite(jpy) && jpy >= 70 && jpy <= 250) out.usdjpy = jpy;
     Object.keys(src.tickers).forEach(function (symbol) {
       var t = src.tickers[symbol] || {};
       var price = Number(t.price);
@@ -98,7 +110,7 @@
     });
   }
 
-  /** 2026-12-16 → "Dec 16, 2026" (en) or "2026-12-16" (ko). */
+  /** 2026-12-16 → "Dec 16, 2026" (en), "2026-12-16" (ko), "2026年12月16日" (ja). */
   function formatDate(iso, style) {
     if (!iso || typeof iso !== "string") return "";
     var parts = iso.split("-");
@@ -106,6 +118,10 @@
     if (style === "ko") return iso;
     var m = parseInt(parts[1], 10);
     var d = parseInt(parts[2], 10);
+    if (style === "ja") {
+      if (!m || !d) return iso;
+      return parts[0] + "年" + m + "月" + d + "日";
+    }
     if (!m || !d || !MONTHS[m - 1]) return iso;
     return MONTHS[m - 1] + " " + d + ", " + parts[0];
   }

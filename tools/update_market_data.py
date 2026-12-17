@@ -6,6 +6,9 @@ Pulls the latest close, the trailing-twelve-month distribution and the
 원/달러 rate for the 20 tickers that have a calculator page, then writes
 assets/data/market-data.json, which every calculator reads at page load.
 
+The file also carries the 円/ドル rate (usdjpy) that the Japanese /ja/ pages
+convert with, so one refresh feeds all three language versions.
+
     python3 tools/update_market_data.py            # fetch, write if changed
     python3 tools/update_market_data.py --dry-run  # fetch, print, never write
     python3 tools/update_market_data.py --check    # exit 1 when the file is stale
@@ -67,12 +70,15 @@ TICKERS: list[tuple[str, int]] = [
     ("MO", 4),
 ]
 
-FX_SYMBOL = "USDKRW=X"
+# (json key, yahoo symbol, min, max, as-of key, label)
+FX_PAIRS: list[tuple[str, str, float, float, str, str]] = [
+    ("usdkrw", "USDKRW=X", 500.0, 3000.0, "fxAsOf", "원/달러"),
+    ("usdjpy", "USDJPY=X", 70.0, 250.0, "jpyAsOf", "엔/달러"),
+]
 
 PRICE_MIN, PRICE_MAX = 0.5, 5000.0
 DIV_MIN, DIV_MAX = 0.0001, 500.0
 YIELD_MIN, YIELD_MAX = 0.05, 40.0
-FX_MIN, FX_MAX = 500.0, 3000.0
 
 MIN_FRESH_RATIO = 0.8
 TIMEOUT = 25
@@ -200,24 +206,30 @@ def build(previous: dict) -> tuple[dict, list[str], int]:
                 entry["status"] = "missing"
         tickers[symbol] = entry
 
-    # 원/달러 — one quote, kept from the file when the quote fails.
-    prev_fx = previous.get("usdkrw")
-    fx, fx_asof = prev_fx, previous.get("fxAsOf")
-    try:
-        fx_result = yahoo_chart(FX_SYMBOL, years=1)
-        fx_price = float((fx_result.get("meta") or {}).get("regularMarketPrice"))
-        if not valid_number(fx_price, FX_MIN, FX_MAX):
-            raise ValueError(f"fx out of range: {fx_price!r}")
-        fx = round(fx_price, 2)
-        fx_asof = market_date(fx_result).isoformat()
-    except Exception as exc:  # noqa: BLE001
-        notes.append(f"  ! USDKRW: {exc} — keeping previous rate {prev_fx}")
+    # 환율 — one quote per pair, kept from the file when the quote fails.
+    rates: dict[str, object] = {}
+    for key, symbol, lo, hi, asof_key, label in FX_PAIRS:
+        prev_value = previous.get(key)
+        value, value_asof = prev_value, previous.get(asof_key)
+        try:
+            fx_result = yahoo_chart(symbol, years=1)
+            fx_price = float((fx_result.get("meta") or {}).get("regularMarketPrice"))
+            if not valid_number(fx_price, lo, hi):
+                raise ValueError(f"fx out of range: {fx_price!r}")
+            value = round(fx_price, 2)
+            value_asof = market_date(fx_result).isoformat()
+        except Exception as exc:  # noqa: BLE001
+            notes.append(f"  ! {label} ({symbol}): {exc} — keeping previous rate {prev_value}")
+        rates[key] = value
+        rates[asof_key] = value_asof
 
     as_of = max((t["asOf"] for t in tickers.values() if t.get("asOf")), default=None)
     data = {
         "asOf": as_of,
-        "usdkrw": fx,
-        "fxAsOf": fx_asof,
+        "usdkrw": rates["usdkrw"],
+        "fxAsOf": rates["fxAsOf"],
+        "usdjpy": rates["usdjpy"],
+        "jpyAsOf": rates["jpyAsOf"],
         "source": "Yahoo Finance chart API (last close + trailing 12-month distributions)",
         "tickers": tickers,
     }
@@ -270,6 +282,7 @@ def main() -> int:
             f"{('%.2f%%' % yld) if yld else '   —':>7}  {t.get('asOf') or '—'}  {t['status']}"
         )
     print(f"  USDKRW {data['usdkrw']} ({data['fxAsOf']})")
+    print(f"  USDJPY {data['usdjpy']} ({data['jpyAsOf']})")
 
     if fresh < total * MIN_FRESH_RATIO:
         print(

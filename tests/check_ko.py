@@ -13,7 +13,7 @@ Checks, for every ko/*.html:
   * AdSense snippet with pub-7157750369380683
   * at least 600 words of Korean prose in the article body
 Then checks the English target of each hreflang carries the ko link back,
-and that sitemap.xml lists all 38 URLs.
+and that sitemap.xml lists all 49 URLs (38 + the 11 Japanese pages).
 """
 
 import json
@@ -164,8 +164,8 @@ def check_sitemap():
     tree = ET.parse(path)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
-    if len(locs) != 38:
-        fail("sitemap.xml", f"{len(locs)} URLs, want 38")
+    if len(locs) != 49:
+        fail("sitemap.xml", f"{len(locs)} URLs, want 49 (38 + 11 Japanese)")
     for slug in [""] + SLUGS:
         want = f"{BASE}/ko/{slug}"
         if want not in locs:

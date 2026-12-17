@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclaimer — Hypothetical Results and Investment Risk | DiviCalc</title>
+<meta name="description" content="What DiviCalc's numbers are and are not: hypothetical projections from your own assumptions, public dividend data, general tax rates, and the risks that no calculator can remove.">
+<link rel="canonical" href="https://webcalchub.com/disclaimer">
+<link rel="alternate" hreflang="en" href="https://webcalchub.com/disclaimer">
+<link rel="alternate" hreflang="x-default" href="https://webcalchub.com/disclaimer">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a1e33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DiviCalc">
+<meta property="og:title" content="Disclaimer — DiviCalc">
+<meta property="og:description" content="Hypothetical projections, public dividend data, general tax rates, and the risks no calculator can remove.">
+<meta property="og:url" content="https://webcalchub.com/disclaimer">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7157750369380683" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="DiviCalc home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>DiviCalc<small>Dividend calculators</small></span>
+    </a>
+    <div class="lang-switch" aria-label="Language">
+      <span class="on" lang="en">EN</span>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    </div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="./">Snowball &amp; SCHD</a>
+      <a href="monthly-dividend-goal">Monthly Goal</a>
+      <a href="stock-average-calculator">Average Down</a>
+      <a href="yield-on-cost">Yield on Cost</a>
+      <a href="./#ticker-calculators">By ticker</a>
+      <a href="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Disclaimer</span>
+      <h1>Disclaimer</h1>
+      <p class="lede">The calculators are arithmetic on assumptions. They are not predictions, advice, or a promise about any security. This page spells out exactly where the numbers come from and where they stop being useful.</p>
+      <p class="small muted">Effective date: 17 December 2026 · Last updated: 17 December 2026</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="card card-pad narrow-card" style="margin-bottom:22px">
+      <div class="article" style="max-width:none">
+        <h2 style="margin-top:0">1. Not investment advice</h2>
+        <p>Nothing here is a recommendation, an offer, or a solicitation to buy or sell any security, fund or currency. We are not a broker, investment adviser, fund distributor or financial institution, and we hold no position on what you should own. The site does not know your income, obligations, horizon or tolerance for loss, so it cannot tell you what is suitable.</p>
+
+        <h2>2. Every projection is hypothetical</h2>
+        <p>Each figure the calculators print is the output of a model fed with assumptions — a yield, a distribution growth rate, a price growth rate, a tax rate, a currency rate and a horizon. Change one input and the output changes. The model compounds monthly, ignores trading frictions, and assumes a constant growth rate for the entire period, which no real asset has ever delivered. Treat the results as a way to compare scenarios, not as a forecast of your account balance.</p>
+
+        <h2>3. Where the market numbers come from</h2>
+        <p>Prices, trailing twelve-month distributions and currency rates are pulled from the public Yahoo Finance chart endpoint by <code>tools/update_market_data.py</code> and written to a single JSON file that every page reads on load. Values are range-checked, and a quote that fails a check keeps the previous value rather than showing a wrong one. Cross-checks are made against issuer disclosures and stockanalysis.com. All of it can be delayed by a day, stale over a holiday, or simply wrong at the source. Yield figures move every day as the price moves.</p>
+
+        <h2>4. Tax rates are general, not personal</h2>
+        <p>The site applies a single flat rate to distributions. For Korean residents that default is 15.4% (14% income tax plus 1.4% local income tax, with the 15% US withholding credited); for Japanese residents it is 28.285% in a taxable account (10% US withholding plus Japan's 20.315% on the remaining 90%) or 10% under the new NISA growth quota. Real liabilities depend on your account type, residence, other income, filing choices, surtaxes and social-insurance interactions — none of which the model knows about. Confirm with a qualified professional before acting.</p>
+
+        <h2>5. Currency</h2>
+        <p>The calculators convert at a single rate for the day the rate was fetched. A Korean or Japanese investor holding US assets carries currency risk on top of market risk: a stronger won or yen reduces the local-currency value of the same dollar distribution. The model does not simulate future exchange-rate paths.</p>
+
+        <h2>6. Product-specific risk</h2>
+        <p>Dividend yields are not interest. Distributions can be cut, suspended, or partly return your own capital. Covered-call and option-income funds trade upside for current payout and can lose principal. REITs and BDCs are sensitive to interest rates and credit conditions. Individual stocks can fall by more than half. Past distribution records, including long streaks of increases, do not guarantee the next payment.</p>
+
+        <h2>7. No liability</h2>
+        <p>To the fullest extent permitted by law, the operator accepts no liability for any loss arising from use of the site or reliance on its output. The site is provided as-is and free, with no warranty of accuracy, fitness or availability. See the <a href="terms">terms of use</a>.</p>
+
+        <h2 id="ja-summary" lang="ja">日本語での要約</h2>
+        <div lang="ja">
+        <p>当サイトの計算結果は、入力した前提（利回り・分配金の成長率・株価の上昇率・税率・為替・期間）から計算した仮定の数値です。特定の商品の推奨や売買の勧誘ではなく、将来の運用成果を予測するものでもありません。入力が変われば結果も変わります。</p>
+        <p>株価・分配金・為替は公開データ（Yahoo Finance、運用会社の公告、stockanalysis.com）を基に毎日更新していますが、遅延・欠損・誤りがあり得ます。利回りは株価の変動で毎日変わります。</p>
+        <p>税金は単一の率で計算しています。日本居住者の場合、特定口座（源泉徴収あり）は米国10%＋日本20.315%（米国源泉後の90%に対して）で実効28.285%、新NISA（成長投資枠）は米国10%のみです。実際の税負担は口座区分・他の所得・申告方法などで変わるため、納税前に税理士または証券会社の案内でご確認ください。為替変動による円換算額の増減も、この計算機は織り込んでいません。</p>
+        <p>分配金は利息ではありません。減配・無配・元本の払い戻し（タコ足配当）があり得ますし、カバードコール型は上昇余地を放棄し、リートやBDCは金利と信用環境に敏感です。過去の分配実績は将来の支払いを保証しません。本サイトの利用によって生じたいかなる損害についても、運営者は責任を負いません。</p>
+        </div>
+
+        <h2>8. Contact</h2>
+        <p>Found an error, or a figure that looks wrong? Write to <a href="mailto:jbinan0109@gmail.com">jbinan0109@gmail.com</a> or use the <a href="contact">contact page</a>. Corrections are welcome and are made quickly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="rel-grid">
+        <a class="rel-card" href="terms">
+          <h3>Terms of use</h3>
+          <p>What you may do with the site, and what the site promises.</p>
+          <p class="small"><span class="arrow">→</span> Read</p>
+        </a>
+        <a class="rel-card" href="about">
+          <h3>About &amp; formulas</h3>
+          <p>The model, the formulas and the sources behind the numbers.</p>
+          <p class="small"><span class="arrow">→</span> Read</p>
+        </a>
+        <a class="rel-card" href="./">
+          <h3>Back to the calculators</h3>
+          <p>The dividend snowball calculator and the rest of the hub.</p>
+          <p class="small"><span class="arrow">→</span> Open</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V13M9.5 19V8M15 19v-4.5M20.5 19V5" stroke="#7fe0b0" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span>DiviCalc</span>
+        </a>
+        <p class="about">Free dividend and investment calculators. No accounts, no data collection — the math runs in your browser.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="./">Dividend snowball</a>
+        <a href="monthly-dividend-goal">Monthly dividend goal</a>
+        <a href="stock-average-calculator">Average down</a>
+        <a href="yield-on-cost">Yield on cost</a>
+        <a href="./#ticker-calculators">ETF &amp; stock calculators</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about">About &amp; formulas</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="terms">Terms of use</a>
+        <a href="disclaimer">Disclaimer</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="about">Educational use only. Not investment, tax or legal advice. Markets carry risk, including loss of principal.</p>
+      </div>
+    </div>
+    <p class="footer-disclaimer">DiviCalc is not a broker, adviser or financial institution. All figures are hypothetical projections based on the inputs and assumptions you provide, and actual results will differ.</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> webcalchub</span>
+      <span>Built for long-term dividend investors.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>
