@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-16",
-  "usdkrw": 1345.05,
+  "usdkrw": 1345.45,
   "fxAsOf": "2026-12-17",
   "source": "Yahoo Finance chart API (last close + trailing 12-month distributions)",
   "tickers": {
@@ -165,5 +165,5 @@
       "status": "ok"
     }
   },
-  "generatedAt": "2026-12-17T11:03:10Z"
+  "generatedAt": "2026-12-17T11:11:42Z"
 }
