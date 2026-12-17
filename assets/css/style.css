@@ -485,7 +485,10 @@ input[type="range"]::-moz-range-thumb {
 
 /* adsense placeholder */
 .ad-slot {
-  display: grid; place-items: center; gap: 4px;
+  /* Kept in the markup (Auto ads and the AdSense snippet use it) but never
+     painted: an empty dashed box reads as a broken or half-built page to a
+     visitor and to the AdSense review crawler. */
+  display: none;
   min-height: 100px; border: 1px dashed var(--line-strong); border-radius: var(--radius);
   background: #fbfcfe; color: var(--muted-2); font-size: 0.72rem; letter-spacing: 0.1em;
   text-transform: uppercase; text-align: center; padding: 14px; margin: 26px 0;

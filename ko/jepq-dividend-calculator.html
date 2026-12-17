@@ -168,11 +168,11 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="JEPQ 현재 지표">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$52.24</span><span class="s-note">2026-12-14 종가</span></div>
+        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$52.24</span><span class="s-note" id="snap-price-date">2026-12-14 종가</span></div>
         <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">70,263원</span><span class="s-note" id="snap-fx">1,345원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$7.04</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">9,469원</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">배당률</span><span class="s-value">13.47%</span><span class="s-note">최근 12개월</span></div>
+        <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">13.47%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">월</span><span class="s-note">매월 1회, 연 12회 지급</span></div>
       </div>
       <p class="snap-source">최근 12개월 분배금과 주가는 <a href="https://stockanalysis.com/etf/jepq/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a>과 운용사 공시를 2026-12-15에 확인했습니다.</p>
@@ -642,6 +642,7 @@ window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq-dividend-calculator", "sl
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/charts.js"></script>
 <script src="../assets/js/ko-core.js"></script>
+<script src="../assets/js/market-live.js"></script>
 <script src="../assets/js/ko-calc.js"></script>
 </body>
 </html>

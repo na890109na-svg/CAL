@@ -24,6 +24,7 @@
   var PAYMENTS = Math.max(1, Math.round(P.paymentsPerYear || 4));
   var PRICE = P.price > 0 ? P.price : 0;
   var PER_SHARE = P.perShare > 0 ? P.perShare : PRICE * (P.yieldPct || 0) / 100;
+  var FX_DATE = K.FX_DATE;
 
   var FREQ_LABEL = P.frequencyKo || (PAYMENTS === 12 ? "월배당" : PAYMENTS === 4 ? "분기배당" : "연 1회");
 
@@ -132,8 +133,9 @@
     U.setText("snap-price-won", K.fmtKrw(PRICE * fx));
     U.setText("snap-per-share", K.fmtUsd(PER_SHARE, 2));
     U.setText("snap-per-share-won", K.fmtKrw(PER_SHARE * fx));
+    if (PRICE > 0) U.setText("snap-yield", K.fmtPct((PER_SHARE / PRICE) * 100, 2));
     U.setText("snap-fx", K.fmtKrw(fx) + " / $1");
-    U.setText("snap-fx-note", K.FX_DATE + " 종가 기준·직접 수정 가능");
+    U.setText("snap-fx-note", FX_DATE + " 종가 기준·직접 수정 가능");
   }
 
   /* --------------------------------------------------- 원화 금액 입력칸 */
@@ -370,6 +372,88 @@
     U.setText("ex-year1", K.fmtKrw(m.netWon));
   }
 
+  /* ----------------------------------------------------- live market data */
+
+  /* assets/data/market-data.json is refreshed every weekday morning by
+     GitHub Actions (tools/update_market_data.py). It carries the latest close,
+     the trailing payout and the 원/달러 rate, so the snapshot, the payout cards
+     and the default yield follow the market instead of the day the page was
+     built. Anything missing or unusable leaves the HTML values in place. */
+  var pairs = {};
+
+  function applyMarket(data) {
+    if (!data) return;
+    var t = data.tickers ? data.tickers[TICKER] : null;
+    var liveYield = null;
+
+    if (t && t.price > 0 && t.annualDividend > 0) {
+      PRICE = Math.round(t.price * 100) / 100;
+      PER_SHARE = Math.round(t.annualDividend * 10000) / 10000;
+      liveYield = Math.round((PER_SHARE / PRICE) * 10000) / 100;
+    }
+
+    if (liveYield === null && PRICE > 0) liveYield = DEFAULTS.yieldPct;
+
+    /* 허브는 종목이 없어 SCHD(첫 프리셋) 지표를 따라간다. */
+    if (liveYield === null && data.tickers && data.tickers.SCHD) {
+      var s = data.tickers.SCHD;
+      if (s.price > 0 && s.annualDividend > 0) {
+        liveYield = Math.round((s.annualDividend / s.price) * 10000) / 100;
+      }
+    }
+
+    /* 허브 프리셋 배당률도 최신 값으로 — 버튼을 봤을 때 숫자가 살아 있게. */
+    Object.keys(PRESETS).forEach(function (key) {
+      var m = data.tickers ? data.tickers[key.toUpperCase()] : null;
+      if (m && m.price > 0 && m.annualDividend > 0) {
+        PRESETS[key].yieldPct = Math.round((m.annualDividend / m.price) * 10000) / 100;
+      }
+    });
+
+    if (liveYield !== null) {
+      var oldYield = DEFAULTS.yieldPct;
+      DEFAULTS.yieldPct = liveYield;
+      var yInput = node("yieldPct");
+      var yCurrent = yInput ? parseFloat(String(yInput.value).replace(/,/g, "")) : NaN;
+      if (yInput && (!isFinite(yCurrent) || Math.abs(yCurrent - oldYield) < 0.005)) {
+        yInput.value = liveYield;
+        var yRange = D.getElementById(RANGES.yieldPct);
+        if (yRange) {
+          yRange.value = Math.max(parseFloat(yRange.min), Math.min(parseFloat(yRange.max), liveYield));
+        }
+        if (pairs.yieldPct && pairs.yieldPct.paint) pairs.yieldPct.paint();
+      }
+    }
+
+    /* 환율: 직접 고친 방문자는 그대로, 아니면 최신 고시값으로. */
+    if (data.usdkrw > 0) {
+      var oldFx = DEFAULTS.fx;
+      DEFAULTS.fx = Math.round(data.usdkrw);
+      var fxInput = node("fx");
+      var fxCurrent = fxInput ? parseFloat(String(fxInput.value).replace(/,/g, "")) : NaN;
+      if (fxInput && (!isFinite(fxCurrent) || Math.abs(fxCurrent - oldFx) < 0.5)) {
+        fxInput.value = String(DEFAULTS.fx);
+        var fxRange = D.getElementById(RANGES.fx);
+        if (fxRange) {
+          fxRange.value = Math.max(parseFloat(fxRange.min), Math.min(parseFloat(fxRange.max), DEFAULTS.fx));
+          fxRange.style.setProperty(
+            "--fill",
+            Math.max(0, Math.min(100, ((DEFAULTS.fx - parseFloat(fxRange.min)) / (parseFloat(fxRange.max) - parseFloat(fxRange.min))) * 100)) + "%"
+          );
+        }
+      }
+      FX_DATE = data.fxAsOf || FX_DATE;
+    }
+
+    var priceDate = D.getElementById("snap-price-date");
+    if (priceDate) {
+      priceDate.textContent = (data.asOf || (t && t.asOf) || "") + " 종가";
+    }
+
+    render(false);
+    fillExample();
+  }
+
   /* ---------------------------------------------------------------- boot */
 
   U.ready(function () {
@@ -380,8 +464,12 @@
     Object.keys(FIELDS).forEach(function (key) {
       var range = D.getElementById(RANGES[key]);
       var rerender = function () { render(); };
-      if (MONEY[key]) syncMoney(node(key), range, rerender);
-      else U.syncPair(node(key), range, rerender);
+      if (MONEY[key]) {
+        syncMoney(node(key), range, rerender);
+      } else {
+        var pair = U.syncPair(node(key), range, rerender);
+        if (pair && pair.paint) pairs[key] = pair;
+      }
     });
 
     U.on(D.getElementById("in-drip"), "change", function () {
@@ -458,5 +546,7 @@
 
     render(false);
     fillExample();
+
+    if (window.DiviMarket) window.DiviMarket.whenReady(applyMarket);
   });
 })();

@@ -17,6 +17,7 @@ Screenshots land in browser/ko_*.png for a visual check.
 """
 
 import http.server
+import json
 import re
 import socketserver
 import sys
@@ -34,6 +35,37 @@ sys.path.insert(0, str(ROOT / "tools"))
 import ko_content as K  # noqa: E402
 
 results = []
+
+
+def load_market():
+    """assets/data/market-data.json — the numbers the page loads over the presets."""
+    path = ROOT / "assets" / "data" / "market-data.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+MARKET = load_market()
+
+
+def live(t):
+    """The ticker as the page will actually render it: live price/payout if any."""
+    entry = (MARKET.get("tickers") or {}).get(t["ticker"])
+    if entry and entry.get("price", 0) > 0 and entry.get("annualDividend", 0) > 0:
+        out = dict(t)
+        out["price"] = entry["price"]
+        out["per_share"] = entry["annualDividend"]
+        out["yield"] = round(entry["annualDividend"] / entry["price"] * 100, 2)
+        return out
+    return t
+
+
+def near(a, b, tol=3):
+    """원 단위 반올림 차이만 허용한다."""
+    return abs(int(re.sub(r"[^0-9]", "", a)) - int(re.sub(r"[^0-9]", "", b))) <= tol
 
 
 def check(name, ok, detail=""):
@@ -86,11 +118,11 @@ def main():
             check(f"{label}: h1 visible", page.inner_text("h1").strip() != "")
 
             if t:
-                n = K.fill_numbers(t)
+                n = K.fill_numbers(live(t))
                 m10 = page.inner_text("#p10m-monthly")
                 m100 = page.inner_text("#p1e-monthly")
-                check(f"{label}: 1,000만 원 월 실수령 = {n['monthly10']}", m10 == n["monthly10"], m10)
-                check(f"{label}: 1억 원 월 실수령 = {n['monthly100']}", m100 == n["monthly100"], m100)
+                check(f"{label}: 1,000만 원 월 실수령 = {n['monthly10']}", near(m10, n["monthly10"]), m10)
+                check(f"{label}: 1억 원 월 실수령 = {n['monthly100']}", near(m100, n["monthly100"]), m100)
                 check(f"{label}: 주식 수 표시", "주" in page.inner_text("#p10m-shares"))
                 check(f"{label}: 원화 주가 표시", page.inner_text("#snap-price-won").endswith("원"))
 
@@ -138,9 +170,10 @@ def main():
                 check(f"{label}: 복귀 후 쉼표 유지", page.input_value("#in-initial") == "10,000,000", page.input_value("#in-initial"))
             else:
                 # 허브 프리셋
+                jepi_yield = str(live({"ticker": "JEPI", "price": 0, "per_share": 0, "yield": 8.41})["yield"])
                 page.click('[data-preset="jepi"]')
                 page.wait_for_timeout(300)
-                check("hub: JEPI 프리셋 배당률", page.input_value("#in-yield") == "8.41", page.input_value("#in-yield"))
+                check("hub: JEPI 프리셋 배당률", page.input_value("#in-yield") == jepi_yield, page.input_value("#in-yield"))
                 check("hub: 프리셋 선택 표시", page.get_attribute('[data-preset="jepi"]', "aria-pressed") == "true")
                 jepi_final = page.inner_text("#out-final")
                 page.click('[data-preset="schd"]')

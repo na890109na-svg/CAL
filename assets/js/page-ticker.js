@@ -266,6 +266,49 @@
     U.setText("ex-contrib", C.fmtMoney(r.dripOn.totalContributions));
   }
 
+  /* ----------------------------------------------------- live market data */
+
+  /* tools/update_market_data.py rewrites assets/data/market-data.json every
+     weekday morning (GitHub Actions). When it loads, the preset price, the
+     trailing payout and the yield field are replaced with the latest close and
+     the calculator is redrawn. The figures written into this HTML stay as the
+     fallback, so a failed fetch (offline, a deploy in flight) changes nothing. */
+  var pairs = {};
+
+  function applyMarket(data) {
+    if (!data || !data.tickers) return;
+    var t = data.tickers[TICKER];
+    if (!t || !(t.price > 0) || !(t.annualDividend > 0)) return;
+
+    var oldYield = DEFAULTS.yieldPct;
+    PRICE = Math.round(t.price * 100) / 100;
+    PER_SHARE = Math.round(t.annualDividend * 10000) / 10000;
+
+    var liveYield = Math.round((PER_SHARE / PRICE) * 10000) / 100;
+    DEFAULTS.yieldPct = liveYield;
+
+    /* Move the yield field only when the visitor has not set their own.
+       A returning visitor with a saved plan keeps exactly what they typed. */
+    var input = node("yieldPct");
+    var current = input ? parseFloat(String(input.value).replace(/,/g, "")) : NaN;
+    if (input && (!isFinite(current) || Math.abs(current - oldYield) < 0.005)) {
+      input.value = liveYield;
+      var range = D.getElementById(RANGES.yieldPct);
+      if (range) {
+        range.value = Math.max(parseFloat(range.min), Math.min(parseFloat(range.max), liveYield));
+      }
+      if (pairs.yieldPct && pairs.yieldPct.paint) pairs.yieldPct.paint();
+    }
+
+    var badge = D.getElementById("t-price-date");
+    if (badge && window.DiviMarket) {
+      badge.textContent = window.DiviMarket.formatDate(data.asOf || t.asOf, "en");
+    }
+
+    render(false);
+    fillExample();
+  }
+
   /* ---------------------------------------------------------------- boot */
 
   U.ready(function () {
@@ -273,7 +316,6 @@
     if (stored) writeAll(stored);
     else writeAll(DEFAULTS);
 
-    var pairs = {};
     Object.keys(FIELDS).forEach(function (key) {
       pairs[key] = U.syncPair(node(key), D.getElementById(RANGES[key]), function () {
         render();
@@ -338,5 +380,7 @@
 
     render(false);
     fillExample();
+
+    if (window.DiviMarket) window.DiviMarket.whenReady(applyMarket);
   });
 })();
