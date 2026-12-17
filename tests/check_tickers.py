@@ -140,6 +140,16 @@ def main():
                 live_yield = per_share / price * 100
                 if abs(shown_yield - live_yield) > 0.02:
                     problems.append("yield %.2f != %.2f" % (shown_yield, live_yield))
+                # hero snapshot + yield hint quote the same figures
+                hero = money(page.locator("#snap-price").inner_text())
+                if abs(hero - price) > 0.01:
+                    problems.append("hero price %.2f != %.2f" % (hero, price))
+                hero_yield = money(page.locator("#snap-yield").inner_text())
+                if abs(hero_yield - live_yield) > 0.02:
+                    problems.append("hero yield %.2f != %.2f" % (hero_yield, live_yield))
+                hint = page.locator("#yield-hint").inner_text()
+                if "%.2f%%" % live_yield not in hint:
+                    problems.append("hint stale: %r" % hint[:60])
 
             status = "ok " if not problems else "FAIL"
             print("%s %-8s %-44s %s" % (status, ticker, detail, "; ".join(problems)))

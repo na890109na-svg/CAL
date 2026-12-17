@@ -159,9 +159,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="MO snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$74.72</span><span class="s-note">close Dec 16, 2026</span></div>
-          <div class="snap"><span class="s-label">Annual payout</span><span class="s-value">$4.44</span><span class="s-note">4 × $1.11</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">5.94%</span><span class="s-note">on the annual payout</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$74.72</span><span class="s-note" id="snap-price-date">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Annual payout</span><span class="s-value" id="snap-per-share">$4.44</span><span class="s-note">4 × $1.11</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">5.94%</span><span class="s-note">on the annual payout</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
           <div class="snap"><span class="s-label">Market cap</span><span class="s-value">$124.29B</span><span class="s-note">Dec 2026</span></div>
           <div class="snap"><span class="s-label">Streak</span><span class="s-value">57 years</span><span class="s-note">dividend increases</span></div>
@@ -204,7 +204,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="5.94" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 5.94% yield on the $4.44 annual rate at $74.72 (Dec 16, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 5.94% yield on the $4.44 annual rate at $74.72 (Dec 16, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

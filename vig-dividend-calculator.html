@@ -166,9 +166,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="VIG snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$236.32</span><span class="s-note">close Dec 14, 2026</span></div>
-          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$3.65</span><span class="s-note">per share, 12 months</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">1.54%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$236.32</span><span class="s-note" id="snap-price-date">close Dec 14, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value" id="snap-per-share">$3.65</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">1.54%</span><span class="s-note">trailing 12 months</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
           <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$115.7B</span><span class="s-note">Dec 2026</span></div>
           <div class="snap"><span class="s-label">Screen</span><span class="s-value">10+ yrs</span><span class="s-note">consecutive increases</span></div>
@@ -210,7 +210,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="15" step="0.05" value="1.54" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 1.54% trailing yield at $236.32 (Dec 14, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 1.54% trailing yield at $236.32 (Dec 14, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

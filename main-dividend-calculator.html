@@ -166,9 +166,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="MAIN snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$55.85</span><span class="s-note">close Dec 16, 2026</span></div>
-          <div class="snap"><span class="s-label">Annual payout</span><span class="s-value">$4.38</span><span class="s-note">per share</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">7.84%</span><span class="s-note">on the annual payout</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$55.85</span><span class="s-note" id="snap-price-date">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Annual payout</span><span class="s-value" id="snap-per-share">$4.38</span><span class="s-note">per share</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">7.84%</span><span class="s-note">on the annual payout</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12 regular + 4 supplemental</span></div>
           <div class="snap"><span class="s-label">Market cap</span><span class="s-value">$5.24B</span><span class="s-note">Dec 2026</span></div>
           <div class="snap"><span class="s-label">Payout ratio</span><span class="s-value">90.49%</span><span class="s-note">of earnings</span></div>
@@ -211,7 +211,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="7.84" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 7.84% yield on the $4.38 annual payout at $55.85 (Dec 16, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 7.84% yield on the $4.38 annual payout at $55.85 (Dec 16, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

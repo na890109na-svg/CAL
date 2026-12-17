@@ -159,9 +159,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="DGRO snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$75.72</span><span class="s-note">close Dec 16, 2026</span></div>
-          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$1.58</span><span class="s-note">per share, 12 months</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">2.08%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$75.72</span><span class="s-note" id="snap-price-date">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value" id="snap-per-share">$1.58</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">2.08%</span><span class="s-note">trailing 12 months</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
           <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$43.95B</span><span class="s-note">Dec 2026</span></div>
           <div class="snap"><span class="s-label">Index</span><span class="s-value">Morningstar US Dividend Growth</span><span class="s-note">397 holdings</span></div>
@@ -204,7 +204,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="2.08" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 2.08% trailing yield at $75.72 (Dec 16, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 2.08% trailing yield at $75.72 (Dec 16, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

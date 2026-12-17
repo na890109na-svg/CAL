@@ -166,9 +166,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="KO snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$93.43</span><span class="s-note">close Dec 14, 2026</span></div>
-          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$2.12</span><span class="s-note">per share, 12 months</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">2.27%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$93.43</span><span class="s-note" id="snap-price-date">close Dec 14, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value" id="snap-per-share">$2.12</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">2.27%</span><span class="s-note">trailing 12 months</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Quarterly</span><span class="s-note">4× a year</span></div>
           <div class="snap"><span class="s-label">Consecutive years up</span><span class="s-value">64</span><span class="s-note">since 1963</span></div>
           <div class="snap"><span class="s-label">Payout ratio</span><span class="s-value">62.5%</span><span class="s-note">of earnings</span></div>
@@ -210,7 +210,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="15" step="0.05" value="2.27" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 2.27% trailing yield at $93.43 (Dec 14, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 2.27% trailing yield at $93.43 (Dec 14, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

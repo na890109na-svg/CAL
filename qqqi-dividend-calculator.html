@@ -166,9 +166,9 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="QQQI snapshot">
       <div class="snap-grid">
-          <div class="snap"><span class="s-label">Share price</span><span class="s-value">$47.52</span><span class="s-note">close Dec 16, 2026</span></div>
-          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value">$7.58</span><span class="s-note">per share, 12 months</span></div>
-          <div class="snap"><span class="s-label">Yield</span><span class="s-value">15.96%</span><span class="s-note">trailing 12 months</span></div>
+          <div class="snap"><span class="s-label">Share price</span><span class="s-value" id="snap-price">$47.52</span><span class="s-note" id="snap-price-date">close Dec 16, 2026</span></div>
+          <div class="snap"><span class="s-label">Trailing payout</span><span class="s-value" id="snap-per-share">$7.58</span><span class="s-note">per share, 12 months</span></div>
+          <div class="snap"><span class="s-label">Yield</span><span class="s-value" id="snap-yield">15.96%</span><span class="s-note">trailing 12 months</span></div>
           <div class="snap"><span class="s-label">Payments</span><span class="s-value">Monthly</span><span class="s-note">12× a year</span></div>
           <div class="snap"><span class="s-label">Fund assets</span><span class="s-value">$14.57B</span><span class="s-note">Dec 2026</span></div>
           <div class="snap"><span class="s-label">Structure</span><span class="s-value">Nasdaq-100 + index options</span><span class="s-note">108 holdings</span></div>
@@ -211,7 +211,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="15.96" aria-label="Dividend yield slider">
-            <p class="hint">Preset to the 15.96% trailing distribution rate at $47.52 (Dec 16, 2026). Change it if you have a newer figure.</p>
+            <p class="hint" id="yield-hint">Preset to the 15.96% trailing distribution rate at $47.52 (Dec 16, 2026). Change it if you have a newer figure.</p>
           </div>
 
           <div class="field-row">

@@ -301,8 +301,25 @@
     }
 
     var badge = D.getElementById("t-price-date");
-    if (badge && window.DiviMarket) {
-      badge.textContent = window.DiviMarket.formatDate(data.asOf || t.asOf, "en");
+    var dateLabel = "";
+    if (window.DiviMarket) {
+      dateLabel = window.DiviMarket.formatDate(data.asOf || t.asOf, "en");
+      if (badge) badge.textContent = dateLabel;
+    }
+
+    /* The hero snapshot and the hint under the yield field quote the same
+       figures as the payout card; leaving them on the build-day price is what
+       makes a live calculator look broken. */
+    U.setText("snap-price", C.fmtMoney(PRICE, 2));
+    U.setText("snap-per-share", C.fmtMoney(PER_SHARE, 2));
+    U.setText("snap-yield", C.fmtPct(liveYield, 2));
+    if (dateLabel) U.setText("snap-price-date", "close " + dateLabel);
+
+    var hint = D.getElementById("yield-hint");
+    if (hint) {
+      hint.textContent =
+        "Preset to the " + C.fmtPct(liveYield, 2) + " trailing yield at " + C.fmtMoney(PRICE, 2) +
+        (dateLabel ? " (" + dateLabel + ")" : "") + ". Change it if you have a newer figure.";
     }
 
     render(false);
