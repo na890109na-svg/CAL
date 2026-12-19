@@ -29,7 +29,8 @@ html[lang="ja"] .lede,
 html[lang="ja"] .callout p,
 html[lang="ja"] .rel-card p,
 html[lang="ja"] .tick-name,
-html[lang="ja"] .hint {
+html[lang="ja"] .hint,
+html[lang="ja"] .result-note {
   word-break: normal;
   overflow-wrap: anywhere;
   line-break: strict;

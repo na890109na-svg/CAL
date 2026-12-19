@@ -368,6 +368,20 @@ input[type="range"]::-moz-range-thumb {
 .data-table td.pos { color: var(--emerald-dark); }
 .table-note { font-size: 0.76rem; color: var(--muted-2); padding: 10px 22px 16px; margin: 0; }
 
+/* 결과 요약 바로 아래 세금 가정 한 줄 안내 — 작고 정돈된 캡션 카드 */
+.result-note {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--emerald);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
 /* --------------------------------------------------------------- buttons */
 
 .btn {

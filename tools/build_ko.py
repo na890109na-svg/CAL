@@ -260,7 +260,7 @@ def inputs(t):
 
 
 def results():
-    return """
+    return f"""
       <aside class="result-panel" aria-label="계산 결과">
         <div class="card">
           <div class="result-hero">
@@ -298,6 +298,7 @@ def results():
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">기본값으로 되돌리기</button>
           </div>
         </div>
+        <p class="result-note">※ 입력 세율(기본 미국 원천징수 {K.TAX:.1f}%) 가정 · ISA·연금계좌, 종합소득세·지방소득세에 따라 실수령액이 달라질 수 있습니다.</p>
       </aside>
     </div>
 """

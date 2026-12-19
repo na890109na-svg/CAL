@@ -34,6 +34,7 @@ html[lang="ko"] .tick-name {
 html[lang="ko"] .brand small { letter-spacing: 0.06em; }
 html[lang="ko"] .tick-meta { font-size: 0.78rem; }
 html[lang="ko"] .hint { word-break: keep-all; }
+html[lang="ko"] .result-note { word-break: keep-all; }
 
 /* ------------------------------------------------------------ 실수령액 카드 */
 

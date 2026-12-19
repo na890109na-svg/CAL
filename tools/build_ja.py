@@ -292,7 +292,7 @@ def inputs(t, tax_default=TAX, presets=None):
 
 
 def results():
-    return """
+    return f"""
       <aside class="result-panel" aria-label="計算結果">
         <div class="card">
           <div class="result-hero">
@@ -330,6 +330,7 @@ def results():
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
           </div>
         </div>
+        <p class="result-note">※ 入力税率（初期値 特定口座 {J.pct(J.TAX_SPECIFIC, 3)}）基準 ・ 新NISAや外国税額控除など口座・所得状況により実際の手取りは異なります。</p>
       </aside>
     </div>
 """
