@@ -126,8 +126,9 @@ def sync_en_cross_yields(market: dict, log: list[str]) -> None:
                     sym = mm.group(1)
             if not sym:
                 # 관련 카드(rel-card) 안이면 그 카드의 링크가 종목을 알려준다
-                cards = list(re.finditer(r'<a class="rel-card" href="([a-z-]+)-dividend-calculator"', html[max(0, m.start() - 400):m.start()]))
-                if cards and "</a>" not in html[cards[-1].end() + 0:m.start()][:0]:
+                window_start = max(0, m.start() - 400)
+                cards = list(re.finditer(r'<a class="rel-card" href="([a-z-]+)-dividend-calculator"', html[window_start:m.start()]))
+                if cards and "</a>" not in html[window_start + cards[-1].end():m.start()]:
                     sym = SLUGS.get(cards[-1].group(1))
             if not sym:
                 continue
