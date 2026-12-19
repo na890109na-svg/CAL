@@ -256,7 +256,9 @@ function snowballPanel(html) {
   out["year-body"] = tableRows(active.rows, "Year ") ||
     '<tr><td colspan="6">Enter a horizon of at least one year.</td></tr>';
 
-  const ex = C.snowball(DEFAULTS);
+  /* The worked example quotes the page's default inputs (in-yield, in-divgrowth,
+     in-pricegrowth ...) — the same values page-snowball.js holds in DEFAULTS. */
+  const ex = C.snowball(Object.assign({}, values, { drip: true }));
   out["ex-final"] = C.fmtMoney(ex.dripOn.finalValue);
   out["ex-divs"] = C.fmtMoney(ex.dripOn.totalDividendsNet);
   out["ex-monthly"] = C.fmtMoney(ex.dripOn.finalYearMonthlyNet);

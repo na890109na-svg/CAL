@@ -439,6 +439,14 @@
       }
     });
 
+    /* ハブのプリセットチップに表示した利回りも最新値に。 */
+    U.$$(".preset[data-preset]").forEach(function (btn) {
+      var key = btn.getAttribute("data-preset");
+      var meta = btn.querySelector(".p-meta");
+      if (!meta || !PRESETS[key]) return;
+      meta.textContent = meta.textContent.replace(/^[\d.]+%/, PRESETS[key].yieldPct.toFixed(2) + "%");
+    });
+
     if (liveYield !== null) {
       var oldYield = DEFAULTS.yieldPct;
       DEFAULTS.yieldPct = liveYield;

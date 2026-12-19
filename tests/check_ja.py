@@ -176,11 +176,14 @@ def check_page(path):
         if "100万円" not in html or "1,000万円" not in html:
             fail(name, "100万円 / 1,000万円 cards missing")
     else:
-        # ハブの SCHD プリセットは分配金利回りを小数2桁で出す（3.2% と 3.19% の混用禁止）
-        if "3.19%" not in html:
-            fail(name, "hub SCHD preset does not show 3.19%")
-        if re.search(r"(?<![\d.])3\.2\s*%", html):
-            fail(name, "hub SCHD yield rounded to 3.2% (want 3.19%)")
+        # ハブの SCHD プリセットは market-data.json の分配金利回りを小数2桁で出す（1桁丸めとの混用禁止）
+        _schd = J.load_market()["tickers"]["SCHD"]
+        _y = _schd["annualDividend"] / _schd["price"] * 100
+        _want = f"{_y:.2f}%"
+        if _want not in html:
+            fail(name, f"hub SCHD preset does not show {_want}")
+        if re.search(r"(?<![\d.])" + re.escape(f"{_y:.1f}") + r"\s*%", html):
+            fail(name, f"hub SCHD yield rounded to one decimal (want {_want})")
         if any(stale in html for stale in (
             "「株式数比例配分方式」を選んでおく必要があります",
             "必ず「株式数比例配分方式」を選んでください",

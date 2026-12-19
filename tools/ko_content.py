@@ -6,14 +6,26 @@ webcalchub — 한국어(/ko/) 페이지 콘텐츠.
 종목별 수치와 한국어 본문을 한 곳에 모아 둔다. build_ko.py가 이 데이터로
 ko/index.html 과 ko/<slug>.html 11개 페이지를 만든다.
 
-숫자는 모두 2026-12-14~16 영문 페이지의 검증된 값을 그대로 쓰고,
-원화 금액은 아래 FX(2026-12-17 서울 외환시장 종가 1,344.80원 → 1,345원)로
-계산한다. 세율 기본값은 미국 배당 실효 15.0%(미국 원천징수 15%). 국내 상장 ETF·한국 주식 배당은 15.4%다.
+수치의 원본은 assets/data/market-data.json 이다. 모듈 끝의 `_apply_market()` 이
+파일을 읽어 종목별 price / per_share / yield / asof 와 원/달러 환율(FX · FX_DATE ·
+FX_SOURCE)을 채우고, 아래 TICKERS 초기값(표시용 기준값)에 박힌 옛 수치·날짜도
+같은 값으로 바꾼다. 그래서 build_ko.py 는 별도 인자 없이 항상 최신 시세로 페이지를
+만든다. 세율 기본값은 미국 배당 실효 15.0%(미국 원천징수 15%). 국내 상장 ETF·한국 주식
+배당은 15.4%다.
 """
 
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "assets" / "data" / "market-data.json"
+
+# market-data.json 을 읽지 못했을 때만 쓰는 기본값. 평소에는 _apply_market() 이 덮어쓴다.
 FX = 1345          # 원/달러 기본 프리셋
 FX_DATE = "2026-12-17"
-FX_SOURCE = "2026-12-17 서울 외환시장 주간거래 종가 1,344.80원을 1,345원으로 반올림"
+FX_SOURCE = "2026-12-17 기준 1,345원"
+ASOF = FX_DATE
 BASE = "https://webcalchub.com"
 TAX = 15.0         # 기본 세율 (%) — 미국 상장 종목: 미국 원천징수 15%, 국내 추가 부담 없음
 INITIAL = 10_000_000
@@ -700,3 +712,86 @@ TICKERS = [
         "meta_note": "코카콜라는 1963년부터 64년 연속 배당을 늘린 개별주입니다.",
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# 시세 파일 연동 — market-data.json 을 단일 원본으로 수치·기준일을 맞춘다
+# ---------------------------------------------------------------------------
+
+def _trim_money(v):
+    """"$4.602" — 4.6020 → 4.602, 4.3500 → 4.35"""
+    return "$" + f"{v:,.4f}".rstrip("0").rstrip(".")
+
+
+def _apply_market():
+    """market-data.json 의 최신 값으로 TICKERS · 환율 · 기준일을 맞춘다.
+
+    TICKERS 초기값의 옛 배당률·주가·주당배당·날짜를 한 번에 치환하므로
+    desc · lede · chips · why · faq_extra · source 같은 문구에 박힌 숫자도
+    함께 움직인다. 여러 번 불러도 결과가 같다(이미 최신 값이면 바뀌지 않음).
+    """
+    global FX, FX_DATE, FX_SOURCE, ASOF
+    if not DATA.exists():
+        return
+    market = json.loads(DATA.read_text(encoding="utf-8"))
+    book = market.get("tickers") or {}
+    print(f"[ko_content] market-data asOf {market.get('asOf')} (FX {market.get('usdkrw')})")
+
+    FX = int(round(float(market.get("usdkrw", FX))))
+    FX_DATE = market.get("fxAsOf") or market.get("asOf") or FX_DATE
+    ASOF = market.get("asOf") or FX_DATE
+    usdkrw = float(market.get("usdkrw", FX))
+    FX_SOURCE = f"{FX_DATE} 기준 {usdkrw:,.2f}원을 반올림한 {FX:,}원"
+
+    repl = {}
+    fresh = {}
+    for t in TICKERS:
+        e = book.get(t["ticker"])
+        if not e or not e.get("price") or not e.get("annualDividend"):
+            continue
+        price = float(e["price"])
+        dps = float(e["annualDividend"])
+        yld = round(dps / price * 100, 2)
+        fresh[t["ticker"]] = (price, dps, yld, e.get("asOf") or ASOF)
+        for old, new in (
+            (f"{t['yield']:.2f}%", f"{yld:.2f}%"),
+            (f"${t['price']:,.2f}", f"${price:,.2f}"),
+            (_trim_money(t["per_share"]), _trim_money(dps)),
+        ):
+            if old != new:
+                repl[old] = new
+
+    tokens = sorted(repl, key=len, reverse=True)
+    pattern = None
+    if tokens:
+        pattern = re.compile(
+            r"(?<![\d.,$])(?:" + "|".join(re.escape(tok) for tok in tokens) + r")(?!\d)"
+        )
+
+    def walk(node, ticker):
+        if isinstance(node, str):
+            new_asof = fresh.get(ticker, (0, 0, 0, ASOF))[3]
+            text = re.sub(r"2026-12-1[5-7]", new_asof, node)
+            if pattern is not None:
+                text = pattern.sub(lambda m: repl[m.group(0)], text)
+            return text
+        if isinstance(node, list):
+            return [walk(x, ticker) for x in node]
+        if isinstance(node, tuple):
+            return tuple(walk(x, ticker) for x in node)
+        if isinstance(node, dict):
+            return {k: walk(v, ticker) for k, v in node.items()}
+        return node
+
+    for i, t in enumerate(TICKERS):
+        fixed = walk(t, t["ticker"])
+        if t["ticker"] in fresh:
+            price, dps, yld, asof = fresh[t["ticker"]]
+            fixed["price"] = price
+            fixed["per_share"] = dps
+            fixed["yield"] = yld
+            fixed["asof"] = asof
+        TICKERS[i] = fixed
+
+
+_apply_market()

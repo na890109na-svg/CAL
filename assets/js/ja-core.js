@@ -19,9 +19,9 @@
 (function (root) {
   "use strict";
 
-  /* 円/ドル基準値 — 2026-12-17 の仲値。ページの入力欄から変更できる。 */
-  var FX_DEFAULT = 161.85;
-  var FX_DATE = "2026-12-17";
+  /* 円/ドル基準値 — market-data.json の usdjpy・jpyAsOf（tools/sync_html_from_market_data.py が更新）。ページの入力欄から変更できる。 */
+  var FX_DEFAULT = 161.78;
+  var FX_DATE = "2026-12-18";
 
   var TAX_US = 10;           /* 米国源泉徴収 */
   var TAX_JP = 20.315;       /* 日本国内（所得税+住民税） */
@@ -93,7 +93,7 @@
     return group(v, 2) + (unit || "株");
   }
 
-  /** 161.85円 */
+  /** 例: 161.78 → "161.78円"（小数2桁） */
   function fmtFx(v) {
     if (!isFinite(v)) return "—";
     return group(v, 2) + "円";

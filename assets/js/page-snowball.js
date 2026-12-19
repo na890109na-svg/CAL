@@ -11,19 +11,19 @@
   var DEFAULTS = {
     initial: 10000,
     monthly: 500,
-    yieldPct: 3.5,
-    divGrowthPct: 10,
-    priceGrowthPct: 6,
+    yieldPct: 3.09,
+    divGrowthPct: 5,
+    priceGrowthPct: 5,
     years: 20,
     taxPct: 15,
     drip: true
   };
 
   var PRESETS = {
-    schd: { yieldPct: 3.5, divGrowthPct: 10, priceGrowthPct: 7 },
-    jepi: { yieldPct: 7.5, divGrowthPct: 3, priceGrowthPct: 2 },
-    voo: { yieldPct: 1.3, divGrowthPct: 8, priceGrowthPct: 9 },
-    o: { yieldPct: 5.5, divGrowthPct: 4, priceGrowthPct: 3 }
+    schd: { yieldPct: 3.09, divGrowthPct: 5, priceGrowthPct: 5 },
+    jepi: { yieldPct: 8.18, divGrowthPct: 1.5, priceGrowthPct: 3 },
+    voo: { yieldPct: 1.11, divGrowthPct: 5.5, priceGrowthPct: 6 },
+    o: { yieldPct: 5.60, divGrowthPct: 2.5, priceGrowthPct: 3 }
   };
 
   var FIELDS = {
@@ -227,6 +227,32 @@
     U.setText("ex-nodrip", C.fmtMoney(r.dripOff.finalValue));
   }
 
+  /* ----------------------------------------------------- live market data */
+
+  /* assets/data/market-data.json is refreshed every weekday morning by
+     tools/update_market_data.py. When it loads, the four preset yields and
+     their chips move to the latest trailing yields; the growth assumptions
+     stay. A failed fetch leaves the baked-in figures alone. */
+  var HUB_TICKERS = { schd: "SCHD", jepi: "JEPI", voo: "VOO", o: "O" };
+
+  function applyMarket(data) {
+    if (!data || !data.tickers) return;
+    var moved = {};
+    Object.keys(HUB_TICKERS).forEach(function (key) {
+      var t = data.tickers[HUB_TICKERS[key]];
+      if (!t || !(t.price > 0) || !(t.annualDividend > 0)) return;
+      var y = Math.round((t.annualDividend / t.price) * 10000) / 100;
+      PRESETS[key].yieldPct = y;
+      moved[key] = y;
+    });
+    U.$$(".preset[data-preset]").forEach(function (btn) {
+      var key = btn.getAttribute("data-preset");
+      var meta = btn.querySelector(".p-meta");
+      if (!meta || moved[key] === undefined) return;
+      meta.textContent = moved[key].toFixed(2) + "% yield · " + PRESETS[key].divGrowthPct + "% div growth";
+    });
+  }
+
   /* ---------------------------------------------------------------- boot */
 
   U.ready(function () {
@@ -317,5 +343,7 @@
 
     render(false);
     fillExample();
+
+    if (window.DiviMarket) window.DiviMarket.whenReady(applyMarket);
   });
 })();

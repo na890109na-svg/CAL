@@ -411,6 +411,14 @@
       }
     });
 
+    /* 허브 프리셋 칩에 보이는 배당률 숫자도 최신값으로. */
+    U.$$(".preset[data-preset]").forEach(function (btn) {
+      var key = btn.getAttribute("data-preset");
+      var meta = btn.querySelector(".p-meta");
+      if (!meta || !PRESETS[key]) return;
+      meta.textContent = meta.textContent.replace(/^[\d.]+%/, PRESETS[key].yieldPct.toFixed(2) + "%");
+    });
+
     if (liveYield !== null) {
       var oldYield = DEFAULTS.yieldPct;
       DEFAULTS.yieldPct = liveYield;

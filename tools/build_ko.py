@@ -141,7 +141,7 @@ def snapshot(n, t):
     <section class="snapshot" aria-label="{n['ticker']} 현재 지표">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">{n['price_usd']}</span><span class="s-note" id="snap-price-date">{n['asof']} 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">{n['price_won']}</span><span class="s-note" id="snap-fx">1,345원 / $1</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">{n['price_won']}</span><span class="s-note" id="snap-fx">{K.FX:,}원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">{n['per_share_usd']}</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">{n['per_share_won']}</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">{n['yield']}</span><span class="s-note">최근 12개월</span></div>
@@ -185,10 +185,10 @@ def inputs(t):
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1345" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="{K.FX}" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1345" aria-label="환율 슬라이더">
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="{K.FX}" aria-label="환율 슬라이더">
               <p class="hint">{K.FX_SOURCE}입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
@@ -385,7 +385,7 @@ def article(blocks):
       <div class="article">
 {inner}
         <div class="callout">
-          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 2026-12-15~17에 확인한 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
+          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 {K.ASOF} 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
         </div>
       </div>
     </section>
@@ -426,7 +426,7 @@ def ticker_grid(current_slug=None, heading="인기 10종 배당금 계산기"):
       <div class="tick-grid">
 {chr(10).join(cards)}
       </div>
-      <p class="hint">배당률은 2026-12-15~17 확인값입니다. 투자 조언이 아닙니다.</p>
+      <p class="hint">배당률은 {K.ASOF} 기준값입니다. 투자 조언이 아닙니다.</p>
     </section>
 """
 
@@ -716,6 +716,18 @@ HUB_FAQ = [
 ]
 
 
+def _k(ticker):
+    """ticker 코드로 K.TICKERS 항목 찾기 (허브 프리셋 문구용)."""
+    for item in K.TICKERS:
+        if item["ticker"] == ticker:
+            return item
+    raise KeyError(ticker)
+
+
+def _y(ticker):
+    return _k(ticker)["yield"]
+
+
 def hub_page():
     url_ko = f"{BASE}/ko/"
     url_en = f"{BASE}/"
@@ -729,16 +741,16 @@ def hub_page():
         "chips": ["원화 실수령액", "배당소득세 15.0% 기본", "배당 재투자 시뮬레이션"],
         "ticker": "배당 포트폴리오",
         "ticker_yield_label": "연 배당률",
-        "yield": 3.14,
-        "div_growth": 5,
+        "yield": K.TICKERS[0]["yield"],
+        "div_growth": K.TICKERS[0]["div_growth"],
         "price_growth": 5,
-        "yield_hint": "SCHD의 최근 12개월 배당률 3.14%로 시작합니다. 원하는 배당률로 바꿔보세요.",
+        "yield_hint": f"SCHD의 최근 12개월 배당률 {K.TICKERS[0]['yield']:.2f}%로 시작합니다. 원하는 배당률로 바꿔보세요.",
         "tax_anchor": "tax",
     }
 
     # 허브의 세금·계좌 섹션은 SCHD 수치를 예시로 쓴다 (가장 흔한 시작점).
     n = K.fill_numbers(K.TICKERS[0])
-    n["ticker"] = "배당률 3.1% ETF"
+    n["ticker"] = f"배당률 {K.TICKERS[0]['yield']:.1f}% ETF"
 
     blocks = [
         """
@@ -749,16 +761,16 @@ def hub_page():
         """,
         K.section_tax(n),
         K.section_account(n),
-        """
+        f"""
         <h2 id="compare">서학개미 인기 10종, 숫자로 비교</h2>
-        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,345원, 세율은 15.0%를 적용했습니다.</p>
-        {table}
+        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 {K.FX:,}원, 세율은 {K.TAX:.1f}%를 적용했습니다.</p>
+        {{table}}
         <p>표를 읽는 방법은 간단합니다. SCHD·VIG·VOO·KO는 배당률이 낮은 대신 배당이 매년 늘고 주가도 함께 오르는 구조입니다. JEPI·JEPQ·SPYI·QQQI는 옵션 프리미엄으로 당장의 현금흐름을 만들지만 원금 성장은 느립니다. O와 MAIN은 월배당이 꾸준하고, MAIN은 추가배당이 붙습니다. 어느 쪽이 나은지는 '지금 쓸 돈'이 필요한지 '20년 뒤 큰돈'이 필요한지로 갈립니다.</p>
         """,
-        """
+        f"""
         <h2 id="how">계산기가 쓰는 가정</h2>
         <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.0% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
-        <p>환율은 2026-12-17 서울 외환시장 주간거래 종가 1,344.80원을 1,345원으로 반올림해 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
+        <p>환율은 {K.FX_SOURCE}을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         """,
         K.section_limits(n),
     ]
@@ -808,10 +820,10 @@ def hub_page():
               <span class="p-name">{label}</span><span class="p-meta">{meta}</span>
             </button>"""
         for key, label, meta in [
-            ("schd", "SCHD", "3.14% 배당률 · 성장 5%"),
-            ("jepi", "JEPI", "8.41% 배당률 · 월배당"),
-            ("voo", "VOO", "1.16% 배당률 · S&amp;P500"),
-            ("o", "O · 리얼티인컴", "5.51% 배당률 · 월배당"),
+            ("schd", "SCHD", f"{_y('SCHD'):.2f}% 배당률 · 성장 {_k('SCHD')['div_growth']:g}%"),
+            ("jepi", "JEPI", f"{_y('JEPI'):.2f}% 배당률 · 월배당"),
+            ("voo", "VOO", f"{_y('VOO'):.2f}% 배당률 · S&amp;P500"),
+            ("o", "O · 리얼티인컴", f"{_y('O'):.2f}% 배당률 · 월배당"),
         ]
     )
 
@@ -837,9 +849,9 @@ def hub_page():
         "ticker": "배당 포트폴리오",
         "key": "hub",
         "slug": "",
-        "yieldPct": 3.14,
-        "divGrowthPct": 5,
-        "priceGrowthPct": 5,
+        "yieldPct": K.TICKERS[0]["yield"],
+        "divGrowthPct": K.TICKERS[0]["div_growth"],
+        "priceGrowthPct": K.TICKERS[0]["price_growth"],
         "taxPct": K.TAX,
         "price": 0,
         "perShare": 0,

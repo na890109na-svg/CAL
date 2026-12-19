@@ -78,7 +78,7 @@
           "name": "HDVに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝161.85円なら100万円は$6,179、株価$28.88で213.94口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年31,565円、特定口座（実効28.284%）なら年22,637円、月平均1,886円です。四半期分配なので1回あたり約5,659円。同じ条件を新NISA（米国10%のみ）にすると年28,409円・月2,367円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝161.78円なら100万円は$6,181、株価$29.60で208.83口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,797円、特定口座（実効28.284%）なら年22,087円、月平均1,841円です。四半期分配なので1回あたり約5,522円。同じ条件を新NISA（米国10%のみ）にすると年27,718円・月2,310円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "1,000万円を投資すると月いくらになりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "同じ条件で1,000万円なら、税引前で年315,651円、特定口座で年226,372円、月平均18,864円、1回あたり約56,593円です。月10万円の分配金を特定口座で受け取るには、利回り3.16%のこの銘柄ならおよそ5,295万円が必要という計算になります。"
+            "text": "同じ条件で1,000万円なら、税引前で年307,973円、特定口座で年220,866円、月平均18,405円、1回あたり約55,216円です。月10万円の分配金を特定口座で受け取るには、利回り3.08%のこの銘柄ならおよそ5,433万円が必要という計算になります。"
           }
         },
         {
@@ -110,7 +110,7 @@
           "name": "新NISAで持つとどれくらい変わりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を3.16%で運用した場合、特定口座の手取りは年22,637円、新NISAなら年28,409円。差は年5,771円ほどで、20年分を単純に足すと12万円になります（利回りと分配金が変わらない前提）。"
+            "text": "特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を3.08%で運用した場合、特定口座の手取りは年22,087円、新NISAなら年27,718円。差は年5,631円ほどで、20年分を単純に足すと11万円になります（利回りと分配金が変わらない前提）。"
           }
         },
         {
@@ -172,11 +172,11 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="HDV の現在の指標">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$28.88</span><span class="s-note" id="snap-price-date">2026-12-16 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">4,674円</span><span class="s-note" id="snap-fx">161.85円 / $1（2026-12-17）</span></div>
+        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$29.60</span><span class="s-note" id="snap-price-date">2026-12-18 終値</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">4,789円</span><span class="s-note" id="snap-fx">161.78円 / $1（2026-12-18）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$0.91</span><span class="s-note">1口あたり</span></div>
-        <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">148円</span><span class="s-note">1口あたり</span></div>
-        <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">3.16%</span><span class="s-note">直近12か月</span></div>
+        <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">147円</span><span class="s-note">1口あたり</span></div>
+        <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">3.08%</span><span class="s-note">直近12か月</span></div>
         <div class="snap"><span class="s-label">支払頻度</span><span class="s-value">四半期</span><span class="s-note">四半期に1回、年4回の分配</span></div>
       </div>
       <p class="snap-source">株価と分配金は <a href="https://stockanalysis.com/etf/hdv/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> とiSharesの公告を2026年12月に確認した値です。</p>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.85" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.78" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.85" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-17 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.78" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-18 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -247,11 +247,11 @@
           <div class="field">
             <label for="in-yield">HDV の分配金利回り</label>
             <div class="input-shell">
-              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.16" inputmode="decimal">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.08" inputmode="decimal">
               <span class="affix suffix">%</span>
             </div>
-            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.16" aria-label="分配金利回りのスライダー">
-            <p class="hint" id="yield-hint">2026年12月16日の終値$28.88と直近12か月の分配金$0.9116で計算した3.16%です。より新しい数字があれば入れ替えてください。</p>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.08" aria-label="分配金利回りのスライダー">
+            <p class="hint" id="yield-hint">2026年12月18日の終値$29.60と直近12か月の分配金$0.9116で計算した3.08%です。より新しい数字があれば入れ替えてください。</p>
           </div>
 
           <div class="field-row">
@@ -303,8 +303,8 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label" id="out-final-label">20年後の評価額（予想）</div>
-            <div class="rh-value" id="out-final">1,753万円</div>
-            <div class="rh-sub" id="out-final-sub">17,530,289円 ・ 累計投資 820万円 ＋ 税引後の分配金 337万円 を再投資</div>
+            <div class="rh-value" id="out-final">1,740万円</div>
+            <div class="rh-sub" id="out-final-sub">17,398,012円 ・ 累計投資 820万円 ＋ 税引後の分配金 327万円 を再投資</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
@@ -314,23 +314,23 @@
             </div>
             <div class="stat accent">
               <div class="s-label">税引後の分配金合計</div>
-              <div class="s-value" id="out-divs">3,373,880円</div>
-              <div class="s-note" id="out-divs-note">税率 28.284% 適用 ・ 税引前 470万円</div>
+              <div class="s-value" id="out-divs">3,271,798円</div>
+              <div class="s-note" id="out-divs-note">税率 28.284% 適用 ・ 税引前 456万円</div>
             </div>
             <div class="stat accent">
               <div class="s-label">最終年の月平均分配金</div>
-              <div class="s-value" id="out-monthly">31,101円</div>
-              <div class="s-note" id="out-annual-note">年 37万円 ・ 評価額比 2.13%（税引後ベース）</div>
+              <div class="s-value" id="out-monthly">30,091円</div>
+              <div class="s-note" id="out-annual-note">年 36万円 ・ 評価額比 2.08%（税引後ベース）</div>
             </div>
             <div class="stat">
               <div class="s-label">再投資効果</div>
-              <div class="s-value" id="out-drip-gain">1,644,695円</div>
+              <div class="s-value" id="out-drip-gain">1,582,778円</div>
               <div class="s-note">現金で受け取った場合との差</div>
             </div>
           </div>
         </div>
         <div class="card card-pad" style="margin-top:16px">
-          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">月平均の分配金は 2,217円 から 31,101円 へ、20年で約 14倍になります（分配金を再投資した場合）。</span></p>
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">月平均の分配金は 2,160円 から 30,091円 へ、20年で約 13.9倍になります（分配金を再投資した場合）。</span></p>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">結果をコピー</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
@@ -347,24 +347,24 @@
       <div class="pay-grid">
         <div class="pay-card card card-pad">
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p100-monthly">1,886円</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p100-monthly">1,841円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,179（161.85円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">213.94口</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p100-gross">31,565円</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p100-net">22,637円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p100-pp">5,659円 × 4回</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,181（161.78円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">208.83口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p100-gross">30,797円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p100-net">22,087円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p100-pp">5,522円 × 4回</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p1000-monthly">18,864円</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p1000-monthly">18,405円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,786（161.85円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">2,139.39口</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p1000-gross">315,651円</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p1000-net">226,372円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p1000-pp">56,593円 × 4回</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,812（161.78円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">2,088.25口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p1000-gross">307,973円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p1000-net">220,866円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p1000-pp">55,216円 × 4回</b></div>
           </div>
         </div>
       </div>
@@ -407,7 +407,7 @@
               <th scope="col">月平均分配金</th>
             </tr>
           </thead>
-          <tbody id="year-body"><tr><td>1年目</td><td>1,360,000円</td><td>1,433,615円</td><td>26,606円</td><td>26,606円</td><td>2,217円</td></tr><tr><td>2年目</td><td>1,720,000円</td><td>1,894,682円</td><td>36,533円</td><td>63,139円</td><td>3,044円</td></tr><tr><td>3年目</td><td>2,080,000円</td><td>2,384,940円</td><td>47,090円</td><td>110,229円</td><td>3,924円</td></tr><tr><td>4年目</td><td>2,440,000円</td><td>2,906,236円</td><td>58,315円</td><td>168,544円</td><td>4,860円</td></tr><tr><td>5年目</td><td>2,800,000円</td><td>3,460,537円</td><td>70,250円</td><td>238,794円</td><td>5,854円</td></tr><tr><td>6年目</td><td>3,160,000円</td><td>4,049,930円</td><td>82,941円</td><td>321,735円</td><td>6,912円</td></tr><tr><td>7年目</td><td>3,520,000円</td><td>4,676,639円</td><td>96,436円</td><td>418,172円</td><td>8,036円</td></tr><tr><td>8年目</td><td>3,880,000円</td><td>5,343,025円</td><td>110,785円</td><td>528,957円</td><td>9,232円</td></tr><tr><td>9年目</td><td>4,240,000円</td><td>6,051,600円</td><td>126,042円</td><td>654,999円</td><td>10,504円</td></tr><tr><td>10年目</td><td>4,600,000円</td><td>6,805,036円</td><td>142,266円</td><td>797,265円</td><td>11,855円</td></tr><tr><td>11年目</td><td>4,960,000円</td><td>7,606,173円</td><td>159,516円</td><td>956,781円</td><td>13,293円</td></tr><tr><td>12年目</td><td>5,320,000円</td><td>8,458,030円</td><td>177,859円</td><td>1,134,640円</td><td>14,822円</td></tr><tr><td>13年目</td><td>5,680,000円</td><td>9,363,819円</td><td>197,363円</td><td>1,332,003円</td><td>16,447円</td></tr><tr><td>14年目</td><td>6,040,000円</td><td>10,326,955円</td><td>218,102円</td><td>1,550,105円</td><td>18,175円</td></tr><tr><td>15年目</td><td>6,400,000円</td><td>11,351,067円</td><td>240,153円</td><td>1,790,258円</td><td>20,013円</td></tr><tr><td>16年目</td><td>6,760,000円</td><td>12,440,017円</td><td>263,601円</td><td>2,053,860円</td><td>21,967円</td></tr><tr><td>17年目</td><td>7,120,000円</td><td>13,597,910円</td><td>288,534円</td><td>2,342,394円</td><td>24,044円</td></tr><tr><td>18年目</td><td>7,480,000円</td><td>14,829,109円</td><td>315,045円</td><td>2,657,438円</td><td>26,254円</td></tr><tr><td>19年目</td><td>7,840,000円</td><td>16,138,257円</td><td>343,234円</td><td>3,000,672円</td><td>28,603円</td></tr><tr class="hl"><td>20年目</td><td>8,200,000円</td><td>17,530,289円</td><td>373,208円</td><td>3,373,880円</td><td>31,101円</td></tr></tbody>
+          <tbody id="year-body"><tr><td>1年目</td><td>1,360,000円</td><td>1,432,923円</td><td>25,926円</td><td>25,926円</td><td>2,160円</td></tr><tr><td>2年目</td><td>1,720,000円</td><td>1,892,997円</td><td>35,584円</td><td>61,510円</td><td>2,965円</td></tr><tr><td>3年目</td><td>2,080,000円</td><td>2,381,925円</td><td>45,849円</td><td>107,359円</td><td>3,821円</td></tr><tr><td>4年目</td><td>2,440,000円</td><td>2,901,515円</td><td>56,757円</td><td>164,115円</td><td>4,730円</td></tr><tr><td>5年目</td><td>2,800,000円</td><td>3,453,691円</td><td>68,349円</td><td>232,464円</td><td>5,696円</td></tr><tr><td>6年目</td><td>3,160,000円</td><td>4,040,498円</td><td>80,668円</td><td>313,133円</td><td>6,722円</td></tr><tr><td>7年目</td><td>3,520,000円</td><td>4,664,105円</td><td>93,760円</td><td>406,893円</td><td>7,813円</td></tr><tr><td>8年目</td><td>3,880,000円</td><td>5,326,822円</td><td>107,673円</td><td>514,566円</td><td>8,973円</td></tr><tr><td>9年目</td><td>4,240,000円</td><td>6,031,102円</td><td>122,459円</td><td>637,024円</td><td>10,205円</td></tr><tr><td>10年目</td><td>4,600,000円</td><td>6,779,550円</td><td>138,171円</td><td>775,196円</td><td>11,514円</td></tr><tr><td>11年目</td><td>4,960,000円</td><td>7,574,937円</td><td>154,869円</td><td>930,065円</td><td>12,906円</td></tr><tr><td>12年目</td><td>5,320,000円</td><td>8,420,206円</td><td>172,615円</td><td>1,102,680円</td><td>14,385円</td></tr><tr><td>13年目</td><td>5,680,000円</td><td>9,318,487円</td><td>191,473円</td><td>1,294,153円</td><td>15,956円</td></tr><tr><td>14年目</td><td>6,040,000円</td><td>10,273,103円</td><td>211,514円</td><td>1,505,667円</td><td>17,626円</td></tr><tr><td>15年目</td><td>6,400,000円</td><td>11,287,588円</td><td>232,812円</td><td>1,738,478円</td><td>19,401円</td></tr><tr><td>16年目</td><td>6,760,000円</td><td>12,365,696円</td><td>255,445円</td><td>1,993,924円</td><td>21,287円</td></tr><tr><td>17年目</td><td>7,120,000円</td><td>13,511,417円</td><td>279,498円</td><td>2,273,422円</td><td>23,292円</td></tr><tr><td>18年目</td><td>7,480,000円</td><td>14,728,992円</td><td>305,060円</td><td>2,578,481円</td><td>25,422円</td></tr><tr><td>19年目</td><td>7,840,000円</td><td>16,022,927円</td><td>332,224円</td><td>2,910,706円</td><td>27,685円</td></tr><tr class="hl"><td>20年目</td><td>8,200,000円</td><td>17,398,012円</td><td>361,092円</td><td>3,271,798円</td><td>30,091円</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">分配金は入力した税率を適用した税引後の金額です。「月平均分配金」はその年の分配金を12で割った平均で、実際の支払い頻度とは異なります。</p>
@@ -421,9 +421,9 @@
         <p>「株価の上昇はほどほどでいいから、景気が悪くなっても分配金が入り続けてほしい」という目的に寄り添う設計です。日本の投資家から見ると、分配金の円換算額が円安で膨らみやすい時期には頼もしく、円高に振れると目減りする、為替の影響を素直に受けるETFでもあります。</p>
 
         <h2 id="today">HDV はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月16日の終値で$28.88、直近12か月の1口あたり分配金は$0.9116です。割ると分配金利回りは3.16%。1ドル＝161.85円で円に直すと、1口が4,674円、1年分の分配金が148円になります。</p>
-        <p>100万円を投じると$6,179、株価$28.88で213.94口を買えます。1年間の分配金は税引前31,565円、特定口座の28.284%を引くと22,637円です。月平均で1,886円、四半期分配なので1回あたり約5,659円。</p>
-        <p>1,000万円なら税引前315,651円、税引後226,372円、月平均18,864円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
+        <p>株価は2026年12月18日の終値で$29.60、直近12か月の1口あたり分配金は$0.9116です。割ると分配金利回りは3.08%。1ドル＝161.78円で円に直すと、1口が4,789円、1年分の分配金が147円になります。</p>
+        <p>100万円を投じると$6,181、株価$29.60で208.83口を買えます。1年間の分配金は税引前30,797円、特定口座の28.284%を引くと22,087円です。月平均で1,841円、四半期分配なので1回あたり約5,522円。</p>
+        <p>1,000万円なら税引前307,973円、税引後220,866円、月平均18,405円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
 
 
         <h2 id="preset">計算機の初期値と、その根拠</h2>
@@ -434,7 +434,7 @@
               <tr><th scope="col">前提</th><th scope="col">初期値</th><th scope="col">なぜこの値か</th></tr>
             </thead>
             <tbody>
-              <tr><td>分配金利回り</td><td>3.16%</td><td>2026年12月16日の終値$28.88と直近12か月の分配金$0.9116から計算</td></tr>
+              <tr><td>分配金利回り</td><td>3.08%</td><td>2026年12月18日の終値$29.60と直近12か月の分配金$0.9116から計算</td></tr>
               <tr><td>分配金の成長率</td><td>4%</td><td>ディフェンシブな高配当株は増配ペースが緩やか。年4%を置いた</td></tr>
               <tr><td>株価の上昇率</td><td>4%</td><td>景気敏感度が低い代わりに上昇も緩やか。指数より低く4%</td></tr>
               <tr><td>税率</td><td>28.284%</td><td>特定口座の実効28.284%。新NISAなら米国10%だけ</td></tr>
@@ -469,22 +469,22 @@
         <p>初期値のまま、HDVに100万円を入れて毎月3万円を20年間積み立て、受け取った分配金をすべて再投資する場合です。</p>
         <ul>
           <li>20年間で自分が入れるお金は<strong id="ex-contrib">8,200,000円</strong>。</li>
-          <li>分配金を再投資すると評価額は<strong id="ex-final">17,530,289円</strong>になり、そのうち<strong id="ex-divs">3,373,880円</strong>が税引後の分配金で買い増した分です。</li>
-          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">31,101円</strong>、1年目は<strong id="ex-monthly-1">2,217円</strong>から始まります。</li>
-          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">15,885,594円</strong>で止まります。</li>
+          <li>分配金を再投資すると評価額は<strong id="ex-final">17,398,012円</strong>になり、そのうち<strong id="ex-divs">3,271,798円</strong>が税引後の分配金で買い増した分です。</li>
+          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">30,091円</strong>、1年目は<strong id="ex-monthly-1">2,160円</strong>から始まります。</li>
+          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">15,815,234円</strong>で止まります。</li>
         </ul>
         <p>この文の数字は、上の計算機の初期値から計算したものです。「初期値に戻す」を押せば同じ値に戻り、入力を変えれば表・グラフ・この文章の数字が一緒に動きます。再投資と現金受け取りの差は、分配金をもう一度株に変えるかどうか、その一点から生まれます。</p>
 
 
         <h2 id="limits">この計算機がやっていないこと</h2>
-        <p>為替は今日の1本のレートに固定しています。円で投資した米国資産の円建てリターンは、株価と為替の両方で決まりますが、このモデルはドル建ての成長率だけを反映し、為替の変動は入れていません。円安になれば同じドルの分配金の円換算額は増え、円高なら減ります。1ドル＝161.85円から150円になれば、円建ての取り分は7%ほど目減りします。為替欄を動かせば、買える株数と円換算の株価がどう変わるかがすぐ分かります。</p>
+        <p>為替は今日の1本のレートに固定しています。円で投資した米国資産の円建てリターンは、株価と為替の両方で決まりますが、このモデルはドル建ての成長率だけを反映し、為替の変動は入れていません。円安になれば同じドルの分配金の円換算額は増え、円高なら減ります。仮に1ドル＝160円から150円になれば、円建ての取り分は約6%（(160−150)÷160＝6.25%減）目減りします。為替欄を動かせば、買える株数と円換算の株価がどう変わるかがすぐ分かります。</p>
         <p>税率はひとつの数字です。外国税額控除（とその控除限度額）、住民税の均等割、国民健康保険料の算定、為替手数料、証券会社の手数料、分配金の増減や減配、NISA枠の使い残しは入っていません。HDVの分配金が将来も同じ額で続く保証もありません。計算結果は予測ではなく、置いた前提を数字に変えたものです。</p>
 
 
         <h2 id="note">覚えておきたいこと</h2>
         <p>HDVは生活必需品・ヘルスケア・エネルギーに偏ったディフェンシブ高配当ETFです。</p>
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026年12月時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-18時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -498,11 +498,11 @@
       <div class="faq">
         <details open>
           <summary>HDVに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝161.85円なら100万円は$6,179、株価$28.88で213.94口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年31,565円、特定口座（実効28.284%）なら年22,637円、月平均1,886円です。四半期分配なので1回あたり約5,659円。同じ条件を新NISA（米国10%のみ）にすると年28,409円・月2,367円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝161.78円なら100万円は$6,181、株価$29.60で208.83口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,797円、特定口座（実効28.284%）なら年22,087円、月平均1,841円です。四半期分配なので1回あたり約5,522円。同じ条件を新NISA（米国10%のみ）にすると年27,718円・月2,310円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>1,000万円を投資すると月いくらになりますか？</summary>
-          <div class="a"><p>同じ条件で1,000万円なら、税引前で年315,651円、特定口座で年226,372円、月平均18,864円、1回あたり約56,593円です。月10万円の分配金を特定口座で受け取るには、利回り3.16%のこの銘柄ならおよそ5,295万円が必要という計算になります。</p></div>
+          <div class="a"><p>同じ条件で1,000万円なら、税引前で年307,973円、特定口座で年220,866円、月平均18,405円、1回あたり約55,216円です。月10万円の分配金を特定口座で受け取るには、利回り3.08%のこの銘柄ならおよそ5,433万円が必要という計算になります。</p></div>
         </details>
         <details>
           <summary>HDVの分配金はいつ支払われますか？</summary>
@@ -514,7 +514,7 @@
         </details>
         <details>
           <summary>新NISAで持つとどれくらい変わりますか？</summary>
-          <div class="a"><p>特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を3.16%で運用した場合、特定口座の手取りは年22,637円、新NISAなら年28,409円。差は年5,771円ほどで、20年分を単純に足すと12万円になります（利回りと分配金が変わらない前提）。</p></div>
+          <div class="a"><p>特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を3.08%で運用した場合、特定口座の手取りは年22,087円、新NISAなら年27,718円。差は年5,631円ほどで、20年分を単純に足すと11万円になります（利回りと分配金が変わらない前提）。</p></div>
         </details>
         <details>
           <summary>HDVは分散が少ないのではじめての1本に向きますか？</summary>
@@ -532,17 +532,17 @@
       <div class="rel-grid">
         <a class="rel-card" href="schd-dividend-calculator">
           <h3>SCHD ・ シュワブ 米国配当株式ETF</h3>
-          <p>分配金利回り 3.19%、四半期分配。100万円なら税引後で月 1,904円。</p>
+          <p>分配金利回り 3.09%、四半期分配。100万円なら税引後で月 1,848円。</p>
           <p class="small"><span class="arrow">→</span> SCHD を計算する</p>
         </a>
         <a class="rel-card" href="jepi-dividend-calculator">
           <h3>JEPI ・ JPモルガン エクイティ・プレミアム・インカムETF</h3>
-          <p>分配金利回り 8.44%、毎月分配。100万円なら税引後で月 5,045円。</p>
+          <p>分配金利回り 8.18%、毎月分配。100万円なら税引後で月 4,890円。</p>
           <p class="small"><span class="arrow">→</span> JEPI を計算する</p>
         </a>
         <a class="rel-card" href="voo-dividend-calculator">
           <h3>VOO ・ バンガード S&amp;P500 ETF</h3>
-          <p>分配金利回り 1.16%、四半期分配。100万円なら税引後で月 694円。</p>
+          <p>分配金利回り 1.11%、四半期分配。100万円なら税引後で月 662円。</p>
           <p class="small"><span class="arrow">→</span> VOO を計算する</p>
         </a>
         <a class="rel-card" href="./">
@@ -561,57 +561,57 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="vym-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.40%</span></span>
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.33%</span></span>
           <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,431円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,391円</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator" aria-current="page">
-          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.16%</span></span>
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.08%</span></span>
           <span class="tick-name">iShares Core 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,886円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,841円</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.43%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.35%</span></span>
           <span class="tick-name">SPDRポートフォリオ S&amp;P500 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,646円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,597円</span>
         </a>
         <a class="tick-card" href="schd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.19%</span></span>
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.09%</span></span>
           <span class="tick-name">シュワブ 米国配当株式ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,904円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,848円</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.44%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.18%</span></span>
           <span class="tick-name">JPモルガン エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 5,045円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,890円</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">13.34%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.77%</span></span>
           <span class="tick-name">JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,974円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,634円</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.16%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.11%</span></span>
           <span class="tick-name">バンガード S&amp;P500 ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 694円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 662円</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.61%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.60%</span></span>
           <span class="tick-name">リアルティ・インカム（リート）</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,354円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,345円</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
           <span class="tick-name">コカ・コーラ（個別株）</span>
-          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,360円</span>
+          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,357円</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.79%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.57%</span></span>
           <span class="tick-name">メイン・ストリート・キャピタル（BDC）</span>
-          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,655円</span>
+          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,525円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026年12月時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2026-12-18時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -662,7 +662,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "HDV", "key": "hdv-dividend-calculator", "slug": "hdv-dividend-calculator", "unit": "口", "yieldPct": 3.16, "divGrowthPct": 4, "priceGrowthPct": 4, "taxPct": 28.284, "price": 28.88, "perShare": 0.9116, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.85};
+window.DIVICALC_PAGE = {"ticker": "HDV", "key": "hdv-dividend-calculator", "slug": "hdv-dividend-calculator", "unit": "口", "yieldPct": 3.08, "divGrowthPct": 4, "priceGrowthPct": 4, "taxPct": 28.284, "price": 29.6, "perShare": 0.9116, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.78};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

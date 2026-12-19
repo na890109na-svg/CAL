@@ -419,7 +419,7 @@ def article(blocks):
       <div class="article">
 {inner}
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026年12月時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は{FX_DATE}時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -460,7 +460,7 @@ def ticker_grid(current_slug=None, heading="人気10銘柄の配当金計算ツ�
       <div class="tick-grid">
 {chr(10).join(cards)}
       </div>
-      <p class="hint">分配金利回りは2026年12月時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは{FX_DATE}時点の確認値です。投資助言ではありません。</p>
     </section>
 """
 
@@ -766,6 +766,19 @@ HUB_FAQ = [
 ]
 
 
+def _merged(ticker):
+    for item in J.TICKERS:
+        if item["ticker"] == ticker:
+            return J.merged(item, MARKET)
+    raise KeyError(ticker)
+
+
+def _y(ticker):
+    """その銘柄の直近12か月の分配金利回り（build 時点の market-data.json 基準）。"""
+    m = _merged(ticker)
+    return round(m["per_share"] / m["price"] * 100, 2)
+
+
 def hub_page():
     url_ja = f"{BASE}/ja/"
     url_en = f"{BASE}/"
@@ -781,6 +794,7 @@ def hub_page():
     }
 
     n = J.fill_numbers(J.merged(J.TICKERS[3], MARKET))  # SCHD を例に
+    n_yield = _y('SCHD')
     n["ticker"] = "利回り3%台のETF"
 
     reverse = J.reverse_table()
@@ -820,10 +834,10 @@ def hub_page():
         {reverse}
         <p>表から分かるのは、利回りを上げるほど必要な元本は減るけれど、その分だけ元本が大きく振れるということです。利回り8%で月10万円を狙うなら約2,090万円。同じ2,090万円を利回り6%の商品に入れれば月7万5千円ほどにしかなりませんが、元本の下落は小さくなります。目標額と、耐えられる変動幅の両方から選んでください。</p>
         """,
-        """
+        f"""
         <h2 id="how">計算機が置いている前提</h2>
         <p>分配金利回りは各商品の直近12か月の分配金を現在の株価で割った値です。分配金の成長率と株価の上昇率は、過去の記録と商品の構造から選んだ仮定で、画面から自由に変えられます。税率は28.284%の単一値で、外国税額控除や社会保険料の算定は反映していません。</p>
-        <p>ドル円レートは2026年12月17日時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
+        <p>ドル円レートは{J.jp_date(FX_DATE)}時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
         """,
         J.section_limits(n),
     ]
@@ -861,10 +875,10 @@ def hub_page():
               <span class="p-name">{label}</span><span class="p-meta">{meta}</span>
             </button>"""
         for key, label, meta in [
-            ("schd", "SCHD", "3.19% ・ 増配重視"),
-            ("jepi", "JEPI", "8.4% ・ 毎月分配"),
-            ("voo", "VOO", "1.2% ・ S&amp;P500"),
-            ("o", "O ・ リアルティ", "5.6% ・ 毎月分配"),
+            ("schd", "SCHD", f"{_y('SCHD'):.2f}% ・ 増配重視"),
+            ("jepi", "JEPI", f"{_y('JEPI'):.2f}% ・ 毎月分配"),
+            ("voo", "VOO", f"{_y('VOO'):.2f}% ・ S&amp;P500"),
+            ("o", "O ・ リアルティ", f"{_y('O'):.2f}% ・ 毎月分配"),
         ]
     )
 
@@ -887,14 +901,14 @@ def hub_page():
     )
     t2["div_growth"] = 5
     t2["price_growth"] = 5
-    t2["yield"] = 3.19
+    t2["yield"] = n_yield
 
     cfg = {
         "ticker": "配当ポートフォリオ",
         "key": "hub",
         "slug": "",
         "unit": "株",
-        "yieldPct": 3.19,
+        "yieldPct": n_yield,
         "divGrowthPct": 5,
         "priceGrowthPct": 5,
         "taxPct": TAX,

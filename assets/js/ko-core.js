@@ -7,10 +7,10 @@
 (function (root) {
   "use strict";
 
-  /* 원/달러 기준값 — 2026-12-17 서울 외환시장 주간거래 종가 1,344.80원을
-     1,345원으로 반올림. 페이지의 환율 입력칸에서 언제든 바꿀 수 있다. */
-  var FX_DEFAULT = 1345;
-  var FX_DATE = "2026-12-17";
+  /* 원/달러 기준값 — market-data.json 의 usdkrw·fxAsOf 를 tools/sync_html_from_market_data.py 가
+     반영한다. 페이지의 환율 입력칸에서 언제든 바꿀 수 있다. */
+  var FX_DEFAULT = 1343;
+  var FX_DATE = "2026-12-18";
 
   function clamp(v, lo, hi) {
     return Math.min(Math.max(v, lo), hi);

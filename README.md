@@ -182,6 +182,25 @@ mobile width, zero console errors). The formula
 test suite and the link/SEO checker used during development are kept outside this
 repository so the deployment stays a pure static bundle.
 
+## Daily sync — one file, three languages
+
+`assets/data/market-data.json` is the single source for every number on the site.
+
+```
+python3 tools/sync_html_from_market_data.py            # rebuild + sync (idempotent)
+python3 tools/sync_html_from_market_data.py --check    # exit 1 when any page is out of sync
+python3 tests/check_static_sync.py                     # verify every baked-in number/date
+```
+
+`sync_html_from_market_data.py` rebuilds /ko/ (`build_ko.py`, whose `ko_content.py`
+now reads market-data.json for price, payout, yield, FX and 기준일) and /ja/
+(`build_ja.py`), syncs the English ticker presets (`sync_presets_en.py`) plus
+cross-ticker yields in prose/related cards, $10,000 derived amounts, the English
+hub presets and dates, re-runs the English prerender (`prerender_en.py`), and keeps
+the JS fallbacks (`ko-core.js`, `ja-core.js`, `page-snowball.js`) in step. Run it
+right after `tools/update_market_data.py`; running it twice changes nothing the
+second time. The 07:10 scheduled refresh chains both.
+
 ## Before going live
 
 1. Custom domain is live: `https://webcalchub.com` (Cloudflare Registrar, connected to this
