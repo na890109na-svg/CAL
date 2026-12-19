@@ -1,4 +1,4 @@
-# DiviCalc — free dividend & investment calculators
+# WebCalcHub — free dividend & investment calculators
 
 Static site (plain HTML / CSS / vanilla JS). No build step, no framework, no dependencies.
 Deploy target: Cloudflare Pages with **no build command** and an empty output directory

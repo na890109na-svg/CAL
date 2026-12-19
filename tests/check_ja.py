@@ -16,6 +16,8 @@ Checks, for every ja/*.html:
   * no 「株式数比例配分方式」 guidance on a US-listed ETF page (that receipt
     method is a domestic-stock rule and does not apply to 外国上場株)
   * at least 1,200 Japanese characters of prose in the article body
+  * brand is WebCalcHub in the header/footer/og:site_name, and the old
+    DiviCalc name is gone (code identifiers like window.DIVICALC_PAGE stay)
 Then checks that each page's English (and Korean) counterpart links back,
 and that sitemap.xml lists all 49 URLs.
 """
@@ -74,6 +76,18 @@ def check_page(path):
         fail(name, "description missing or short")
     elif not re.search(r"[ぁ-んァ-ヶ一-龠]", desc.group(1)):
         fail(name, "description not Japanese")
+
+    # brand: WebCalcHub everywhere visible; old name DiviCalc gone
+    if "DiviCalc" in html:
+        fail(name, "old brand DiviCalc left in page")
+    if '<meta property="og:site_name" content="WebCalcHub">' not in html:
+        fail(name, "og:site_name is not WebCalcHub")
+    if '<a class="brand" href="./" aria-label="WebCalcHub ホーム">' not in html:
+        fail(name, "header brand is not WebCalcHub")
+    if "<span>WebCalcHub<small>" not in html:
+        fail(name, "header wordmark is not WebCalcHub")
+    if '<span>© <span data-year>2026</span> WebCalcHub</span>' not in html:
+        fail(name, "footer copyright is not WebCalcHub")
 
     slug = "" if name == "index.html" else name.replace(".html", "")
     want_ja = f"{BASE}/ja/{slug}"
@@ -237,12 +251,28 @@ def check_sitemap():
             fail("sitemap.xml", f"missing {want}")
 
 
+def check_brand_assets():
+    fav = (ROOT / "assets" / "img" / "favicon.svg").read_text(encoding="utf-8")
+    if 'aria-label="DiviCalc"' in fav:
+        fail("favicon.svg", "old brand DiviCalc in aria-label")
+    if 'aria-label="WebCalcHub"' not in fav:
+        fail("favicon.svg", "aria-label is not WebCalcHub")
+    for rel in ("assets/css/style.css", "assets/css/ja.css", "assets/css/ko.css",
+                "tools/build_ja.py", "tools/ja_content.py", "tools/build_ko.py"):
+        if "DiviCalc" in (ROOT / rel).read_text(encoding="utf-8"):
+            fail(rel, "old brand DiviCalc left")
+    og = ROOT / "assets" / "img" / "og-cover.png"
+    if not og.exists() or og.stat().st_size < 100_000:
+        fail("og-cover.png", "missing or suspiciously small")
+
+
 def main():
     chars = {}
     for path in sorted(JA.glob("*.html")):
         chars[path.name] = check_page(path)
     check_backlinks()
     check_sitemap()
+    check_brand_assets()
 
     print("Japanese page checks")
     print("=" * 56)
