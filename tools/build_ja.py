@@ -230,7 +230,7 @@ def inputs(t, tax_default=TAX, presets=None):
                 <span class="affix suffix">%</span>
               </div>
               <input id="in-tax-range" type="range" min="0" max="40" step="0.001" value="{tax_default:g}" aria-label="税率のスライダー">
-              <p class="hint">{J.pct(J.TAX_SPECIFIC, 3)}% = 米国10% + 日本20.315%×0.9。新NISAなら米国10%のみ、確定申告で外国税額控除を受けるなら20%前後です。控除には限度額があり、実際の負担率は所得と税額で変わります。</p>
+              <p class="hint">{J.pct(J.TAX_SPECIFIC, 3)} = 米国10% + 日本20.315%×0.9。新NISAなら米国10%のみ、確定申告で外国税額控除を受けるなら20%前後です。控除には限度額があり、実際の負担率は所得と税額で変わります。</p>
             </div>
           </div>
 
