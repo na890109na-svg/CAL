@@ -92,7 +92,7 @@ shares       += net(t) / price(t)          <span class="c">// DRIP on only</span
 shares       += contribution / price(t)    <span class="c">// monthly deposit</span>
 value(t)      = shares × price(t) + cash   <span class="c">// cash only when DRIP is off</span>
         </div>
-        <p>Dividends are assumed to be paid monthly at one twelfth of the annual dividend per share. Most US funds pay quarterly; spreading the payout across twelve months changes the timing of reinvestment slightly but not the long-run result meaningfully. Taxes are applied to dividends only, not to price appreciation, because unrealised gains are not taxed annually in a taxable US account.</p>
+        <p>Dividends are assumed to be paid monthly at one twelfth of the annual dividend per share. Most US funds pay quarterly; spreading the payout across twelve months changes the timing of reinvestment slightly but not the long-run result meaningfully. Taxes are applied to dividends only, not to price appreciation, because unrealised gains are not taxed annually in a taxable US account. The single rate you enter does not include the 3.8% Net Investment Income Tax (NIIT) that high-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may owe on top of their dividend tax.</p>
 
         <h3>2. Monthly dividend goal</h3>
         <div class="formula">
@@ -155,7 +155,7 @@ shares_needed = shares × (average − target) ÷ (target − current_price)
         <h2>Technical notes</h2>
         <p>The site is static HTML, CSS and plain JavaScript with no framework and no runtime backend. Small Python and Node build scripts assemble the Korean and Japanese pages and pre-render each calculator's default result into the HTML, so a crawler or a visitor without JavaScript sees numbers rather than an empty panel. Charts are drawn as inline SVG by a small library written for this site. Calculations are performed in JavaScript using double-precision floating point; displayed figures are rounded, and intermediate values are not. Each page is covered by automated checks that render it in a real browser, compare the pre-rendered numbers with the ones JavaScript produces, and confirm that every ticker preset agrees with the market data file.</p>
         <p>Your inputs may be remembered in your browser's local storage so a returning visit starts from your own numbers. That data stays on your device and is never transmitted. Clearing site data removes it. See the <a href="privacy">privacy policy</a> for details.</p>
-        <p class="small muted">Last updated: 18 December 2026.</p>
+        <p class="small muted">Last updated: 22 December 2026.</p>
       </div>
     </section>
 

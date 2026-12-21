@@ -61,11 +61,11 @@
         {
           "@type": "Question",
           "name": "What dividend tax rate should I enter?",
-          "acceptedAnswer": { "@type": "Answer", "text": "For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, which is commonly 15% under a treaty and 30% without one." }
+          "acceptedAnswer": { "@type": "Answer", "text": "For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, which is commonly 15% under a treaty and 30% without one." }
         },
         {
           "@type": "Question",
-          "name": "Why does the calculator grow the dividend yield over time?",
+          "name": "Why does the dividend per share grow over time?",
           "acceptedAnswer": { "@type": "Answer", "text": "The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income is calculated from shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost." }
         },
         {
@@ -275,7 +275,7 @@
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
           </div>
         </div>
-        <p class="result-note">Tax assumption: reflects your tax rate input (default 15%). Actual after-tax income varies by account type (taxable vs. IRA/ISA) and local tax rules.</p>
+        <p class="result-note">Tax assumption: reflects your tax rate input (default 15%). Actual after-tax income varies by account type (taxable vs. IRA/ISA) and local tax rules. US taxpayers with modified AGI above $200,000 (single) or $250,000 (joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top.</p>
       </aside>
     </div>
 
@@ -345,7 +345,7 @@
 <span class="k">shares</span>    += contribution / price  <span class="c">// monthly deposit</span>
 <span class="k">value</span>     = shares × price          <span class="c">// plus cash when DRIP is off</span>
         </div>
-        <p>Two consequences are worth knowing before you read the results. First, the yield you enter is applied to the current share price each year, so a growing dividend per share means a growing <em>yield on cost</em> — the number that makes old dividend holdings look so good. Second, when you switch DRIP off the calculator keeps your dividends as cash and adds them to total wealth, so the comparison isolates one thing only: whether the dividends were allowed to compound.</p>
+        <p>Two consequences are worth knowing before you read the results. First, the yield you enter sets the first year's dividend per share on the $100 starting price — $100 × yield — and that dividend per share then grows at the dividend growth rate each year while the share price grows at its own rate. So the yield on the current price is not fixed: it drifts up when dividend growth outpaces price growth and down when it lags, while the <em>yield on cost</em> rises with the dividend per share — the number that makes old dividend holdings look so good. Second, when you switch DRIP off the calculator keeps your dividends as cash and adds them to total wealth, so the comparison isolates one thing only: whether the dividends were allowed to compound.</p>
 
         <h2>A worked example</h2>
         <p>Start with $10,000, add $500 a month, assume a 3.09% dividend yield growing 5% a year, share prices appreciating 5% a year, a 15% dividend tax and a 20-year horizon:</p>
@@ -361,9 +361,9 @@
         <p>The output is only as honest as the inputs. A few rules of thumb help:</p>
         <ul>
           <li><strong>Dividend yield</strong> should be today's trailing or forward yield, not the yield you once bought at. A low-yield fund is not going to pay a high-yield fund's rate just because you want it to.</li>
-          <li><strong>Dividend growth</strong> above roughly 10% a year is aggressive for a broad index fund; high-yield funds such as covered-call products often grow their payout slowly or not at all. SCHD-style dividend ETFs have historically raised payouts at a high single-digit to low double-digit pace over long stretches, which is why the SCHD preset uses 5%.</li>
+          <li><strong>Dividend growth</strong> above roughly 10% a year is aggressive for a broad index fund; high-yield funds such as covered-call products often grow their payout slowly or not at all. SCHD-style dividend ETFs have historically raised payouts at a high single-digit to low double-digit pace over long stretches; we conservatively set the SCHD preset to 5% rather than extrapolate that faster pace over a full 20-year plan.</li>
           <li><strong>Share price growth</strong> is the assumption most likely to flatter a projection. A 6% long-run assumption is roughly the historical total-return ballpark for US large caps before inflation; 9–10% is optimistic, and a negative number is a legitimate stress test.</li>
-          <li><strong>Tax</strong> differs by account. In a US taxable account, qualified dividends are commonly taxed at 15%; inside an IRA or 401(k) the drag can be zero today; non-US investors typically face 15–30% US withholding on dividends before their own country's rules apply.</li>
+          <li><strong>Tax</strong> differs by account. In a US taxable account, qualified dividends are commonly taxed at 15%; high-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top. Inside an IRA or 401(k) the drag can be zero today; non-US investors typically face 15–30% US withholding on dividends before their own country's rules apply.</li>
         </ul>
 
         <h2>What the presets mean</h2>
@@ -393,10 +393,10 @@
         </details>
         <details>
           <summary>What dividend tax rate should I enter?</summary>
-          <div class="a"><p>For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, commonly 15% under a treaty and 30% without one.</p></div>
+          <div class="a"><p>For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, commonly 15% under a treaty and 30% without one.</p></div>
         </details>
         <details>
-          <summary>Why does the calculator grow the dividend yield over time?</summary>
+          <summary>Why does the dividend per share grow over time?</summary>
           <div class="a"><p>The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income equals shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost.</p></div>
         </details>
         <details>

@@ -311,8 +311,8 @@ def sync_en_hub(market: dict, log: list[str]) -> None:
         html,
     )
     html = re.sub(
-        r"which is why the preset uses [\d.]+%\.",
-        lambda m: f"which is why the SCHD preset uses {gnum(schd_dg)}%.",
+        r"we conservatively set the SCHD preset to [\d.]+%",
+        lambda m: f"we conservatively set the SCHD preset to {gnum(schd_dg)}%",
         html,
     )
 
