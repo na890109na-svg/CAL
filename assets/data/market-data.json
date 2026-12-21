@@ -1,171 +1,171 @@
 {
-  "asOf": "2026-12-18",
-  "usdkrw": 1343.01,
-  "fxAsOf": "2026-12-18",
-  "usdjpy": 161.78,
-  "jpyAsOf": "2026-12-18",
+  "asOf": "2026-12-21",
+  "usdkrw": 1332.88,
+  "fxAsOf": "2026-12-21",
+  "usdjpy": 161.59,
+  "jpyAsOf": "2026-12-21",
   "source": "Yahoo Finance chart API (last close + trailing 12-month distributions)",
   "tickers": {
     "SCHD": {
       "price": 34.19,
       "annualDividend": 1.057,
       "yieldPct": 3.09,
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "JEPI": {
-      "price": 56.24,
+      "price": 56.41,
       "annualDividend": 4.602,
-      "yieldPct": 8.18,
-      "asOf": "2026-12-18",
+      "yieldPct": 8.16,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "JEPQ": {
-      "price": 55.09,
+      "price": 55.3,
       "annualDividend": 7.037,
-      "yieldPct": 12.77,
-      "asOf": "2026-12-18",
+      "yieldPct": 12.73,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "VYM": {
-      "price": 157.88,
-      "annualDividend": 3.676,
-      "yieldPct": 2.33,
-      "asOf": "2026-12-18",
+      "price": 158.55,
+      "annualDividend": 2.729,
+      "yieldPct": 1.72,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "VIG": {
-      "price": 241.9,
+      "price": 241.39,
       "annualDividend": 3.646,
       "yieldPct": 1.51,
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "O": {
-      "price": 58.14,
+      "price": 58.23,
       "annualDividend": 3.254,
-      "yieldPct": 5.6,
-      "asOf": "2026-12-18",
+      "yieldPct": 5.59,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "KO": {
-      "price": 93.38,
+      "price": 92.78,
       "annualDividend": 2.12,
-      "yieldPct": 2.27,
-      "asOf": "2026-12-18",
+      "yieldPct": 2.28,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "QYLD": {
-      "price": 17.12,
+      "price": 17.0,
       "annualDividend": 2.129,
-      "yieldPct": 12.44,
-      "asOf": "2026-12-18",
+      "yieldPct": 12.52,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "SPYD": {
-      "price": 47.4,
+      "price": 46.69,
       "annualDividend": 2.06,
-      "yieldPct": 4.35,
-      "asOf": "2026-12-18",
+      "yieldPct": 4.41,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "DIVO": {
-      "price": 44.54,
+      "price": 44.78,
       "annualDividend": 2.993,
-      "yieldPct": 6.72,
-      "asOf": "2026-12-18",
+      "yieldPct": 6.68,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "DGRO": {
-      "price": 77.89,
+      "price": 78.13,
       "annualDividend": 1.576,
       "yieldPct": 2.02,
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "HDV": {
-      "price": 29.6,
+      "price": 29.71,
       "annualDividend": 0.9116,
-      "yieldPct": 3.08,
-      "asOf": "2026-12-18",
+      "yieldPct": 3.07,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "VOO": {
-      "price": 670.7,
+      "price": 672.5,
       "annualDividend": 7.428,
-      "yieldPct": 1.11,
-      "asOf": "2026-12-18",
+      "yieldPct": 1.1,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "SPYI": {
-      "price": 50.27,
+      "price": 50.55,
       "annualDividend": 6.317,
-      "yieldPct": 12.57,
-      "asOf": "2026-12-18",
+      "yieldPct": 12.5,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "QQQI": {
-      "price": 50.07,
+      "price": 50.27,
       "annualDividend": 7.585,
-      "yieldPct": 15.15,
-      "asOf": "2026-12-18",
+      "yieldPct": 15.09,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "MAIN": {
-      "price": 57.45,
-      "annualDividend": 4.35,
-      "yieldPct": 7.57,
-      "asOf": "2026-12-18",
+      "price": 58.4,
+      "annualDividend": 4.65,
+      "yieldPct": 7.96,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 12,
       "status": "ok"
     },
     "ARCC": {
-      "price": 17.92,
+      "price": 18.11,
       "annualDividend": 1.92,
-      "yieldPct": 10.71,
-      "asOf": "2026-12-18",
+      "yieldPct": 10.6,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "ABBV": {
-      "price": 285.17,
+      "price": 287.33,
       "annualDividend": 6.92,
-      "yieldPct": 2.43,
-      "asOf": "2026-12-18",
+      "yieldPct": 2.41,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "PEP": {
-      "price": 139.37,
+      "price": 136.83,
       "annualDividend": 5.863,
-      "yieldPct": 4.21,
-      "asOf": "2026-12-18",
+      "yieldPct": 4.28,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     },
     "MO": {
-      "price": 76.39,
+      "price": 75.8,
       "annualDividend": 4.29,
-      "yieldPct": 5.62,
-      "asOf": "2026-12-18",
+      "yieldPct": 5.66,
+      "asOf": "2026-12-21",
       "paymentsPerYear": 4,
       "status": "ok"
     }
   },
-  "generatedAt": "2026-12-18T22:12:32Z"
+  "generatedAt": "2026-12-21T22:15:47Z"
 }

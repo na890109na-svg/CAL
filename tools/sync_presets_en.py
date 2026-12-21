@@ -76,7 +76,9 @@ def wordy_replace(html: str, old: str, new: str, log: list[str], label: str) -> 
     """숫자 토큰 하나를 바꾸되, 다른 숫자의 일부(13.14% 안의 3.14%)는 건드리지 않는다."""
     if old == new:
         return html
-    pattern = r"(?<![\d.,$])" + re.escape(old) + r"(?![\d])"
+    # Followed by digits or by a decimal/thousands continuation ("$44" must not hit "$44.78"),
+    # but a sentence period after a token such as "3.09%." is fine.
+    pattern = r"(?<![\d.,$])" + re.escape(old) + r"(?!\d|[.,]\d)"
     replaced, count = re.subn(pattern, new.replace("\\", r"\\"), html)
     if count:
         log.append(f"{label}: {old} → {new} ({count})")

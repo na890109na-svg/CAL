@@ -154,9 +154,11 @@ def check_en() -> None:
         # $10,000 파생 값 — 보유 주식 수와 연 배당
         shares = 10000 / e["price"]
         gross = 10000 * e["annualDividend"] / e["price"]
+        # 표시는 20주 미만이면 소수 한 자리, 이상이면 정수 반올림 (_fmt_shares)
+        share_tol = 0.51 if shares >= 20 else max(0.15, shares * 0.01)
         for sm in re.finditer(r"buys about ([\d.]+) shares", html):
             shown = float(sm.group(1))
-            if abs(shown - shares) > max(0.15, shares * 0.01):
+            if abs(shown - shares) > share_tol:
                 fail(name, f"shares {shown} != {shares:.2f}")
         for am in re.finditer(r"pays roughly \$([\d,]+) a year before tax", html):
             shown = int(am.group(1).replace(",", ""))

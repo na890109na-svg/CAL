@@ -21,9 +21,9 @@
 
   var PRESETS = {
     schd: { yieldPct: 3.09, divGrowthPct: 5, priceGrowthPct: 5 },
-    jepi: { yieldPct: 8.18, divGrowthPct: 1.5, priceGrowthPct: 3 },
-    voo: { yieldPct: 1.11, divGrowthPct: 5.5, priceGrowthPct: 6 },
-    o: { yieldPct: 5.60, divGrowthPct: 2.5, priceGrowthPct: 3 }
+    jepi: { yieldPct: 8.16, divGrowthPct: 1.5, priceGrowthPct: 3 },
+    voo: { yieldPct: 1.10, divGrowthPct: 5.5, priceGrowthPct: 6 },
+    o: { yieldPct: 5.59, divGrowthPct: 2.5, priceGrowthPct: 3 }
   };
 
   var FIELDS = {

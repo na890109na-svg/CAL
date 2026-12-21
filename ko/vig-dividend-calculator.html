@@ -76,7 +76,7 @@
           "name": "VIG에 1,000만 원을 넣으면 월 배당금이 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "환율 1,343원 기준으로 1,000만 원은 $7,446이고, 주가 $241.90로 30.78주를 살 수 있습니다. 최근 12개월 배당 $3.65를 그대로 적용하면 세전 연 150,723원, 배당소득세 15.0%를 뗀 세후 128,115원입니다. 분기배당이므로 1회 지급액은 약 32,029원, 월평균으로는 10,676원입니다. 배당과 주가는 계속 움직이니 실제 금액은 달라집니다."
+            "text": "환율 1,333원 기준으로 1,000만 원은 $7,502이고, 주가 $241.39로 31.08주를 살 수 있습니다. 최근 12개월 배당 $3.65를 그대로 적용하면 세전 연 151,042원, 배당소득세 15.0%를 뗀 세후 128,386원입니다. 분기배당이므로 1회 지급액은 약 32,096원, 월평균으로는 10,699원입니다. 배당과 주가는 계속 움직이니 실제 금액은 달라집니다."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "1억 원을 넣으면 월 얼마를 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "같은 조건에서 1억 원이면 세전 연 1,507,234원, 세후 연 1,281,149원, 월평균 106,762원입니다. 분기배당 기준 1회 지급액은 약 320,287원입니다. 배당률을 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커진다는 점은 그대로입니다."
+            "text": "같은 조건에서 1억 원이면 세전 연 1,510,419원, 세후 연 1,283,856원, 월평균 106,988원입니다. 분기배당 기준 1회 지급액은 약 320,964원입니다. 배당률을 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커진다는 점은 그대로입니다."
           }
         },
         {
@@ -168,14 +168,14 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="VIG 현재 지표">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$241.90</span><span class="s-note" id="snap-price-date">2026-12-18 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">324,872원</span><span class="s-note" id="snap-fx">1,343원 / $1</span></div>
+        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$241.39</span><span class="s-note" id="snap-price-date">2026-12-21 종가</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">321,773원</span><span class="s-note" id="snap-fx">1,333원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$3.65</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">4,897원</span><span class="s-note">주당</span></div>
+        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">4,860원</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">1.51%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">분기</span><span class="s-note">분기 1회, 연 4회 지급</span></div>
       </div>
-      <p class="snap-source">배당과 주가는 <a href="https://stockanalysis.com/etf/vig/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a>과 운용사 공시를 2026-12-18에 확인했습니다.</p>
+      <p class="snap-source">배당과 주가는 <a href="https://stockanalysis.com/etf/vig/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a>과 운용사 공시를 2026-12-21에 확인했습니다.</p>
     </section>
 
     <div class="calc-layout">
@@ -209,11 +209,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1343" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1333" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1343" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-18 기준 1,343.01원을 반올림한 1,343원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1333" aria-label="환율 슬라이더">
+              <p class="hint">2026-12-21 기준 1,332.88원을 반올림한 1,333원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -233,7 +233,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="1.51" aria-label="배당률 슬라이더">
-            <p class="hint">2026-12-18 종가 $241.90와 12개월 배당 $3.65로 계산한 1.51%입니다. 더 최신 수치가 있으면 바꿔 넣으세요.</p>
+            <p class="hint">2026-12-21 종가 $241.39와 12개월 배당 $3.65로 계산한 1.51%입니다. 더 최신 수치가 있으면 바꿔 넣으세요.</p>
           </div>
 
           <div class="field-row">
@@ -330,24 +330,24 @@
       <div class="pay-grid">
         <div class="pay-card card card-pad">
           <p class="pay-head"><strong>1,000만 원</strong><span class="tag">세후 기준</span></p>
-          <div class="pay-hero"><span id="p10m-monthly">10,676원</span><small>월평균 실수령액(세후)</small></div>
+          <div class="pay-hero"><span id="p10m-monthly">10,699원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p10m-usd">약 $7,446 (1,343원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p10m-shares">30.78주</b></div>
-            <div><span>연 배당금(세전)</span><b id="p10m-gross">150,723원</b></div>
-            <div><span>연 배당금(세후)</span><b id="p10m-net">128,115원</b></div>
-            <div><span>1회 지급액(세후)</span><b id="p10m-pp">32,029원 × 4회</b></div>
+            <div><span>환산 금액</span><b id="p10m-usd">약 $7,502 (1,333원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p10m-shares">31.08주</b></div>
+            <div><span>연 배당금(세전)</span><b id="p10m-gross">151,042원</b></div>
+            <div><span>연 배당금(세후)</span><b id="p10m-net">128,386원</b></div>
+            <div><span>1회 지급액(세후)</span><b id="p10m-pp">32,096원 × 4회</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
           <p class="pay-head"><strong>1억 원</strong><span class="tag">세후 기준</span></p>
-          <div class="pay-hero"><span id="p1e-monthly">106,762원</span><small>월평균 실수령액(세후)</small></div>
+          <div class="pay-hero"><span id="p1e-monthly">106,988원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p1e-usd">약 $74,460 (1,343원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p1e-shares">307.81주</b></div>
-            <div><span>연 배당금(세전)</span><b id="p1e-gross">1,507,234원</b></div>
-            <div><span>연 배당금(세후)</span><b id="p1e-net">1,281,149원</b></div>
-            <div><span>1회 지급액(세후)</span><b id="p1e-pp">320,287원 × 4회</b></div>
+            <div><span>환산 금액</span><b id="p1e-usd">약 $75,019 (1,333원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p1e-shares">310.78주</b></div>
+            <div><span>연 배당금(세전)</span><b id="p1e-gross">1,510,419원</b></div>
+            <div><span>연 배당금(세후)</span><b id="p1e-net">1,283,856원</b></div>
+            <div><span>1회 지급액(세후)</span><b id="p1e-pp">320,964원 × 4회</b></div>
           </div>
         </div>
       </div>
@@ -404,9 +404,9 @@
         <p>배당률이 낮은 상품을 왜 계산하느냐는 의문이 자연스럽습니다. 답은 'yield on cost'입니다. 20년 뒤 VIG의 배당은 오늘 배당률로 계산한 금액의 몇 배가 되어 있고, 그게 배당성장 투자의 핵심입니다.</p>
 
         <h2 id="today">VIG는 지금 얼마를 지급하나</h2>
-        <p>주가는 2026-12-18 종가 $241.90이고, 최근 12개월 동안 주당 $3.65를 지급했습니다. 나누면 배당률은 1.51%입니다. 원화로 바꾸면 1주에 약 324,872원, 1년 배당은 약 4,897원입니다(환율 1,343원 기준).</p>
-        <p>1,000만 원을 넣는다고 가정하면 환율 1,343원에서 $7,446이 되고, 주가 $241.90로는 30.78주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 150,723원, 배당소득세 15.0%를 떼면 128,115원입니다. 월평균으로 나누면 10,676원, 분기배당이므로 1회 지급액은 32,029원 정도입니다.</p>
-        <p>1억 원이라면 이야기가 달라집니다. 세전 연 1,507,234원, 배당소득세를 뗀 세후 1,281,149원, 월평균 106,762원입니다. 이 숫자는 주가와 배당이 지금 그대로 유지된다는 가정의 산수이고, 둘 다 움직입니다.</p>
+        <p>주가는 2026-12-21 종가 $241.39이고, 최근 12개월 동안 주당 $3.65를 지급했습니다. 나누면 배당률은 1.51%입니다. 원화로 바꾸면 1주에 약 321,773원, 1년 배당은 약 4,860원입니다(환율 1,333원 기준).</p>
+        <p>1,000만 원을 넣는다고 가정하면 환율 1,333원에서 $7,502이 되고, 주가 $241.39로는 31.08주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 151,042원, 배당소득세 15.0%를 떼면 128,386원입니다. 월평균으로 나누면 10,699원, 분기배당이므로 1회 지급액은 32,096원 정도입니다.</p>
+        <p>1억 원이라면 이야기가 달라집니다. 세전 연 1,510,419원, 배당소득세를 뗀 세후 1,283,856원, 월평균 106,988원입니다. 이 숫자는 주가와 배당이 지금 그대로 유지된다는 가정의 산수이고, 둘 다 움직입니다.</p>
 
 
         <h2 id="preset">VIG 계산기의 기본 가정</h2>
@@ -417,7 +417,7 @@
               <tr><th scope="col">가정</th><th scope="col">기본값</th><th scope="col">왜 이 값인가</th></tr>
             </thead>
             <tbody>
-              <tr><td>배당률</td><td>1.51%</td><td>2026-12-18 종가 $241.90와 최근 12개월 주당 배당 $3.646로 계산</td></tr>
+              <tr><td>배당률</td><td>1.51%</td><td>2026-12-21 종가 $241.39와 최근 12개월 주당 배당 $3.646로 계산</td></tr>
               <tr><td>배당 성장률</td><td>7%</td><td>10년 이상 연속 증배 기업 중심. 최근 10년 배당 성장률이 연 7% 안팎</td></tr>
               <tr><td>주가 상승률</td><td>6.5%</td><td>우량 배당성장주 포트폴리오의 장기 총수익 가정</td></tr>
               <tr><td>배당소득세</td><td>15.0%</td><td>미국 원천징수 15.0%. 배당이 적은 초기에는 세금 부담도 작음</td></tr>
@@ -430,7 +430,7 @@
         <h2 id="tax">한국 투자자의 실수령액: 배당소득세 15.0%</h2>
         <p>미국에 상장된 ETF의 배당금은 미국에서 먼저 15%가 원천징수됩니다. 한국의 배당소득세는 소득세 14%에 지방소득세 1.4%를 더한 15.4%지만, 외국납부세액공제로 미국에서 낸 15%를 빼면 국내에서 추가로 원천징수되는 세금이 없습니다(연 금융소득 2,000만 원 이하 기준). 일반적으로 미국 원천징수 15%로 과세가 종결되고, 한국에 따로 배당소득을 신고할 필요도 없습니다. 다만 지방소득세 처리나 개인별 종합소득세 상황에 따라 달라질 수 있으니, 개별 세무 처리는 증권사·국세청 안내를 기준으로 확인하세요. 그래서 계산기의 기본 세율은 15.0%입니다.</p>
         <p>한국 주식(국내 기업)의 배당은 해외에서 미리 뗀 세금이 없으니 15.4%(소득세 14% + 지방소득세 1.4%)가 그대로 적용됩니다. 반면 국내에 상장된 미국 배당 ETF(예: TIGER·SOL·ACE 미국배당다우존스)는 펀드 내부에서 미국 배당에 대해 15%가 먼저 원천징수된 뒤, 투자자에게 분배될 때 분배금에 국내 배당소득세 15.4%가 다시 과세됩니다. 두 단계를 단순히 곱하면 실효 부담이 약 28% 수준까지 올라가므로, 세율 칸에 15.4만 넣으면 국내 상장 미국 배당 ETF의 세후 금액이 실제보다 높게 보일 수 있습니다. 외국납부세액공제 적용 여부 등 세부 과세는 상품과 계좌, 개인 상황에 따라 달라질 수 있으니 증권사·국세청 안내를 확인하세요. 세율 칸에 0을 넣으면 세금이 붙지 않는 계좌를 가정한 결과를 볼 수 있습니다.</p>
-        <p>한 가지 더 알아야 합니다. 배당과 이자를 합친 금융소득이 연 2,000만 원을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 이것이 금융소득종합과세입니다. VIG만으로 이 선을 넘으려면 원화로 약 13억 2,693만원이 필요합니다. 20년 뒤처럼 배당이 커진 시점에는 이 계산기의 단일 세율이 실제보다 관대할 수 있습니다.</p>
+        <p>한 가지 더 알아야 합니다. 배당과 이자를 합친 금융소득이 연 2,000만 원을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 이것이 금융소득종합과세입니다. VIG만으로 이 선을 넘으려면 원화로 약 13억 2,413만원이 필요합니다. 20년 뒤처럼 배당이 커진 시점에는 이 계산기의 단일 세율이 실제보다 관대할 수 있습니다.</p>
 
 
         <h2 id="account">직접 투자 vs ISA·연금저축</h2>
@@ -461,7 +461,7 @@
         <p>배당률과 배당 성장률은 과거 수치와 가정이고, 세율은 단일 값입니다. 금융소득종합과세, 해외주식 양도소득세(연 250만 원 공제 후 22%), 증권사 수수료와 환전 스프레드, 분배금 성격의 변화는 반영하지 않습니다. 계산 결과는 예측이 아니라 가정을 숫자로 바꾼 것입니다.</p>
 
         <div class="callout">
-          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 2026-12-18 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
+          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 2026-12-21 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
         </div>
       </div>
     </section>
@@ -475,11 +475,11 @@
       <div class="faq">
         <details open>
           <summary>VIG에 1,000만 원을 넣으면 월 배당금이 얼마인가요?</summary>
-          <div class="a"><p>환율 1,343원 기준으로 1,000만 원은 $7,446이고, 주가 $241.90로 30.78주를 살 수 있습니다. 최근 12개월 배당 $3.65를 그대로 적용하면 세전 연 150,723원, 배당소득세 15.0%를 뗀 세후 128,115원입니다. 분기배당이므로 1회 지급액은 약 32,029원, 월평균으로는 10,676원입니다. 배당과 주가는 계속 움직이니 실제 금액은 달라집니다.</p></div>
+          <div class="a"><p>환율 1,333원 기준으로 1,000만 원은 $7,502이고, 주가 $241.39로 31.08주를 살 수 있습니다. 최근 12개월 배당 $3.65를 그대로 적용하면 세전 연 151,042원, 배당소득세 15.0%를 뗀 세후 128,386원입니다. 분기배당이므로 1회 지급액은 약 32,096원, 월평균으로는 10,699원입니다. 배당과 주가는 계속 움직이니 실제 금액은 달라집니다.</p></div>
         </details>
         <details>
           <summary>1억 원을 넣으면 월 얼마를 받나요?</summary>
-          <div class="a"><p>같은 조건에서 1억 원이면 세전 연 1,507,234원, 세후 연 1,281,149원, 월평균 106,762원입니다. 분기배당 기준 1회 지급액은 약 320,287원입니다. 배당률을 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커진다는 점은 그대로입니다.</p></div>
+          <div class="a"><p>같은 조건에서 1억 원이면 세전 연 1,510,419원, 세후 연 1,283,856원, 월평균 106,988원입니다. 분기배당 기준 1회 지급액은 약 320,964원입니다. 배당률을 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커진다는 점은 그대로입니다.</p></div>
         </details>
         <details>
           <summary>VIG 배당은 언제 지급되나요?</summary>
@@ -514,12 +514,12 @@
         </a>
         <a class="rel-card" href="jepi-dividend-calculator">
           <h3>JEPI · JP모건 에쿼티 프리미엄 인컴 ETF</h3>
-          <p>배당률 8.18%, 월배당. 1,000만 원이면 세후 월 57,961원.</p>
+          <p>배당률 8.16%, 월배당. 1,000만 원이면 세후 월 57,787원.</p>
           <p class="small"><span class="arrow">→</span> JEPI 계산하기</p>
         </a>
         <a class="rel-card" href="realty-income-dividend-calculator">
           <h3>O · 리얼티인컴</h3>
-          <p>배당률 5.60%, 월배당. 1,000만 원이면 세후 월 39,644원.</p>
+          <p>배당률 5.59%, 월배당. 1,000만 원이면 세후 월 39,583원.</p>
           <p class="small"><span class="arrow">→</span> O 계산하기</p>
         </a>
         <a class="rel-card" href="./">
@@ -543,52 +543,52 @@
           <span class="tick-meta">분기배당 · 1,000만 원 → 월 21,898원</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.18%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.16%</span></span>
           <span class="tick-name">JP모건 에쿼티 프리미엄 인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 57,961원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 57,787원</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.77%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.73%</span></span>
           <span class="tick-name">JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 90,480원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 90,136원</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.60%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.59%</span></span>
           <span class="tick-name">리얼티인컴</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 39,644원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 39,583원</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.11%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.10%</span></span>
           <span class="tick-name">뱅가드 S&amp;P500 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 7,845원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 7,824원</span>
         </a>
         <a class="tick-card" href="spyi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.57%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.50%</span></span>
           <span class="tick-name">NEOS S&amp;P500 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 89,010원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 88,517원</span>
         </a>
         <a class="tick-card" href="qqqi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.15%</span></span>
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.09%</span></span>
           <span class="tick-name">NEOS 나스닥100 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 107,304원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 106,877원</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.57%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.96%</span></span>
           <span class="tick-name">메인스트리트 캐피탈</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 53,634원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 56,400원</span>
         </a>
         <a class="tick-card" href="vig-dividend-calculator" aria-current="page">
           <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.51%</span></span>
           <span class="tick-name">뱅가드 배당성장 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 10,676원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 10,699원</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
           <span class="tick-name">코카콜라</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 16,081원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 16,185원</span>
         </a>
       </div>
-      <p class="hint">배당률은 2026-12-18 기준값입니다. 투자 조언이 아닙니다.</p>
+      <p class="hint">배당률은 2026-12-21 기준값입니다. 투자 조언이 아닙니다.</p>
     </section>
 
   </div>
@@ -638,7 +638,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "VIG", "key": "vig-dividend-calculator", "slug": "vig-dividend-calculator", "yieldPct": 1.51, "divGrowthPct": 7, "priceGrowthPct": 6.5, "taxPct": 15.0, "price": 241.9, "perShare": 3.646, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1343};
+window.DIVICALC_PAGE = {"ticker": "VIG", "key": "vig-dividend-calculator", "slug": "vig-dividend-calculator", "yieldPct": 1.51, "divGrowthPct": 7, "priceGrowthPct": 6.5, "taxPct": 15.0, "price": 241.39, "perShare": 3.646, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1333};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

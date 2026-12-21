@@ -78,7 +78,7 @@
           "name": "SCHDに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝161.78円なら100万円は$6,181、株価$34.19で180.79口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,915円、特定口座（実効28.284%）なら年22,171円、月平均1,848円です。四半期分配なので1回あたり約5,543円。同じ条件を新NISA（米国10%のみ）にすると年27,824円・月2,319円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝161.59円なら100万円は$6,189、株価$34.19で181.00口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,915円、特定口座（実効28.284%）なら年22,171円、月平均1,848円です。四半期分配なので1回あたり約5,543円。同じ条件を新NISA（米国10%のみ）にすると年27,824円・月2,319円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -172,8 +172,8 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="SCHD の現在の指標">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$34.19</span><span class="s-note" id="snap-price-date">2026-12-18 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">5,531円</span><span class="s-note" id="snap-fx">161.78円 / $1（2026-12-18）</span></div>
+        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$34.19</span><span class="s-note" id="snap-price-date">2026-12-21 終値</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">5,525円</span><span class="s-note" id="snap-fx">161.59円 / $1（2026-12-21）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$1.06</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">171円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">3.09%</span><span class="s-note">直近12か月</span></div>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.78" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.59" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.78" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-18 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.59" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-21 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -251,7 +251,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.09" aria-label="分配金利回りのスライダー">
-            <p class="hint" id="yield-hint">2026年12月18日の終値$34.19と直近12か月の分配金$1.057で計算した3.09%です。より新しい数字があれば入れ替えてください。</p>
+            <p class="hint" id="yield-hint">2026年12月21日の終値$34.19と直近12か月の分配金$1.057で計算した3.09%です。より新しい数字があれば入れ替えてください。</p>
           </div>
 
           <div class="field-row">
@@ -350,8 +350,8 @@
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p100-monthly">1,848円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,181（161.78円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">180.79口</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,189（161.59円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">181.00口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p100-gross">30,915円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p100-net">22,171円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p100-pp">5,543円 × 4回</b></div>
@@ -361,8 +361,8 @@
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p1000-monthly">18,476円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,812（161.78円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">1,807.91口</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,885（161.59円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">1,810.03口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p1000-gross">309,155円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p1000-net">221,713円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p1000-pp">55,428円 × 4回</b></div>
@@ -422,8 +422,8 @@
         <p>日本の投資家が米国高配当ETFを初めて買うとき、最も多く選ばれるのがこのSCHDです。利回りは3%台で、二桁台のカバードコール型より低いものの、分配金そのものが毎年増える構造を持っています。20年単位で保有したときの「受け取る金額の伸び」が、このETFの本質です。</p>
 
         <h2 id="today">SCHD はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月18日の終値で$34.19、直近12か月の1口あたり分配金は$1.057です。割ると分配金利回りは3.09%。1ドル＝161.78円で円に直すと、1口が5,531円、1年分の分配金が171円になります。</p>
-        <p>100万円を投じると$6,181、株価$34.19で180.79口を買えます。1年間の分配金は税引前30,915円、特定口座の28.284%を引くと22,171円です。月平均で1,848円、四半期分配なので1回あたり約5,543円。</p>
+        <p>株価は2026年12月21日の終値で$34.19、直近12か月の1口あたり分配金は$1.057です。割ると分配金利回りは3.09%。1ドル＝161.59円で円に直すと、1口が5,525円、1年分の分配金が171円になります。</p>
+        <p>100万円を投じると$6,189、株価$34.19で181.00口を買えます。1年間の分配金は税引前30,915円、特定口座の28.284%を引くと22,171円です。月平均で1,848円、四半期分配なので1回あたり約5,543円。</p>
         <p>1,000万円なら税引前309,155円、税引後221,713円、月平均18,476円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
 
 
@@ -435,7 +435,7 @@
               <tr><th scope="col">前提</th><th scope="col">初期値</th><th scope="col">なぜこの値か</th></tr>
             </thead>
             <tbody>
-              <tr><td>分配金利回り</td><td>3.09%</td><td>2026年12月18日の終値$34.19と直近12か月の分配金$1.057から計算</td></tr>
+              <tr><td>分配金利回り</td><td>3.09%</td><td>2026年12月21日の終値$34.19と直近12か月の分配金$1.057から計算</td></tr>
               <tr><td>分配金の成長率</td><td>5%</td><td>分割調整後で2025年+5.4%、2026年+0.8%。長期は年5%前後</td></tr>
               <tr><td>株価の上昇率</td><td>5%</td><td>米国大型配当株の中立的なトータルリターン仮定。指数より低め</td></tr>
               <tr><td>税率</td><td>28.284%</td><td>特定口座の実効28.284%。新NISAなら10%だけ</td></tr>
@@ -485,7 +485,7 @@
         <h2 id="note">覚えておきたいこと</h2>
         <p>SCHDは2024年10月に1:3の分割を実施しました。分配金の推移を見るときは分割調整の有無を確認してください。</p>
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-18時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-21時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -499,7 +499,7 @@
       <div class="faq">
         <details open>
           <summary>SCHDに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝161.78円なら100万円は$6,181、株価$34.19で180.79口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,915円、特定口座（実効28.284%）なら年22,171円、月平均1,848円です。四半期分配なので1回あたり約5,543円。同じ条件を新NISA（米国10%のみ）にすると年27,824円・月2,319円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝161.59円なら100万円は$6,189、株価$34.19で181.00口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,915円、特定口座（実効28.284%）なら年22,171円、月平均1,848円です。四半期分配なので1回あたり約5,543円。同じ条件を新NISA（米国10%のみ）にすると年27,824円・月2,319円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>1,000万円を投資すると月いくらになりますか？</summary>
@@ -533,17 +533,17 @@
       <div class="rel-grid">
         <a class="rel-card" href="jepi-dividend-calculator">
           <h3>JEPI ・ JPモルガン エクイティ・プレミアム・インカムETF</h3>
-          <p>分配金利回り 8.18%、毎月分配。100万円なら税引後で月 4,890円。</p>
+          <p>分配金利回り 8.16%、毎月分配。100万円なら税引後で月 4,876円。</p>
           <p class="small"><span class="arrow">→</span> JEPI を計算する</p>
         </a>
         <a class="rel-card" href="voo-dividend-calculator">
           <h3>VOO ・ バンガード S&amp;P500 ETF</h3>
-          <p>分配金利回り 1.11%、四半期分配。100万円なら税引後で月 662円。</p>
+          <p>分配金利回り 1.10%、四半期分配。100万円なら税引後で月 660円。</p>
           <p class="small"><span class="arrow">→</span> VOO を計算する</p>
         </a>
         <a class="rel-card" href="realty-income-dividend-calculator">
           <h3>O ・ リアルティ・インカム（リート）</h3>
-          <p>分配金利回り 5.60%、毎月分配。100万円なら税引後で月 3,345円。</p>
+          <p>分配金利回り 5.59%、毎月分配。100万円なら税引後で月 3,340円。</p>
           <p class="small"><span class="arrow">→</span> O を計算する</p>
         </a>
         <a class="rel-card" href="./">
@@ -562,19 +562,19 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="vym-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.33%</span></span>
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.72%</span></span>
           <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,391円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,029円</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.08%</span></span>
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.07%</span></span>
           <span class="tick-name">iShares Core 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,841円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,834円</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.35%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.41%</span></span>
           <span class="tick-name">SPDRポートフォリオ S&amp;P500 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,597円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,637円</span>
         </a>
         <a class="tick-card" href="schd-dividend-calculator" aria-current="page">
           <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.09%</span></span>
@@ -582,37 +582,37 @@
           <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,848円</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.18%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.16%</span></span>
           <span class="tick-name">JPモルガン エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,890円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,876円</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.77%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.73%</span></span>
           <span class="tick-name">JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,634円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,605円</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.11%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.10%</span></span>
           <span class="tick-name">バンガード S&amp;P500 ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 662円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 660円</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.60%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.59%</span></span>
           <span class="tick-name">リアルティ・インカム（リート）</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,345円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,340円</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
           <span class="tick-name">コカ・コーラ（個別株）</span>
-          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,357円</span>
+          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,366円</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.57%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.96%</span></span>
           <span class="tick-name">メイン・ストリート・キャピタル（BDC）</span>
-          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,525円</span>
+          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,759円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-18時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2026-12-21時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -663,7 +663,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "SCHD", "key": "schd-dividend-calculator", "slug": "schd-dividend-calculator", "unit": "口", "yieldPct": 3.09, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 34.19, "perShare": 1.057, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.78};
+window.DIVICALC_PAGE = {"ticker": "SCHD", "key": "schd-dividend-calculator", "slug": "schd-dividend-calculator", "unit": "口", "yieldPct": 3.09, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 34.19, "perShare": 1.057, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.59};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

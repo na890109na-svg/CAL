@@ -178,13 +178,13 @@
               <span class="p-name">SCHD</span><span class="p-meta">3.09% ・ 増配重視</span>
             </button>
             <button type="button" class="preset" data-preset="jepi" aria-pressed="false">
-              <span class="p-name">JEPI</span><span class="p-meta">8.18% ・ 毎月分配</span>
+              <span class="p-name">JEPI</span><span class="p-meta">8.16% ・ 毎月分配</span>
             </button>
             <button type="button" class="preset" data-preset="voo" aria-pressed="false">
-              <span class="p-name">VOO</span><span class="p-meta">1.11% ・ S&amp;P500</span>
+              <span class="p-name">VOO</span><span class="p-meta">1.10% ・ S&amp;P500</span>
             </button>
             <button type="button" class="preset" data-preset="o" aria-pressed="false">
-              <span class="p-name">O ・ リアルティ</span><span class="p-meta">5.60% ・ 毎月分配</span>
+              <span class="p-name">O ・ リアルティ</span><span class="p-meta">5.59% ・ 毎月分配</span>
             </button>
           </div>
           <p class="hint" style="margin:-8px 0 18px">実際の分配金利回りを読み込んだプリセットです。選んだあともすべての値を変更できます。</p>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.78" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.59" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.78" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-18 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.59" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-21 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -410,7 +410,7 @@
 
         <h2 id="compare">人気10銘柄を、数字で比べる</h2>
         <p>利回りだけを見ればJEPQやJEPIが圧倒的です。ただし利回りの高い商品は、その分だけ元本の変動が大きく、分配金の性格も異なります。下の表は100万円と1,000万円を投資したときの、特定口座（実効28.284%）での月平均の手取りを同じ条件で並べたものです。</p>
-        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">ティッカー</th><th scope="col">商品</th><th scope="col">分配金利回り</th><th scope="col">支払頻度</th><th scope="col">100万円の月額（税引後）</th><th scope="col">1,000万円の月額（税引後）</th></tr></thead><tbody><tr><td><a href="vym-dividend-calculator">VYM</a></td><td>バンガード・ハイ・ディビデンド・イールドETF</td><td>2.33%</td><td>四半期分配</td><td>1,391円</td><td>13,915円</td></tr><tr><td><a href="hdv-dividend-calculator">HDV</a></td><td>iShares Core 高配当ETF</td><td>3.08%</td><td>四半期分配</td><td>1,841円</td><td>18,405円</td></tr><tr><td><a href="spyd-dividend-calculator">SPYD</a></td><td>SPDRポートフォリオ S&amp;P500 高配当ETF</td><td>4.35%</td><td>四半期分配</td><td>2,597円</td><td>25,973円</td></tr><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>シュワブ 米国配当株式ETF</td><td>3.09%</td><td>四半期分配</td><td>1,848円</td><td>18,476円</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JPモルガン エクイティ・プレミアム・インカムETF</td><td>8.18%</td><td>毎月分配</td><td>4,890円</td><td>48,903円</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</td><td>12.77%</td><td>毎月分配</td><td>7,634円</td><td>76,340円</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>バンガード S&amp;P500 ETF</td><td>1.11%</td><td>四半期分配</td><td>662円</td><td>6,619円</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>リアルティ・インカム（リート）</td><td>5.60%</td><td>毎月分配</td><td>3,345円</td><td>33,449円</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>コカ・コーラ（個別株）</td><td>2.27%</td><td>四半期配当</td><td>1,357円</td><td>13,568円</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>メイン・ストリート・キャピタル（BDC）</td><td>7.57%</td><td>毎月配当</td><td>4,525円</td><td>45,252円</td></tr></tbody></table></div>
+        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">ティッカー</th><th scope="col">商品</th><th scope="col">分配金利回り</th><th scope="col">支払頻度</th><th scope="col">100万円の月額（税引後）</th><th scope="col">1,000万円の月額（税引後）</th></tr></thead><tbody><tr><td><a href="vym-dividend-calculator">VYM</a></td><td>バンガード・ハイ・ディビデンド・イールドETF</td><td>1.72%</td><td>四半期分配</td><td>1,029円</td><td>10,287円</td></tr><tr><td><a href="hdv-dividend-calculator">HDV</a></td><td>iShares Core 高配当ETF</td><td>3.07%</td><td>四半期分配</td><td>1,834円</td><td>18,337円</td></tr><tr><td><a href="spyd-dividend-calculator">SPYD</a></td><td>SPDRポートフォリオ S&amp;P500 高配当ETF</td><td>4.41%</td><td>四半期分配</td><td>2,637円</td><td>26,368円</td></tr><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>シュワブ 米国配当株式ETF</td><td>3.09%</td><td>四半期分配</td><td>1,848円</td><td>18,476円</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JPモルガン エクイティ・プレミアム・インカムETF</td><td>8.16%</td><td>毎月分配</td><td>4,876円</td><td>48,756円</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</td><td>12.73%</td><td>毎月分配</td><td>7,605円</td><td>76,050円</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>バンガード S&amp;P500 ETF</td><td>1.10%</td><td>四半期分配</td><td>660円</td><td>6,601円</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>リアルティ・インカム（リート）</td><td>5.59%</td><td>毎月分配</td><td>3,340円</td><td>33,397円</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>コカ・コーラ（個別株）</td><td>2.28%</td><td>四半期配当</td><td>1,366円</td><td>13,656円</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>メイン・ストリート・キャピタル（BDC）</td><td>7.96%</td><td>毎月配当</td><td>4,759円</td><td>47,586円</td></tr></tbody></table></div>
         <p>読み方はかんたんです。SCHD・VYM・VOO・KOは利回りが低い代わりに分配金が毎年増え、株価も一緒に上がる構造です。JEPI・JEPQ・SPYDはオプションや高配当セクターで当面の現金を作りますが、元本の成長は緩やかです。OとMAINは毎月の分配が安定していて、MAINは特別配当が付きます。どれが優れているかではなく、「いま使うお金」が必要なのか「20年後の大きな金額」が必要なのかで選ぶ問題です。</p>
         
 
@@ -422,7 +422,7 @@
 
         <h2 id="how">計算機が置いている前提</h2>
         <p>分配金利回りは各商品の直近12か月の分配金を現在の株価で割った値です。分配金の成長率と株価の上昇率は、過去の記録と商品の構造から選んだ仮定で、画面から自由に変えられます。税率は28.284%の単一値で、外国税額控除や社会保険料の算定は反映していません。</p>
-        <p>ドル円レートは2026年12月18日時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
+        <p>ドル円レートは2026年12月21日時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
         
 
         <h2 id="limits">この計算機がやっていないこと</h2>
@@ -430,7 +430,7 @@
         <p>税率はひとつの数字です。外国税額控除（とその控除限度額）、住民税の均等割、国民健康保険料の算定、為替手数料、証券会社の手数料、分配金の増減や減配、NISA枠の使い残しは入っていません。利回り3%台のETFの分配金が将来も同じ額で続く保証もありません。計算結果は予測ではなく、置いた前提を数字に変えたものです。</p>
 
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-18時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-21時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -482,19 +482,19 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="vym-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.33%</span></span>
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.72%</span></span>
           <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,391円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,029円</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.08%</span></span>
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.07%</span></span>
           <span class="tick-name">iShares Core 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,841円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,834円</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.35%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.41%</span></span>
           <span class="tick-name">SPDRポートフォリオ S&amp;P500 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,597円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,637円</span>
         </a>
         <a class="tick-card" href="schd-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.09%</span></span>
@@ -502,37 +502,37 @@
           <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,848円</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.18%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.16%</span></span>
           <span class="tick-name">JPモルガン エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,890円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,876円</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.77%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.73%</span></span>
           <span class="tick-name">JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,634円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,605円</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.11%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.10%</span></span>
           <span class="tick-name">バンガード S&amp;P500 ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 662円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 660円</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.60%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.59%</span></span>
           <span class="tick-name">リアルティ・インカム（リート）</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,345円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,340円</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
           <span class="tick-name">コカ・コーラ（個別株）</span>
-          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,357円</span>
+          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,366円</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.57%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.96%</span></span>
           <span class="tick-name">メイン・ストリート・キャピタル（BDC）</span>
-          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,525円</span>
+          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,759円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-18時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2026-12-21時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -583,7 +583,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "配当ポートフォリオ", "key": "hub", "slug": "", "unit": "株", "yieldPct": 3.09, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 0, "perShare": 0, "paymentsPerYear": 4, "fx": 161.78};
+window.DIVICALC_PAGE = {"ticker": "配当ポートフォリオ", "key": "hub", "slug": "", "unit": "株", "yieldPct": 3.09, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 0, "perShare": 0, "paymentsPerYear": 4, "fx": 161.59};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>
