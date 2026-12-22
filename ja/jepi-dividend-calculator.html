@@ -78,7 +78,7 @@
           "name": "JEPIに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝161.59円なら100万円は$6,189、株価$56.41で109.71口買えます。直近12か月の分配金$4.602をそのまま当てはめると、税引前で年81,581円、特定口座（実効28.284%）なら年58,507円、月平均4,876円です。毎月分配なので1回あたり約4,876円。同じ条件を新NISA（米国10%のみ）にすると年73,423円・月6,119円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝161.62円なら100万円は$6,187、株価$56.43で109.65口買えます。直近12か月の分配金$4.602をそのまま当てはめると、税引前で年81,552円、特定口座（実効28.284%）なら年58,486円、月平均4,874円です。毎月分配なので1回あたり約4,874円。同じ条件を新NISA（米国10%のみ）にすると年73,397円・月6,116円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "1,000万円を投資すると月いくらになりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "同じ条件で1,000万円なら、税引前で年815,813円、特定口座で年585,068円、月平均48,756円、1回あたり約48,756円です。月10万円の分配金を特定口座で受け取るには、利回り8.16%のこの銘柄ならおよそ2,051万円が必要という計算になります。"
+            "text": "同じ条件で1,000万円なら、税引前で年815,524円、特定口座で年584,861円、月平均48,738円、1回あたり約48,738円です。月10万円の分配金を特定口座で受け取るには、利回り8.16%のこの銘柄ならおよそ2,051万円が必要という計算になります。"
           }
         },
         {
@@ -110,7 +110,7 @@
           "name": "新NISAで持つとどれくらい変わりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を8.16%で運用した場合、特定口座の手取りは年58,507円、新NISAなら年73,423円。差は年14,916円ほどで、20年分を単純に足すと30万円になります（利回りと分配金が変わらない前提）。"
+            "text": "特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を8.16%で運用した場合、特定口座の手取りは年58,486円、新NISAなら年73,397円。差は年14,911円ほどで、20年分を単純に足すと30万円になります（利回りと分配金が変わらない前提）。"
           }
         },
         {
@@ -172,8 +172,8 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="JEPI の現在の指標">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$56.41</span><span class="s-note" id="snap-price-date">2026-12-21 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">9,115円</span><span class="s-note" id="snap-fx">161.59円 / $1（2026-12-21）</span></div>
+        <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$56.43</span><span class="s-note" id="snap-price-date">2026-12-22 終値</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">9,120円</span><span class="s-note" id="snap-fx">161.62円 / $1（2026-12-22）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$4.60</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">744円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">8.16%</span><span class="s-note">直近12か月</span></div>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.59" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.62" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.59" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-21 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.62" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-22 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -251,7 +251,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="8.16" aria-label="分配金利回りのスライダー">
-            <p class="hint" id="yield-hint">2026年12月21日の終値$56.41と直近12か月の分配金$4.602で計算した8.16%です。より新しい数字があれば入れ替えてください。</p>
+            <p class="hint" id="yield-hint">2026年12月22日の終値$56.43と直近12か月の分配金$4.602で計算した8.16%です。より新しい数字があれば入れ替えてください。</p>
           </div>
 
           <div class="field-row">
@@ -348,24 +348,24 @@
       <div class="pay-grid">
         <div class="pay-card card card-pad">
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p100-monthly">4,876円</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p100-monthly">4,874円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,189（161.59円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">109.71口</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p100-gross">81,581円</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p100-net">58,507円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p100-pp">4,876円 × 12回</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,187（161.62円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">109.65口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p100-gross">81,552円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p100-net">58,486円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p100-pp">4,874円 × 12回</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
-          <div class="pay-hero"><span id="p1000-monthly">48,756円</span><small>月平均の手取り</small></div>
+          <div class="pay-hero"><span id="p1000-monthly">48,738円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,885（161.59円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">1,097.06口</b></div>
-            <div><span>年間分配金（税引前）</span><b id="p1000-gross">815,813円</b></div>
-            <div><span>年間分配金（税引後）</span><b id="p1000-net">585,068円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p1000-pp">48,756円 × 12回</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,874（161.62円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">1,096.47口</b></div>
+            <div><span>年間分配金（税引前）</span><b id="p1000-gross">815,524円</b></div>
+            <div><span>年間分配金（税引後）</span><b id="p1000-net">584,861円</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p1000-pp">48,738円 × 12回</b></div>
           </div>
         </div>
       </div>
@@ -422,9 +422,9 @@
         <p>ただし8%は約束された利息ではありません。分配金の原資の多くはオプションのプレミアムで、市場の変動性が高いときは増え、静かな相場では減ります。株価の上昇はS&amp;P500より緩やかになります。この構造を理解したうえで、毎月の手取りがいくらになるかを数字で確認してください。</p>
 
         <h2 id="today">JEPI はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月21日の終値で$56.41、直近12か月の1口あたり分配金は$4.602です。割ると分配金利回りは8.16%。1ドル＝161.59円で円に直すと、1口が9,115円、1年分の分配金が744円になります。</p>
-        <p>100万円を投じると$6,189、株価$56.41で109.71口を買えます。1年間の分配金は税引前81,581円、特定口座の28.284%を引くと58,507円です。月平均で4,876円、毎月分配なので1回あたり約4,876円。</p>
-        <p>1,000万円なら税引前815,813円、税引後585,068円、月平均48,756円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
+        <p>株価は2026年12月22日の終値で$56.43、直近12か月の1口あたり分配金は$4.602です。割ると分配金利回りは8.16%。1ドル＝161.62円で円に直すと、1口が9,120円、1年分の分配金が744円になります。</p>
+        <p>100万円を投じると$6,187、株価$56.43で109.65口を買えます。1年間の分配金は税引前81,552円、特定口座の28.284%を引くと58,486円です。月平均で4,874円、毎月分配なので1回あたり約4,874円。</p>
+        <p>1,000万円なら税引前815,524円、税引後584,861円、月平均48,738円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
 
 
         <h2 id="preset">計算機の初期値と、その根拠</h2>
@@ -435,7 +435,7 @@
               <tr><th scope="col">前提</th><th scope="col">初期値</th><th scope="col">なぜこの値か</th></tr>
             </thead>
             <tbody>
-              <tr><td>分配金利回り</td><td>8.16%</td><td>2026年12月21日の終値$56.41と直近12か月の分配金$4.602から計算</td></tr>
+              <tr><td>分配金利回り</td><td>8.16%</td><td>2026年12月22日の終値$56.43と直近12か月の分配金$4.602から計算</td></tr>
               <tr><td>分配金の成長率</td><td>1.5%</td><td>オプションプレミアムは相場の変動性次第。長期の右肩上がりは弱い</td></tr>
               <tr><td>株価の上昇率</td><td>3%</td><td>カバードコール構造で上昇は制限される。指数より低く3%</td></tr>
               <tr><td>税率</td><td>28.284%</td><td>特定口座の実効28.284%。毎月の分配にも同じ率がかかる</td></tr>
@@ -485,7 +485,7 @@
         <h2 id="note">覚えておきたいこと</h2>
         <p>JEPIの分配金はオプションプレミアムの比重が大きく、毎月金額が変わります。</p>
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-21時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-22時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -499,11 +499,11 @@
       <div class="faq">
         <details open>
           <summary>JEPIに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝161.59円なら100万円は$6,189、株価$56.41で109.71口買えます。直近12か月の分配金$4.602をそのまま当てはめると、税引前で年81,581円、特定口座（実効28.284%）なら年58,507円、月平均4,876円です。毎月分配なので1回あたり約4,876円。同じ条件を新NISA（米国10%のみ）にすると年73,423円・月6,119円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝161.62円なら100万円は$6,187、株価$56.43で109.65口買えます。直近12か月の分配金$4.602をそのまま当てはめると、税引前で年81,552円、特定口座（実効28.284%）なら年58,486円、月平均4,874円です。毎月分配なので1回あたり約4,874円。同じ条件を新NISA（米国10%のみ）にすると年73,397円・月6,116円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>1,000万円を投資すると月いくらになりますか？</summary>
-          <div class="a"><p>同じ条件で1,000万円なら、税引前で年815,813円、特定口座で年585,068円、月平均48,756円、1回あたり約48,756円です。月10万円の分配金を特定口座で受け取るには、利回り8.16%のこの銘柄ならおよそ2,051万円が必要という計算になります。</p></div>
+          <div class="a"><p>同じ条件で1,000万円なら、税引前で年815,524円、特定口座で年584,861円、月平均48,738円、1回あたり約48,738円です。月10万円の分配金を特定口座で受け取るには、利回り8.16%のこの銘柄ならおよそ2,051万円が必要という計算になります。</p></div>
         </details>
         <details>
           <summary>JEPIの分配金はいつ支払われますか？</summary>
@@ -515,7 +515,7 @@
         </details>
         <details>
           <summary>新NISAで持つとどれくらい変わりますか？</summary>
-          <div class="a"><p>特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を8.16%で運用した場合、特定口座の手取りは年58,507円、新NISAなら年73,423円。差は年14,916円ほどで、20年分を単純に足すと30万円になります（利回りと分配金が変わらない前提）。</p></div>
+          <div class="a"><p>特定口座（実効28.284%）と新NISA（10%）の差は、分配金に対して年間で約18.3ポイントです。100万円を8.16%で運用した場合、特定口座の手取りは年58,486円、新NISAなら年73,397円。差は年14,911円ほどで、20年分を単純に足すと30万円になります（利回りと分配金が変わらない前提）。</p></div>
         </details>
         <details>
           <summary>JEPIの利回り8%はこのまま続きますか？</summary>
@@ -533,17 +533,17 @@
       <div class="rel-grid">
         <a class="rel-card" href="schd-dividend-calculator">
           <h3>SCHD ・ シュワブ 米国配当株式ETF</h3>
-          <p>分配金利回り 3.09%、四半期分配。100万円なら税引後で月 1,848円。</p>
+          <p>分配金利回り 3.08%、四半期分配。100万円なら税引後で月 1,840円。</p>
           <p class="small"><span class="arrow">→</span> SCHD を計算する</p>
         </a>
         <a class="rel-card" href="voo-dividend-calculator">
           <h3>VOO ・ バンガード S&amp;P500 ETF</h3>
-          <p>分配金利回り 1.10%、四半期分配。100万円なら税引後で月 660円。</p>
+          <p>分配金利回り 1.15%、四半期分配。100万円なら税引後で月 687円。</p>
           <p class="small"><span class="arrow">→</span> VOO を計算する</p>
         </a>
         <a class="rel-card" href="realty-income-dividend-calculator">
           <h3>O ・ リアルティ・インカム（リート）</h3>
-          <p>分配金利回り 5.59%、毎月分配。100万円なら税引後で月 3,340円。</p>
+          <p>分配金利回り 5.52%、毎月分配。100万円なら税引後で月 3,302円。</p>
           <p class="small"><span class="arrow">→</span> O を計算する</p>
         </a>
         <a class="rel-card" href="./">
@@ -564,55 +564,55 @@
         <a class="tick-card" href="vym-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.72%</span></span>
           <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,029円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,028円</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.07%</span></span>
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.04%</span></span>
           <span class="tick-name">iShares Core 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,834円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,818円</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.41%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.60%</span></span>
           <span class="tick-name">SPDRポートフォリオ S&amp;P500 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,637円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 2,751円</span>
         </a>
         <a class="tick-card" href="schd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.09%</span></span>
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.08%</span></span>
           <span class="tick-name">シュワブ 米国配当株式ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,848円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,840円</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator" aria-current="page">
           <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.16%</span></span>
           <span class="tick-name">JPモルガン エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,876円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 4,874円</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.73%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.81%</span></span>
           <span class="tick-name">JPモルガン ナスダック・エクイティ・プレミアム・インカムETF</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,605円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 7,658円</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.10%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.15%</span></span>
           <span class="tick-name">バンガード S&amp;P500 ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 660円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 687円</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.59%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.52%</span></span>
           <span class="tick-name">リアルティ・インカム（リート）</span>
-          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,340円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 3,302円</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.28%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
           <span class="tick-name">コカ・コーラ（個別株）</span>
-          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,366円</span>
+          <span class="tick-meta">四半期配当 ・ 100万円 → 月 1,358円</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.96%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.40%</span></span>
           <span class="tick-name">メイン・ストリート・キャピタル（BDC）</span>
-          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,759円</span>
+          <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,421円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-21時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2026-12-22時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -663,7 +663,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "JEPI", "key": "jepi-dividend-calculator", "slug": "jepi-dividend-calculator", "unit": "口", "yieldPct": 8.16, "divGrowthPct": 1.5, "priceGrowthPct": 3, "taxPct": 28.284, "price": 56.41, "perShare": 4.602, "paymentsPerYear": 12, "frequencyJa": "毎月分配", "fx": 161.59};
+window.DIVICALC_PAGE = {"ticker": "JEPI", "key": "jepi-dividend-calculator", "slug": "jepi-dividend-calculator", "unit": "口", "yieldPct": 8.16, "divGrowthPct": 1.5, "priceGrowthPct": 3, "taxPct": 28.284, "price": 56.43, "perShare": 4.602, "paymentsPerYear": 12, "frequencyJa": "毎月分配", "fx": 161.62};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

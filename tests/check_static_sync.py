@@ -276,7 +276,9 @@ def check_ko() -> None:
             fail(name, f"in-yield {input_value(html, 'in-yield')} != {y:.2f}")
         rate = e["annualDividend"] / e["price"]
         net10 = int(round(10_000_000 * rate * (1 - KO_TAX / 100)))
-        month10 = int(round(net10 / 12))
+        # ko_content·실시간 계산기(ko-core.js)는 세후 연 배당을 반올림하기 전 값에서 /12 한다.
+        # net10을 먼저 반올림하면 0.5 경계에서 1원이 어긋난다(예: 134,849.68 → 11,237.47 = 11,237).
+        month10 = int(round(10_000_000 * rate * (1 - KO_TAX / 100) / 12))
         if f"{net10:,}원" not in html:
             fail(name, f"prose missing net10 {net10:,}원")
         if f"{month10:,}원" not in html:
