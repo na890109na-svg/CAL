@@ -10,7 +10,7 @@
   /* 원/달러 기준값 — market-data.json 의 usdkrw·fxAsOf 를 tools/sync_html_from_market_data.py 가
      반영한다. 페이지의 환율 입력칸에서 언제든 바꿀 수 있다. */
   var FX_DEFAULT = 1337;
-  var FX_DATE = "2026-12-22";
+  var FX_DATE = "2026-12-23";
 
   function clamp(v, lo, hi) {
     return Math.min(Math.max(v, lo), hi);
