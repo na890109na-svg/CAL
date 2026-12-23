@@ -109,7 +109,10 @@ python3 tools/build_ko.py      # writes ko/index.html + ko/<slug>.html, patches 
   Tax preset is 15.0%: US withholding on a US-listed dividend, with the Korean
   15.4% (14% + 1.4% local) fully offset by the foreign tax credit, so nothing
   more is withheld or filed below the 2,000만 원 financial-income threshold.
-  Domestic-listed ETFs and Korean stocks keep 15.4% — editable to 0% or 15.4%.
+  Domestic-listed US-dividend ETFs have US tax withheld at fund level first, and
+  from 2025 part of that foreign tax paid is credited when the broker withholds
+  tax on distributions (actual burden varies by product, account and individual).
+  Korean stocks keep 15.4% — editable to 0% or 15.4%.
 - `tools/prerender.py` — fills the result card, the payout cards and the 20-row
 yearly table with the numbers the default inputs produce, so the HTML a crawler
 receives is a filled calculator rather than `0원`. It ports `snowball()` and the

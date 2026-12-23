@@ -10,7 +10,9 @@
      * a 원/달러 rate field converts today's price/payout into 원
      * the payout cards show 1,000만 원 and 1억 원 positions
      * the tax preset is 15.0% — US withholding on US-listed dividends;
-     * domestic-listed ETFs and Korean stocks keep 15.4%
+     * Korean stocks keep 15.4%; domestic-listed US-dividend ETFs have US tax
+     * withheld at fund level first, with a partial foreign tax credit at
+     * withholding from 2025 (actual burden varies by product/account/individual)
    ========================================================================== */
 (function () {
   "use strict";
