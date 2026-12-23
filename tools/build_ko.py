@@ -198,7 +198,7 @@ def inputs(t):
                 <span class="affix suffix">%</span>
               </div>
               <input id="in-tax-range" type="range" min="0" max="45" step="0.1" value="15.0" aria-label="배당소득세율 슬라이더">
-              <p class="hint">미국 상장 15.0% = 미국 원천징수 15%. 한국 주식은 15.4%, 국내 상장 미국 배당 ETF는 펀드에서 미국 세금이 먼저 빠지며 2025년부터는 분배금 원천징수 시 외국납부세액을 일정 비율 공제합니다.</p>
+              <p class="hint">미국 상장 15.0% = 미국 원천징수 15%. 국내 상장 미국 배당 ETF는 펀드에서 미국 세금이 먼저 빠지며 2025년부터는 분배금 원천징수 시 외국납부세액을 일정 비율 공제합니다.</p>
             </div>
           </div>
 
@@ -489,16 +489,17 @@ def footer():
         <a href="#ticker-calculators">전체 10종</a>
       </div>
       <div>
-        <h4>사이트 정보 (영문)</h4>
-        <a href="/">WebCalcHub (English)</a>
-        <a href="/about">소개·계산 공식</a>
-        <a href="/privacy">개인정보 처리방침</a>
-        <a href="/terms">이용약관</a>
-        <a href="/disclaimer">면책 고지</a>
-        <a href="/contact">문의하기</a>
+        <h4>사이트 정보</h4>
+        <a href="about">소개·계산 공식</a>
+        <a href="privacy">개인정보 처리방침</a>
+        <a href="terms">이용약관</a>
+        <a href="disclaimer">면책 고지</a>
+        <a href="contact">문의하기</a>
       </div>
       <div>
-        <h4>고지</h4>
+        <h4>다른 언어</h4>
+        <a href="/" hreflang="en" lang="en">WebCalcHub (English)</a>
+        <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
         <p class="about">교육용 계산기입니다. 투자·세무·법률 조언이 아니며, 원금 손실 위험이 있습니다.</p>
       </div>
     </div>

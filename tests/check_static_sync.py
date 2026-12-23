@@ -47,6 +47,9 @@ SLUGS = {
 }
 HUB_PRESETS = {"schd": ("SCHD", 5, 5), "jepi": ("JEPI", 1.5, 3), "voo": ("VOO", 5.5, 6), "o": ("O", 2.5, 3)}
 
+# 계산기가 없는 사이트 정보 신뢰 페이지 — 시세·프리셋 동기화 검사 대상이 아니다.
+TRUST = {"about.html", "privacy.html", "terms.html", "disclaimer.html", "contact.html"}
+
 problems: list[str] = []
 
 
@@ -241,7 +244,7 @@ def check_ko() -> None:
             fail("ko/index.html", f"table {sym} monthly100 {m100} != {want100:,}")
 
     for path in sorted((ROOT / "ko").glob("*.html")):
-        if path.name == "index.html":
+        if path.name == "index.html" or path.name in TRUST:
             continue
         name = f"ko/{path.name}"
         html = path.read_text(encoding="utf-8")
@@ -336,6 +339,8 @@ def check_ja() -> None:
             fail("ja/index.html", f"table {sym} monthly10 {m10} != {want10:,}")
 
     for path in sorted((ROOT / "ja").glob("*.html")):
+        if path.name in TRUST:
+            continue
         name = f"ja/{path.name}"
         html = path.read_text(encoding="utf-8")
         check_ja_dates(name, html)

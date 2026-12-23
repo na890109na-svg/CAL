@@ -524,11 +524,11 @@ def footer():
       </div>
       <div>
         <h4>サイト情報</h4>
-        <a href="/about">運営者情報</a>
-        <a href="/privacy">プライバシーポリシー</a>
-        <a href="/terms">利用規約</a>
-        <a href="/disclaimer">免責事項</a>
-        <a href="/contact">お問い合わせ</a>
+        <a href="about">運営者情報</a>
+        <a href="privacy">プライバシーポリシー</a>
+        <a href="terms">利用規約</a>
+        <a href="disclaimer">免責事項</a>
+        <a href="contact">お問い合わせ</a>
       </div>
       <div>
         <h4>ほかの言語</h4>

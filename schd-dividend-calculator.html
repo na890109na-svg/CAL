@@ -104,7 +104,7 @@
           "name": "What dividend growth rate should I use for SCHD?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The preset uses 5% a year. Split-adjusted, the payout grew 5.4% in 2025 and about 0.8% in 2026, so 5% sits near the top of that two-year range rather than in the middle of it, and is closer to the fund's long-run average increase than to either single year. Anything from 3% to 7% is a defensible input for a twenty-year projection; 10% is not supported by the last two years."
+            "text": "The preset uses 5% a year. Split-adjusted, the payout grew 5.4% in 2025 and about 0.8% in 2026, so 5% sits near the top of that two-year range rather than in the middle of it. Over longer periods the payout grew about 9.2% a year over the five years to 2025 and about 10.6% a year over the ten years to 2025 (Schwab distribution history; StockAnalysis.com; Digrin: 9.2% and 10.7%), so 5% is below the long-run record and is kept as a conservative default. Anything from 3% to 7% is a defensible input for a twenty-year projection; 10% extrapolates the full historical CAGR."
           }
         },
         {
@@ -406,7 +406,7 @@
         <p>Yields quoted for the same fund differ a little depending on the source: Schwab's own page showed a 2.98% trailing distribution yield on NAV at the end of November and a 3.26% SEC 30-day yield in mid-December, while market-price-based sources showed 3.08%. The gap is the trailing window and whether NAV or market price is the denominator. Any of them is close enough for planning; none of them is a promise for next quarter.</p>
 
         <h2>How the SCHD preset is built</h2>
-        <p>The preset starts from the yield above and adds two assumptions you should read before trusting the output. Dividend growth of 5% a year is near the top of the last two years' increases and in line with the fund's long-run average; price growth of 5% is a deliberately middle-of-the-road total-return assumption for a large-cap dividend portfolio; tax is set to the 15% US qualified-dividend rate.</p>
+        <p>The preset starts from the yield above and adds two assumptions you should read before trusting the output. Dividend growth of 5% a year sits near the top of the last two years' increases (+5.4% in 2025, +0.8% in 2026) and below the fund's own five- and ten-year compound growth rate: the split-adjusted payout grew about 9.2% a year over the five years to 2025 and about 10.6% a year over the ten years to 2025 (Charles Schwab distribution history via StockAnalysis.com; Digrin shows 9.2% and 10.7%), so 5% is a deliberately conservative pick; price growth of 5% is a deliberately middle-of-the-road share-price-growth assumption for a large-cap dividend portfolio; tax is set to the 15% US qualified-dividend rate.</p>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -414,8 +414,8 @@
             </thead>
             <tbody>
               <tr><td>Dividend yield</td><td>3.08%</td><td>Trailing 12-month payout ÷ share price on Dec 22, 2026</td></tr>
-              <tr><td>Dividend growth</td><td>5% a year</td><td>5% — near the top of the last two years (split-adjusted +5.4% in 2025, +0.8% in 2026) and close to the fund's long-run average increase</td></tr>
-              <tr><td>Share price growth</td><td>5% a year</td><td>5% — a moderate total-return assumption, below the S&amp;P 500's long-run average</td></tr>
+              <tr><td>Dividend growth</td><td>5% a year</td><td>5% — above the last two years (split-adjusted +5.4% in 2025, +0.8% in 2026) but below the 5-year (9.2%) and 10-year (10.6%) dividend CAGR through 2025</td></tr>
+              <tr><td>Share price growth</td><td>5% a year</td><td>5% — a moderate share-price-growth assumption, below the S&amp;P 500's long-run average</td></tr>
               <tr><td>Dividend tax</td><td>15%</td><td>15% — the middle US rate for qualified dividends on US-listed ETFs</td></tr>
             </tbody>
           </table>
@@ -435,7 +435,7 @@
 
         <h2>The 3-for-1 split that breaks naive dividend math</h2>
         <p>SCHD split 3-for-1 on October 11, 2024. Every share became three, the share price fell to a third, and so did every per-share distribution. Nothing about anyone's income changed — but any chart that lines up pre-split and post-split per-share amounts without adjusting will show a 60%-plus "dividend cut" that never happened.</p>
-        <p>Here is the honest version, in today's share terms: the four 2024 payments restate to $0.9944 per share, the four 2025 payments came to $1.0476 (+5.4%), and the four 2026 payments come to $1.0559 (+0.8%). So the payout per share has risen every complete year, just slowly in 2026 after a normal-size increase the year before. A 5% dividend-growth assumption is therefore not a middle-of-the-road reading of the last two years — it sits near the top of that two-year range, and is better read as a figure aligned with the fund's long-run average increase than with either single year.</p>
+        <p>Here is the honest version, in today's share terms: the four 2024 payments restate to $0.9944 per share, the four 2025 payments came to $1.0476 (+5.4%), and the four 2026 payments come to $1.0559 (+0.8%). So the payout per share has risen every complete year, just slowly in 2026 after a normal-size increase the year before. Over longer periods the growth is faster: split-adjusted annual dividends rose from $0.676 in 2020 to $1.048 in 2025, about 9.2% a year over five years, and from $0.382 in 2015 to $1.048 in 2025, about 10.6% a year over ten years — calendar-year totals from Charles Schwab's distribution history, cross-checked with <a href="https://stockanalysis.com/etf/schd/dividend/" rel="nofollow noopener" target="_blank">StockAnalysis.com</a> dividend data (Digrin's 5- and 10-year DGR: 9.2% and 10.7%; the three years 2022–2025 grew about 7.0% a year). A 5% dividend-growth assumption is therefore not a middle-of-the-road reading of the last two years — it sits near the top of that two-year range — but it is below every longer-run measure, which is why we keep it as the conservative default.</p>
         <p>The second thing to know is that SCHD's yield moves with its price. The fund has had a strong run, and a rising price pushes the yield down even while the distribution per share grows. If you are modelling a purchase today, today's yield is the right input. If you already own shares bought at a lower price, what you want is <a href="yield-on-cost">yield on cost</a>, not the headline yield.</p>
 
         <h2>What would change the SCHD answer</h2>
@@ -474,7 +474,7 @@
         </details>
         <details>
           <summary>What dividend growth rate should I use for SCHD?</summary>
-          <div class="a"><p>The preset uses 5% a year. Split-adjusted, the payout grew 5.4% in 2025 and about 0.8% in 2026, so 5% sits near the top of that two-year range rather than in the middle of it, and is closer to the fund's long-run average increase than to either single year. Anything from 3% to 7% is a defensible input for a twenty-year projection; 10% is not supported by the last two years.</p></div>
+          <div class="a"><p>The preset uses 5% a year. Split-adjusted, the payout grew 5.4% in 2025 and about 0.8% in 2026, so 5% sits near the top of that two-year range rather than in the middle of it. Over longer periods the payout grew about 9.2% a year over the five years to 2025 and about 10.6% a year over the ten years to 2025 (Schwab distribution history; StockAnalysis.com; Digrin: 9.2% and 10.7%), so 5% is below the long-run record and is kept as a conservative default. Anything from 3% to 7% is a defensible input for a twenty-year projection; 10% extrapolates the full historical CAGR.</p></div>
         </details>
         <details>
           <summary>How is SCHD taxed?</summary>
@@ -645,6 +645,8 @@
         <h4>Site</h4>
         <a href="about">About &amp; formulas</a>
         <a href="privacy">Privacy policy</a>
+        <a href="terms">Terms of use</a>
+        <a href="disclaimer">Disclaimer</a>
         <a href="contact">Contact</a>
         <a href="sitemap.xml">Sitemap</a>
       </div>

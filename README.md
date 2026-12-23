@@ -19,8 +19,10 @@ Deploy target: Cloudflare Pages with **no build command** and an empty output di
 | `404.html` | Not-found page |
 | `ko/index.html` | Korean hub (`/ko/`) — 배당금 계산기 in 원, presets, 10-ticker comparison |
 | `ko/*.html` | Korean per-ticker calculators (10 stocks, 1:1 with the English slugs) |
+| `ko/about.html` · `privacy` · `terms` · `disclaimer` · `contact` | Korean site-information pages (translated from the English trust pages) |
 | `ja/index.html` | Japanese hub (`/ja/`) — 配当金計算ツール in 円, 新NISA presets, 10-ticker comparison |
 | `ja/*.html` | Japanese per-ticker calculators (10 stocks, 1:1 with the English slugs) |
+| `ja/about.html` · `privacy` · `terms` · `disclaimer` · `contact` | Japanese site-information pages (translated from the English trust pages) |
 | `terms.html` | Terms of use (with a Japanese summary) |
 | `disclaimer.html` | Investment disclaimer (with a Japanese summary) |
 | `sitemap.xml`, `robots.txt` | SEO |
@@ -86,17 +88,21 @@ browser rendering with `market-data.json` blocked and fails on any drift.
 
 ## Korean pages (`/ko/`)
 
-Eleven Korean pages: a hub at `/ko/` and ten ticker calculators
+Sixteen Korean pages: a hub at `/ko/`, ten ticker calculators
 (`schd-`, `jepi-`, `jepq-`, `realty-income-`, `voo-`, `spyi-`, `qqqi-`, `main-`,
-`vig-`, `ko-`) that mirror the English slugs one-for-one, so each pair carries
-`hreflang="en"` / `hreflang="ko"` / `x-default` and an `EN | 한국어` switch in
-the header.
+`vig-`, `ko-`) that mirror the English slugs one-for-one, and five
+site-information pages (`about`, `privacy`, `terms`, `disclaimer`, `contact`).
+Each page carries `hreflang="en"` / `hreflang="ko"` / `ja` / `x-default` and an
+`EN | 한국어 | 日本語` switch in the header; the footer's 사이트 정보 column links
+the Korean pages to the Korean trust pages.
 
 They are **generated**, not hand-written:
 
 ```
-python3 tools/build_ko.py      # writes ko/index.html + ko/<slug>.html, patches the
-                               # English pages' hreflang/switch, refreshes sitemap.xml
+python3 tools/build_ko.py            # writes ko/index.html + ko/<slug>.html, patches the
+                                     # English pages' hreflang/switch, refreshes sitemap.xml
+python3 tools/build_trust_pages.py   # writes the ko/ · ja/ trust pages (body text in
+                                     # trust_ko.py · trust_ja.py) and adds sitemap URLs
 ```
 
 - `tools/ko_content.py` — per-ticker facts (price, trailing payout, yield,
@@ -128,14 +134,17 @@ sentence that quotes a figure, then re-run the build. The FX preset lives in
 
 ## Japanese pages (`/ja/`)
 
-Eleven Japanese pages: a hub at `/ja/` and ten ticker calculators (`vym-`,
+Sixteen Japanese pages: a hub at `/ja/`, ten ticker calculators (`vym-`,
 `hdv-`, `spyd-`, `schd-`, `jepi-`, `jepq-`, `voo-`, `realty-income-`, `ko-`,
-`main-`). Each page carries `hreflang="ja"` / `en` / `ko` (where a Korean page
-exists) / `x-default` and an `EN | 한국어 | 日本語` switch in the header.
+`main-`) and five site-information pages (`about`, `privacy`, `terms`,
+`disclaimer`, `contact`). Each page carries `hreflang="ja"` / `en` / `ko` /
+`x-default` and an `EN | 한국어 | 日本語` switch in the header; the footer's
+サイト情報 column links to the Japanese trust pages.
 
 ```
-python3 tools/build_ja.py      # writes ja/index.html + ja/<slug>.html, patches the
-                               # English/Korean pages, refreshes sitemap.xml
+python3 tools/build_ja.py            # writes ja/index.html + ja/<slug>.html, patches the
+                                     # English/Korean pages, refreshes sitemap.xml
+python3 tools/build_trust_pages.py   # writes the ko/ · ja/ trust pages and their sitemap URLs
 ```
 
 - `tools/ja_content.py` — per-ticker Japanese copy, growth assumptions and FAQ.
@@ -166,7 +175,7 @@ ticker grid: `python3 tests/check_tickers.py` (needs Playwright).
 
 Korean pages have their own pair: `python3 tests/check_ko.py` (static — hreflang
 pairs, JSON-LD, FAQ count, duplicate ids, broken links, 600+ words of prose,
-49-URL sitemap) and `python3 tests/e2e_ko.py` (headless Chromium — every
+61-URL sitemap, and the ko/ trust pages) and `python3 tests/e2e_ko.py` (headless Chromium — every
 calculator, the 원 payout cards, tax/FX/DRIP inputs, hub presets, mobile width,
 zero console errors).
 
@@ -177,8 +186,9 @@ preset equals `market-data.json`; the brand is `WebCalcHub` everywhere; HDV is
 quarterly; zero console errors).
 
 Japanese pages: `python3 tests/check_ja.py` (static — hreflang quad, JSON-LD in
-Japanese, tax explainer present, 1,200+ characters of prose, 49-URL sitemap, and
-that the English/Korean counterparts link back) and `python3 tests/e2e_ja.py`
+Japanese, tax explainer present, 1,200+ characters of prose, 61-URL sitemap, the
+ja/ trust pages, and that the English/Korean counterparts link back) and
+`python3 tests/e2e_ja.py`
 (headless Chromium — 円 results, 100万円/1,000万円 cards against the Python model,
 the three tax presets, USD/JPY from `market-data.json`, DRIP, money inputs,
 mobile width, zero console errors). The formula
@@ -215,4 +225,4 @@ second time. The 07:10 scheduled refresh chains both.
    in the article area — the empty `ad-slot` placeholders were removed because a
    blank "Advertisement" box is a thin-content signal.
 3. Submit `sitemap.xml` in Google Search Console after the first deploy
-   (38 URLs: 27 English + 11 Korean).
+   (61 URLs: 29 English + 16 Korean + 16 Japanese).

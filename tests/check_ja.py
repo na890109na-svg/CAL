@@ -19,7 +19,7 @@ Checks, for every ja/*.html:
   * brand is WebCalcHub in the header/footer/og:site_name, and the old
     DiviCalc name is gone (code identifiers like window.DIVICALC_PAGE stay)
 Then checks that each page's English (and Korean) counterpart links back,
-and that sitemap.xml lists all 49 URLs.
+and that sitemap.xml lists all 59 URLs.
 """
 
 import json
@@ -42,6 +42,10 @@ KO_SLUGS = {
     "ko-dividend-calculator",
 }
 
+# サイト情報の信頼ページ（/ja/about · privacy · terms · disclaimer · contact）
+TRUST = ["about", "privacy", "terms", "disclaimer", "contact"]
+TRUST_MIN_CHARS = {"about": 3000, "privacy": 2000, "terms": 1100, "disclaimer": 1200, "contact": 400}
+
 problems = []
 
 
@@ -56,9 +60,134 @@ def article_chars(html):
     return len(re.findall(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", text))
 
 
+def check_trust_page(path):
+    """日本語の信頼ページ — 計算機向けの検査（FAQ・WebApplication・28.284%等）は行わない。"""
+    html = path.read_text(encoding="utf-8")
+    name = path.name
+    slug = name.replace(".html", "")
+    want_ja = f"{BASE}/ja/{slug}"
+    want_en = f"{BASE}/{slug}"
+    want_ko = f"{BASE}/ko/{slug}"
+
+    if '<html lang="ja">' not in html:
+        fail(name, "html lang is not ja")
+    if len(re.findall(r"<h1[ >]", html)) != 1:
+        fail(name, f"h1 count = {len(re.findall(r'<h1[ >]', html))}")
+    if 'id="main"' not in html:
+        fail(name, "missing main#main")
+
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    if not title:
+        fail(name, "no title")
+    elif len(title.group(1)) > 70:
+        fail(name, f"title too long ({len(title.group(1))})")
+
+    desc = re.search(r'<meta name="description" content="(.*?)">', html)
+    if not desc or len(desc.group(1)) < 70:
+        fail(name, "description missing or short")
+    elif not re.search(r"[ぁ-んァ-ヶ一-龠]", desc.group(1)):
+        fail(name, "description not Japanese")
+
+    if "DiviCalc" in html:
+        fail(name, "old brand DiviCalc left in page")
+    if '<meta property="og:site_name" content="WebCalcHub">' not in html:
+        fail(name, "og:site_name is not WebCalcHub")
+    if '<a class="brand" href="./" aria-label="WebCalcHub ホーム">' not in html:
+        fail(name, "header brand is not WebCalcHub")
+    if "<span>WebCalcHub<small>" not in html:
+        fail(name, "header wordmark is not WebCalcHub")
+    if '<span>© <span data-year>2026</span> WebCalcHub</span>' not in html:
+        fail(name, "footer copyright is not WebCalcHub")
+
+    canon = re.search(r'<link rel="canonical" href="([^"]+)">', html)
+    if not canon or canon.group(1) != want_ja:
+        fail(name, f"canonical {canon.group(1) if canon else None} != {want_ja}")
+    alternates = {
+        m.group(1): m.group(2)
+        for m in re.finditer(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', html)
+    }
+    for lang, want in (("ja", want_ja), ("en", want_en), ("ko", want_ko), ("x-default", want_en)):
+        if alternates.get(lang) != want:
+            fail(name, f"hreflang {lang} = {alternates.get(lang)} (want {want})")
+
+    if f'href="/{slug}" hreflang="en"' not in html or f'href="/ko/{slug}" hreflang="ko"' not in html:
+        fail(name, "language switch is not linked to the en/ko trust pages")
+    if 'class="on" lang="ja">日本語</span>' not in html:
+        fail(name, "language switch does not mark 日本語")
+
+    footer = html[html.find('<footer'):]
+    if "<h4>サイト情報</h4>" not in footer:
+        fail(name, "footer heading is not サイト情報")
+    for t in TRUST:
+        if f'href="{t}"' not in footer:
+            fail(name, f"footer does not link ja/{t}")
+    if 'href="/about"' in footer or 'href="/privacy"' in footer or 'href="/terms"' in footer \
+            or 'href="/disclaimer"' in footer or 'href="/contact"' in footer:
+        fail(name, "footer still links English trust pages")
+
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if not blocks:
+        fail(name, "no JSON-LD")
+    for block in blocks:
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError as e:
+            fail(name, f"bad JSON-LD: {e}")
+            continue
+        if data.get("@type") not in ("AboutPage", "WebPage", "ContactPage"):
+            fail(name, f"JSON-LD type {data.get('@type')!r}")
+        if data.get("inLanguage") != "ja":
+            fail(name, "JSON-LD inLanguage is not ja")
+        if data.get("url") != want_ja:
+            fail(name, f"JSON-LD url {data.get('url')!r} != {want_ja}")
+
+    ids = re.findall(r'\sid="([^"]+)"', html)
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        fail(name, f"duplicate ids: {sorted(dupes)}")
+
+    body = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+    raw_amp = re.search(r"&(?![a-zA-Z][a-zA-Z0-9]*;|#\d+;|#x[0-9a-fA-F]+;)", body)
+    if raw_amp:
+        fail(name, f"raw ampersand near: {body[raw_amp.start():raw_amp.start() + 24]!r}")
+
+    if "ca-pub-7157750369380683" not in html:
+        fail(name, "no AdSense snippet")
+    if 'class="ad-slot"' in html:
+        fail(name, "visible .ad-slot placeholder")
+
+    for href in re.findall(r'(?:href|src)="([^"]+)"', html):
+        if href.startswith(("http", "//", "#", "mailto:", "data:")):
+            continue
+        raw = href.split("#")[0]
+        if raw == "":
+            continue
+        if raw.startswith("/"):
+            base, rel = ROOT, raw.lstrip("/")
+        else:
+            base, rel = path.parent, raw
+        target = (base / rel).resolve() if rel else base.resolve()
+        if raw.endswith("/"):
+            target = target / "index.html"
+        elif target.suffix == "":
+            target = target.with_suffix(".html")
+        if not target.exists():
+            fail(name, f"broken link: {href}")
+
+    m = re.search(r'<div class="article"[^>]*>(.*?)</div>\s*</section>', html, re.S)
+    text = re.sub(r"<[^>]+>", "", m.group(1) if m else "")
+    chars = len(re.findall(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", text))
+    need = TRUST_MIN_CHARS.get(slug, 400)
+    if chars < need:
+        fail(name, f"article prose only {chars} chars (want >= {need})")
+    return chars
+
+
 def check_page(path):
     html = path.read_text(encoding="utf-8")
     name = path.name
+    if name.replace(".html", "") in TRUST:
+        return check_trust_page(path)
 
     if '<html lang="ja">' not in html:
         fail(name, "html lang is not ja")
@@ -237,18 +366,42 @@ def check_backlinks():
     if 'href="/ja/" hreflang="ja"' not in ko_hub:
         fail("ko/index.html", "missing 日本語 language link")
 
+    # 信頼ページ — 英語版が日本語版・韓国語版へ戻っているか
+    for slug in TRUST:
+        html = (ROOT / f"{slug}.html").read_text(encoding="utf-8")
+        want = f"{BASE}/ja/{slug}"
+        got = re.search(r'<link rel="alternate" hreflang="ja" href="([^"]+)">', html)
+        if not got or got.group(1) != want:
+            fail(f"{slug}.html", f"missing ja hreflang back to {want}")
+        if f'href="/ja/{slug}" hreflang="ja"' not in html:
+            fail(f"{slug}.html", "missing 日本語 language link")
+        kj = ROOT / "ko" / f"{slug}.html"
+        if not kj.exists():
+            fail("ko", f"missing ko/{slug}.html")
+        else:
+            khtml = kj.read_text(encoding="utf-8")
+            if f'hreflang="ja" href="{want}"' not in khtml:
+                fail(f"ko/{slug}.html", f"missing ja hreflang to {want}")
+            if f'href="/ja/{slug}" hreflang="ja"' not in khtml:
+                fail(f"ko/{slug}.html", "missing 日本語 language link")
+
 
 def check_sitemap():
     path = ROOT / "sitemap.xml"
     tree = ET.parse(path)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
-    if len(locs) != 49:
-        fail("sitemap.xml", f"{len(locs)} URLs, want 49")
+    if len(locs) != 61:
+        fail("sitemap.xml", f"{len(locs)} URLs, want 61")
     for slug in [""] + SLUGS:
         want = f"{BASE}/ja/{slug}"
         if want not in locs:
             fail("sitemap.xml", f"missing {want}")
+    for slug in TRUST:
+        for locale in ("", "ja", "ko"):
+            want = f"{BASE}/{locale}/{slug}" if locale else f"{BASE}/{slug}"
+            if want not in locs:
+                fail("sitemap.xml", f"missing {want}")
 
 
 def check_brand_assets():
