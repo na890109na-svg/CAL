@@ -125,10 +125,13 @@ function tickerPanel(html) {
 
   out["out-final-label"] = "Projected value in " + years + (years === 1 ? " year" : " years");
   out["out-final"] = C.fmtMoney(active.finalValue);
+  const priceGain = active.finalValue - active.totalContributions - active.totalDividendsNet;
   out["out-final-sub"] =
     C.fmtMoney(active.totalContributions) + " contributed + " +
     C.fmtMoney(active.totalDividendsNet) + " after-tax dividends " +
-    (result.input.drip ? "reinvested" : "held as cash");
+    (result.input.drip ? "reinvested" : "held as cash") +
+    (priceGain >= -0.5 ? " + " : " − ") + C.fmtMoney(Math.abs(priceGain)) +
+    (priceGain >= -0.5 ? " price growth" : " price decline");
 
   out["out-contrib"] = C.fmtMoney(active.totalContributions);
   out["out-divs"] = C.fmtMoney(active.totalDividendsNet);
@@ -227,10 +230,13 @@ function snowballPanel(html) {
 
   out["out-final-label"] = "Projected value in " + years + (years === 1 ? " year" : " years");
   out["out-final"] = C.fmtMoney(active.finalValue);
+  const priceGain = active.finalValue - active.totalContributions - active.totalDividendsNet;
   out["out-final-sub"] =
     C.fmtMoney(active.totalContributions) + " contributed + " +
     C.fmtMoney(active.totalDividendsNet) + " after-tax dividends " +
-    (result.input.drip ? "reinvested" : "held as cash");
+    (result.input.drip ? "reinvested" : "held as cash") +
+    (priceGain >= -0.5 ? " + " : " − ") + C.fmtMoney(Math.abs(priceGain)) +
+    (priceGain >= -0.5 ? " price growth" : " price decline");
   out["out-contrib"] = C.fmtMoney(active.totalContributions);
   out["out-divs"] = C.fmtMoney(active.totalDividendsNet);
   out["out-divs-note"] =

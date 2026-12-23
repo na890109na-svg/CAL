@@ -211,6 +211,12 @@
 
   /* --------------------------------------------------------------- render */
 
+  /* 결과 카드의 합계를 맞추는 주가 상승분 = 최종 평가액 − 총 투입 − 세후 배당.
+     재투자를 꺼도 현금 보유분이 세후 배당 합계와 같으므로 같은 식이 성립한다. */
+  function priceGainOf(active) {
+    return active.finalValue - active.totalContributions - active.totalDividendsNet;
+  }
+
   function renderChart(result) {
     var rows = result.comparison;
     var series;
@@ -296,11 +302,13 @@
 
     U.setText("out-final-label", years + "년 후 예상 평가액");
     U.setText("out-final", K.fmtKrwCompact(active.finalValue));
+    var priceGain = priceGainOf(active);
     U.setText(
       "out-final-sub",
       K.fmtKrw(active.finalValue) + " · 총 투입 " + K.fmtKrwCompact(active.totalContributions) +
         " + 세후 배당 " + K.fmtKrwCompact(active.totalDividendsNet) + " " +
-        (result.input.drip ? "재투자" : "현금 보유")
+        (result.input.drip ? "재투자" : "현금 보유") +
+        (priceGain >= -0.5 ? " + 주가 상승분 " : " − 주가 하락분 ") + K.fmtKrwCompact(Math.abs(priceGain))
     );
 
     U.setText("out-contrib", K.fmtKrw(active.totalContributions));
@@ -522,6 +530,7 @@
       if (!last) return;
       var i = last.input;
       var a = last.active;
+      var gain = priceGainOf(a);
       var text = [
         "WebCalcHub — " + TICKER + " 배당금 계산",
         i.years + "년 · 배당률 " + K.fmtPct(i.yieldPct, 2) + " · 배당성장 " + K.fmtPct(i.divGrowthPct, 1) +
@@ -531,6 +540,7 @@
         "예상 평가액: " + K.fmtKrw(a.finalValue),
         "총 투입금: " + K.fmtKrw(a.totalContributions),
         "세후 배당 합계: " + K.fmtKrw(a.totalDividendsNet),
+        (gain >= 0 ? "주가 상승분: " : "주가 하락분: ") + K.fmtKrw(Math.abs(gain)),
         "마지막 해 월 세후 배당: " + K.fmtKrw(a.finalYearMonthlyNet),
         "https://webcalchub.com/ko/" + (P.slug || "")
       ].join("\n");

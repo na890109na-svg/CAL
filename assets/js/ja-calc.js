@@ -239,6 +239,12 @@
 
   /* --------------------------------------------------------------- render */
 
+  /* 結果カードの内訳を合わせる株価上昇分 ＝ 最終評価額 − 累計投資 − 税引後の分配金。
+     再投資をオフにしても現金保有分が税引後の分配金と同じなので、同じ式が成り立つ。 */
+  function priceGainOf(active) {
+    return active.finalValue - active.totalContributions - active.totalDividendsNet;
+  }
+
   function renderChart(result) {
     var rows = result.comparison;
     var series;
@@ -324,11 +330,13 @@
 
     U.setText("out-final-label", years + "年後の評価額（予想）");
     U.setText("out-final", J.fmtJpyCompact(active.finalValue));
+    var priceGain = priceGainOf(active);
     U.setText(
       "out-final-sub",
       J.fmtJpy(active.finalValue) + " ・ 累計投資 " + J.fmtJpyCompact(active.totalContributions) +
         " ＋ 税引後の分配金 " + J.fmtJpyCompact(active.totalDividendsNet) + " " +
-        (result.input.drip ? "を再投資" : "を現金で保有")
+        (result.input.drip ? "を再投資" : "を現金で保有") +
+        (priceGain >= -0.5 ? " ＋ 株価上昇分 " : " − 株価下落分 ") + J.fmtJpyCompact(Math.abs(priceGain))
     );
 
     U.setText("out-contrib", J.fmtJpy(active.totalContributions));
@@ -559,6 +567,7 @@
       if (!last) return;
       var i = last.input;
       var a = last.active;
+      var gain = priceGainOf(a);
       var text = [
         "WebCalcHub — " + TICKER + " の配当金計算",
         i.years + "年 ・ 利回り " + J.fmtPct(i.yieldPct, 2) + " ・ 分配金成長 " + J.fmtPct(i.divGrowthPct, 1) +
@@ -568,6 +577,7 @@
         "評価額（予想）: " + J.fmtJpy(a.finalValue),
         "累計投資額: " + J.fmtJpy(a.totalContributions),
         "税引後の分配金合計: " + J.fmtJpy(a.totalDividendsNet),
+        (gain >= 0 ? "株価上昇分: " : "株価下落分: ") + J.fmtJpy(Math.abs(gain)),
         "最終年の月平均分配金（税引後）: " + J.fmtJpy(a.finalYearMonthlyNet),
         "https://webcalchub.com/ja/" + (P.slug || "")
       ].join("\n");

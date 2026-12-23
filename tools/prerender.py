@@ -308,6 +308,15 @@ def _quick_multiple(active, first_monthly):
     return last_monthly, multiple
 
 
+def price_gain(active):
+    """주가 상승분 = 최종 평가액 − 총 투입 − 세후 배당.
+
+    DRIP 을 꺼도 현금 보유분이 세후 배당 합계와 같으므로 같은 식이 성립한다.
+    결과 카드 요약의 금액이 최종 평가액과 합으로 맞아떨어지게 한다.
+    """
+    return active["finalValue"] - active["totalContributions"] - active["totalDividendsNet"]
+
+
 # ---------------------------------------------------------------------------
 # ko-calc.js render() · fillExample() 와 같은 문자열
 # ---------------------------------------------------------------------------
@@ -330,6 +339,8 @@ def ko_values(cfg):
             + " · 총 투입 " + fmt_krw_compact(active["totalContributions"])
             + " + 세후 배당 " + fmt_krw_compact(active["totalDividendsNet"])
             + " " + ("재투자" if drip else "현금 보유")
+            + (" + 주가 상승분 " if price_gain(active) >= -0.5 else " − 주가 하락분 ")
+            + fmt_krw_compact(abs(price_gain(active)))
         ),
         "out-contrib": fmt_krw(active["totalContributions"]),
         "out-divs": fmt_krw(active["totalDividendsNet"]),
@@ -441,6 +452,8 @@ def ja_values(cfg):
             + " ・ 累計投資 " + fmt_jpy_compact(active["totalContributions"])
             + " ＋ 税引後の分配金 " + fmt_jpy_compact(active["totalDividendsNet"])
             + " " + ("を再投資" if drip else "を現金で保有")
+            + (" ＋ 株価上昇分 " if price_gain(active) >= -0.5 else " − 株価下落分 ")
+            + fmt_jpy_compact(abs(price_gain(active)))
         ),
         "out-contrib": fmt_jpy(active["totalContributions"]),
         "out-divs": fmt_jpy(active["totalDividendsNet"]),

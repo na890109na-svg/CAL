@@ -205,11 +205,17 @@
 
     U.setText("out-final-label", "Projected value in " + years + (years === 1 ? " year" : " years"));
     U.setText("out-final", C.fmtMoney(active.finalValue));
+    /* The card's breakdown must add up: final value = contributions + after-tax
+       dividends + price growth. Works with DRIP off too, where the cash held
+       equals the after-tax dividends. */
+    var priceGain = active.finalValue - active.totalContributions - active.totalDividendsNet;
     U.setText(
       "out-final-sub",
       C.fmtMoney(active.totalContributions) + " contributed + " +
         C.fmtMoney(active.totalDividendsNet) + " after-tax dividends " +
-        (result.input.drip ? "reinvested" : "held as cash")
+        (result.input.drip ? "reinvested" : "held as cash") +
+        (priceGain >= -0.5 ? " + " : " − ") + C.fmtMoney(Math.abs(priceGain)) +
+        (priceGain >= -0.5 ? " price growth" : " price decline")
     );
 
     U.setText("out-contrib", C.fmtMoney(active.totalContributions));
@@ -362,6 +368,7 @@
       if (!last) return;
       var i = last.input;
       var a = last.active;
+      var gain = a.finalValue - a.totalContributions - a.totalDividendsNet;
       var text = [
         "WebCalcHub — " + TICKER + " dividend projection",
         i.years + " years · " + C.fmtPct(i.yieldPct, 2) + " yield · " + C.fmtPct(i.divGrowthPct, 1) +
@@ -371,6 +378,7 @@
         "Projected value: " + C.fmtMoney(a.finalValue),
         "Contributions: " + C.fmtMoney(a.totalContributions),
         "Dividends (after tax): " + C.fmtMoney(a.totalDividendsNet),
+        (gain >= 0 ? "Price growth: " : "Price decline: ") + C.fmtMoney(Math.abs(gain)),
         "Final-year monthly income: " + C.fmtMoney(a.finalYearMonthlyNet),
         "https://webcalchub.com/" + (P.slug || "")
       ].join("\n");

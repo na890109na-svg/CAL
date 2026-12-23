@@ -35,6 +35,8 @@ html[lang="ko"] .brand small { letter-spacing: 0.06em; }
 html[lang="ko"] .tick-meta { font-size: 0.78rem; }
 html[lang="ko"] .hint { word-break: keep-all; }
 html[lang="ko"] .result-note { word-break: keep-all; }
+/* 결과 카드 요약(총 투입 + 세후 배당 + 주가 상승분)도 어절 단위로 줄바꿈 */
+html[lang="ko"] .result-hero .rh-sub { word-break: keep-all; }
 
 /* ------------------------------------------------------------ 실수령액 카드 */
 
