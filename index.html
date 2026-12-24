@@ -141,19 +141,19 @@
           <p class="field-label" id="presets-label">Quick presets <span class="tag">trailing yields</span></p>
           <div class="presets" role="group" aria-labelledby="presets-label">
             <button type="button" class="preset" data-preset="schd" aria-pressed="true">
-              <span class="p-name">SCHD</span><span class="p-meta">3.06% yield · 5% div growth</span>
+              <span class="p-name">SCHD</span><span class="p-meta">3.04% yield · 5% div growth</span>
             </button>
             <button type="button" class="preset" data-preset="jepi" aria-pressed="false">
-              <span class="p-name">JEPI</span><span class="p-meta">8.11% yield · 1.5% div growth</span>
+              <span class="p-name">JEPI</span><span class="p-meta">8.07% yield · 1.5% div growth</span>
             </button>
             <button type="button" class="preset" data-preset="voo" aria-pressed="false">
-              <span class="p-name">VOO</span><span class="p-meta">1.14% yield · 5.5% div growth</span>
+              <span class="p-name">VOO</span><span class="p-meta">1.13% yield · 5.5% div growth</span>
             </button>
             <button type="button" class="preset" data-preset="o" aria-pressed="false">
-              <span class="p-name">O · Realty Income</span><span class="p-meta">5.51% yield · 2.5% div growth</span>
+              <span class="p-name">O · Realty Income</span><span class="p-meta">5.43% yield · 2.5% div growth</span>
             </button>
           </div>
-          <p class="hint" style="margin:-8px 0 18px">Presets load the latest trailing 12-month yields (as of Dec 23, 2026) and pair them with long-run growth assumptions. Every value stays editable.</p>
+          <p class="hint" style="margin:-8px 0 18px">Presets load the latest trailing 12-month yields (as of Dec 24, 2026) and pair them with long-run growth assumptions. Every value stays editable.</p>
 
           <div class="field-row">
             <div class="field">
@@ -177,10 +177,10 @@
           <div class="field">
             <label for="in-yield">Annual dividend yield</label>
             <div class="input-shell">
-              <input id="in-yield" type="number" min="0" max="30" step="0.1" value="3.06" inputmode="decimal">
+              <input id="in-yield" type="number" min="0" max="30" step="0.1" value="3.04" inputmode="decimal">
               <span class="affix suffix">%</span>
             </div>
-            <input id="in-yield-range" type="range" min="0" max="15" step="0.1" value="3.06" aria-label="Dividend yield slider">
+            <input id="in-yield-range" type="range" min="0" max="15" step="0.1" value="3.04" aria-label="Dividend yield slider">
             <p class="hint">Current yield on the price you pay today — not the yield on your original cost.</p>
           </div>
 
@@ -243,8 +243,8 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label" id="out-final-label">Projected value in 20 years</div>
-            <div class="rh-value" id="out-final">$318,574</div>
-            <div class="rh-sub" id="out-final-sub">$130,000 contributed + $64,516 after-tax dividends reinvested + $124,058 price growth</div>
+            <div class="rh-value" id="out-final">$317,870</div>
+            <div class="rh-sub" id="out-final-sub">$130,000 contributed + $63,998 after-tax dividends reinvested + $123,872 price growth</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
@@ -254,23 +254,23 @@
             </div>
             <div class="stat accent">
               <div class="s-label">Total dividends</div>
-              <div class="s-value" id="out-divs">$64,516</div>
-              <div class="s-note" id="out-divs-note">after 15% tax · gross $75,901</div>
+              <div class="s-value" id="out-divs">$63,998</div>
+              <div class="s-note" id="out-divs-note">after 15% tax · gross $75,292</div>
             </div>
             <div class="stat accent">
               <div class="s-label">Final-year monthly income</div>
-              <div class="s-value" id="out-monthly">$642</div>
-              <div class="s-note" id="out-annual-note">annual: $7,704 · 2.42% of value (after tax)</div>
+              <div class="s-value" id="out-monthly">$636</div>
+              <div class="s-note" id="out-annual-note">annual: $7,637 · 2.40% of value (after tax)</div>
             </div>
             <div class="stat">
               <div class="s-label">DRIP advantage</div>
-              <div class="s-value" id="out-drip-gain">$37,425</div>
+              <div class="s-value" id="out-drip-gain">$37,058</div>
               <div class="s-note">extra vs taking the cash</div>
             </div>
           </div>
         </div>
         <div class="card card-pad" style="margin-top:16px">
-          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">Monthly dividend income rises from $28 to $642 — about 23.1× in 20 years, with every dividend reinvested.</span></p>
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">Quick read:</strong> <span id="out-quick">Monthly dividend income rises from $28 to $636 — about 23.0× in 20 years, with every dividend reinvested.</span></p>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">Copy summary</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
@@ -318,7 +318,7 @@
               <th scope="col">Monthly income</th>
             </tr>
           </thead>
-          <tbody id="year-body"><tr><td>Year 1</td><td>$16,000</td><td>$16,977</td><td>$334</td><td>$334</td><td>$28</td></tr><tr><td>Year 2</td><td>$22,000</td><td>$24,491</td><td>$518</td><td>$852</td><td>$43</td></tr><tr><td>Year 3</td><td>$28,000</td><td>$32,583</td><td>$715</td><td>$1,567</td><td>$60</td></tr><tr><td>Year 4</td><td>$34,000</td><td>$41,297</td><td>$928</td><td>$2,495</td><td>$77</td></tr><tr><td>Year 5</td><td>$40,000</td><td>$50,681</td><td>$1,158</td><td>$3,653</td><td>$96</td></tr><tr><td>Year 6</td><td>$46,000</td><td>$60,787</td><td>$1,405</td><td>$5,057</td><td>$117</td></tr><tr><td>Year 7</td><td>$52,000</td><td>$71,670</td><td>$1,671</td><td>$6,728</td><td>$139</td></tr><tr><td>Year 8</td><td>$58,000</td><td>$83,391</td><td>$1,957</td><td>$8,685</td><td>$163</td></tr><tr><td>Year 9</td><td>$64,000</td><td>$96,012</td><td>$2,265</td><td>$10,950</td><td>$189</td></tr><tr><td>Year 10</td><td>$70,000</td><td>$109,605</td><td>$2,598</td><td>$13,547</td><td>$216</td></tr><tr><td>Year 11</td><td>$76,000</td><td>$124,243</td><td>$2,955</td><td>$16,503</td><td>$246</td></tr><tr><td>Year 12</td><td>$82,000</td><td>$140,007</td><td>$3,340</td><td>$19,843</td><td>$278</td></tr><tr><td>Year 13</td><td>$88,000</td><td>$156,983</td><td>$3,755</td><td>$23,598</td><td>$313</td></tr><tr><td>Year 14</td><td>$94,000</td><td>$175,265</td><td>$4,202</td><td>$27,801</td><td>$350</td></tr><tr><td>Year 15</td><td>$100,000</td><td>$194,953</td><td>$4,683</td><td>$32,484</td><td>$390</td></tr><tr><td>Year 16</td><td>$106,000</td><td>$216,155</td><td>$5,201</td><td>$37,685</td><td>$433</td></tr><tr><td>Year 17</td><td>$112,000</td><td>$238,988</td><td>$5,759</td><td>$43,444</td><td>$480</td></tr><tr><td>Year 18</td><td>$118,000</td><td>$263,577</td><td>$6,360</td><td>$49,805</td><td>$530</td></tr><tr><td>Year 19</td><td>$124,000</td><td>$290,057</td><td>$7,007</td><td>$56,812</td><td>$584</td></tr><tr class="hl"><td>Year 20</td><td>$130,000</td><td>$318,574</td><td>$7,704</td><td>$64,516</td><td>$642</td></tr></tbody>
+          <tbody id="year-body"><tr><td>Year 1</td><td>$16,000</td><td>$16,975</td><td>$332</td><td>$332</td><td>$28</td></tr><tr><td>Year 2</td><td>$22,000</td><td>$24,485</td><td>$514</td><td>$846</td><td>$43</td></tr><tr><td>Year 3</td><td>$28,000</td><td>$32,571</td><td>$710</td><td>$1,556</td><td>$59</td></tr><tr><td>Year 4</td><td>$34,000</td><td>$41,278</td><td>$922</td><td>$2,478</td><td>$77</td></tr><tr><td>Year 5</td><td>$40,000</td><td>$50,653</td><td>$1,149</td><td>$3,628</td><td>$96</td></tr><tr><td>Year 6</td><td>$46,000</td><td>$60,748</td><td>$1,395</td><td>$5,022</td><td>$116</td></tr><tr><td>Year 7</td><td>$52,000</td><td>$71,617</td><td>$1,658</td><td>$6,681</td><td>$138</td></tr><tr><td>Year 8</td><td>$58,000</td><td>$83,320</td><td>$1,943</td><td>$8,623</td><td>$162</td></tr><tr><td>Year 9</td><td>$64,000</td><td>$95,921</td><td>$2,249</td><td>$10,872</td><td>$187</td></tr><tr><td>Year 10</td><td>$70,000</td><td>$109,489</td><td>$2,578</td><td>$13,450</td><td>$215</td></tr><tr><td>Year 11</td><td>$76,000</td><td>$124,098</td><td>$2,933</td><td>$16,382</td><td>$244</td></tr><tr><td>Year 12</td><td>$82,000</td><td>$139,828</td><td>$3,315</td><td>$19,697</td><td>$276</td></tr><tr><td>Year 13</td><td>$88,000</td><td>$156,765</td><td>$3,726</td><td>$23,423</td><td>$310</td></tr><tr><td>Year 14</td><td>$94,000</td><td>$175,002</td><td>$4,169</td><td>$27,591</td><td>$347</td></tr><tr><td>Year 15</td><td>$100,000</td><td>$194,638</td><td>$4,645</td><td>$32,237</td><td>$387</td></tr><tr><td>Year 16</td><td>$106,000</td><td>$215,781</td><td>$5,159</td><td>$37,395</td><td>$430</td></tr><tr><td>Year 17</td><td>$112,000</td><td>$238,546</td><td>$5,711</td><td>$43,107</td><td>$476</td></tr><tr><td>Year 18</td><td>$118,000</td><td>$263,058</td><td>$6,307</td><td>$49,413</td><td>$526</td></tr><tr><td>Year 19</td><td>$124,000</td><td>$289,451</td><td>$6,947</td><td>$56,361</td><td>$579</td></tr><tr class="hl"><td>Year 20</td><td>$130,000</td><td>$317,870</td><td>$7,637</td><td>$63,998</td><td>$636</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">Dividends are shown after the tax rate you entered. “Monthly income” is that year's dividend income divided by 12, not a promise of monthly payouts — most US ETFs and stocks pay quarterly.</p>
@@ -349,12 +349,12 @@
         <p>Two consequences are worth knowing before you read the results. First, the yield you enter sets the first year's dividend per share on the $100 starting price — $100 × yield — and that dividend per share then grows at the dividend growth rate each year while the share price grows at its own rate. So the yield on the current price is not fixed: it drifts up when dividend growth outpaces price growth and down when it lags, while the <em>yield on cost</em> rises with the dividend per share — the number that makes old dividend holdings look so good. Second, when you switch DRIP off the calculator keeps your dividends as cash and adds them to total wealth, so the comparison isolates one thing only: whether the dividends were allowed to compound.</p>
 
         <h2>A worked example</h2>
-        <p>Start with $10,000, add $500 a month, assume a 3.06% dividend yield growing 5% a year, share prices appreciating 5% a year, a 15% dividend tax and a 20-year horizon:</p>
+        <p>Start with $10,000, add $500 a month, assume a 3.04% dividend yield growing 5% a year, share prices appreciating 5% a year, a 15% dividend tax and a 20-year horizon:</p>
         <ul>
           <li>You contribute <strong>$130,000</strong> in total ($10,000 up front plus 240 monthly deposits).</li>
-          <li>With DRIP on, the portfolio is projected at about <strong id="ex-final">$318,574</strong> after 20 years, of which roughly <strong id="ex-divs">$64,516</strong> is dividend income that was reinvested after tax.</li>
-          <li>By year 20 the portfolio is producing about <strong id="ex-monthly">$642</strong> a month in dividends, up from <strong id="ex-monthly-1">$28</strong> a month in year one.</li>
-          <li>Taking the same dividends as cash instead lands near <strong id="ex-nodrip">$281,149</strong>, because those dividends never bought another share.</li>
+          <li>With DRIP on, the portfolio is projected at about <strong id="ex-final">$317,870</strong> after 20 years, of which roughly <strong id="ex-divs">$63,998</strong> is dividend income that was reinvested after tax.</li>
+          <li>By year 20 the portfolio is producing about <strong id="ex-monthly">$636</strong> a month in dividends, up from <strong id="ex-monthly-1">$28</strong> a month in year one.</li>
+          <li>Taking the same dividends as cash instead lands near <strong id="ex-nodrip">$280,811</strong>, because those dividends never bought another share.</li>
         </ul>
         <p>Those figures come from the calculator above with its default inputs, so you can reproduce them by pressing <em>Reset</em>. Change any assumption and every number — chart, table and text — follows.</p>
 
@@ -368,8 +368,8 @@
         </ul>
 
         <h2>What the presets mean</h2>
-        <p>The four preset buttons load each fund's latest trailing yield and pair it with long-run assumptions, nothing more. <strong>SCHD</strong> (Schwab US Dividend Equity ETF) is a large-cap dividend fund yielding about 3.1% with a record of steady payout growth. <strong>JEPI</strong> (JPMorgan Equity Premium Income ETF) writes options against a large-cap portfolio to produce a much higher distribution — about 8.1% — that grows slowly. <strong>VOO</strong> is the S&amp;P 500, so its yield is low (about 1.1%) but its dividend growth and price growth assumptions are the highest of the four. <strong>O</strong>, Realty Income, is a monthly-paying net-lease REIT yielding about 5.5% with modest dividend growth; REIT distributions are usually taxed as ordinary income, so try a higher tax rate when you model it.</p>
-        <p>Presets are starting points for a conversation with yourself, not forecasts. The yields are trailing 12-month figures at the Dec 23, 2026 close and move with price; funds change strategy, and none of these numbers are quotes.</p>
+        <p>The four preset buttons load each fund's latest trailing yield and pair it with long-run assumptions, nothing more. <strong>SCHD</strong> (Schwab US Dividend Equity ETF) is a large-cap dividend fund yielding about 3.0% with a record of steady payout growth. <strong>JEPI</strong> (JPMorgan Equity Premium Income ETF) writes options against a large-cap portfolio to produce a much higher distribution — about 8.1% — that grows slowly. <strong>VOO</strong> is the S&amp;P 500, so its yield is low (about 1.1%) but its dividend growth and price growth assumptions are the highest of the four. <strong>O</strong>, Realty Income, is a monthly-paying net-lease REIT yielding about 5.4% with modest dividend growth; REIT distributions are usually taxed as ordinary income, so try a higher tax rate when you model it.</p>
+        <p>Presets are starting points for a conversation with yourself, not forecasts. The yields are trailing 12-month figures at the Dec 24, 2026 close and move with price; funds change strategy, and none of these numbers are quotes.</p>
 
         <h2>How to use the answer</h2>
         <p>Treat the projection as a range, not a number. Run the same plan with a 4% price growth and with an 8% price growth; run it at 15% tax and at 0%; switch DRIP off to see how much of the outcome depends on reinvesting. If the plan only works under your most optimistic assumptions, the plan is too thin. If it still produces meaningful income under the pessimistic ones, you have something worth keeping.</p>
@@ -424,107 +424,107 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="schd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.06%</span></span>
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.04%</span></span>
           <span class="tick-name">Schwab US Dividend Equity ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="dgro-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">DGRO</span><span class="tick-yield">2.00%</span></span>
+          <span class="tick-top"><span class="tick-sym">DGRO</span><span class="tick-yield">1.98%</span></span>
           <span class="tick-name">iShares Core Dividend Growth ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.03%</span></span>
+          <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.00%</span></span>
           <span class="tick-name">iShares Core High Dividend ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.14%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.13%</span></span>
           <span class="tick-name">Vanguard S&amp;P 500 ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="spyi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.44%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">11.32%</span></span>
           <span class="tick-name">NEOS S&amp;P 500 High Income ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="qqqi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">15.09%</span></span>
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">13.75%</span></span>
           <span class="tick-name">NEOS Nasdaq 100 High Income ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.11%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.07%</span></span>
           <span class="tick-name">JPMorgan Equity Premium Income ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.70%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.66%</span></span>
           <span class="tick-name">JPMorgan Nasdaq Equity Premium Income ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="divo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.64%</span></span>
+          <span class="tick-top"><span class="tick-sym">DIVO</span><span class="tick-yield">6.58%</span></span>
           <span class="tick-name">Amplify CWP Enhanced Dividend Income ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.33%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.30%</span></span>
           <span class="tick-name">Main Street Capital (MAIN)</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="arcc-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">ARCC</span><span class="tick-yield">10.65%</span></span>
+          <span class="tick-top"><span class="tick-sym">ARCC</span><span class="tick-yield">10.50%</span></span>
           <span class="tick-name">Ares Capital (ARCC)</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.51%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.43%</span></span>
           <span class="tick-name">Realty Income (O)</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
         <a class="tick-card" href="abbv-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">ABBV</span><span class="tick-yield">2.38%</span></span>
+          <span class="tick-top"><span class="tick-sym">ABBV</span><span class="tick-yield">2.36%</span></span>
           <span class="tick-name">AbbVie (ABBV)</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="pep-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">PEP</span><span class="tick-yield">4.20%</span></span>
+          <span class="tick-top"><span class="tick-sym">PEP</span><span class="tick-yield">4.13%</span></span>
           <span class="tick-name">PepsiCo (PEP)</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="mo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MO</span><span class="tick-yield">5.58%</span></span>
+          <span class="tick-top"><span class="tick-sym">MO</span><span class="tick-yield">5.54%</span></span>
           <span class="tick-name">Altria Group (MO)</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.27%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.25%</span></span>
           <span class="tick-name">Coca-Cola (KO)</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="vym-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.71%</span></span>
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.69%</span></span>
           <span class="tick-name">Vanguard High Dividend Yield ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="vig-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.58%</span></span>
+          <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.56%</span></span>
           <span class="tick-name">Vanguard Dividend Appreciation ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.58%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.52%</span></span>
           <span class="tick-name">SPDR Portfolio S&P 500 High Dividend ETF</span>
           <span class="tick-meta">Quarterly payouts</span>
         </a>
         <a class="tick-card" href="qyld-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.47%</span></span>
+          <span class="tick-top"><span class="tick-sym">QYLD</span><span class="tick-yield">12.42%</span></span>
           <span class="tick-name">Global X Nasdaq 100 Covered Call ETF</span>
           <span class="tick-meta">Monthly payouts</span>
         </a>
       </div>
-      <p class="hint">Trailing yields checked Dec 23, 2026 from stockanalysis.com and the issuers' own pages. Yields move with price; none of this is investment advice.</p>
+      <p class="hint">Trailing yields checked Dec 24, 2026 from stockanalysis.com and the issuers' own pages. Yields move with price; none of this is investment advice.</p>
     </section>
 
     <!-- ----------------------------------------------------------- related -->

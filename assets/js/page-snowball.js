@@ -11,7 +11,7 @@
   var DEFAULTS = {
     initial: 10000,
     monthly: 500,
-    yieldPct: 3.06,
+    yieldPct: 3.04,
     divGrowthPct: 5,
     priceGrowthPct: 5,
     years: 20,
@@ -20,10 +20,10 @@
   };
 
   var PRESETS = {
-    schd: { yieldPct: 3.06, divGrowthPct: 5, priceGrowthPct: 5 },
-    jepi: { yieldPct: 8.11, divGrowthPct: 1.5, priceGrowthPct: 3 },
-    voo: { yieldPct: 1.14, divGrowthPct: 5.5, priceGrowthPct: 6 },
-    o: { yieldPct: 5.51, divGrowthPct: 2.5, priceGrowthPct: 3 }
+    schd: { yieldPct: 3.04, divGrowthPct: 5, priceGrowthPct: 5 },
+    jepi: { yieldPct: 8.07, divGrowthPct: 1.5, priceGrowthPct: 3 },
+    voo: { yieldPct: 1.13, divGrowthPct: 5.5, priceGrowthPct: 6 },
+    o: { yieldPct: 5.43, divGrowthPct: 2.5, priceGrowthPct: 3 }
   };
 
   var FIELDS = {
