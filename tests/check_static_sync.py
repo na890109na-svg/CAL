@@ -371,7 +371,9 @@ def check_ja() -> None:
         if text_of(html, "snap-price-date") != f"{ASOF} 終値":
             fail(name, f"snap-price-date {text_of(html, 'snap-price-date')} != {ASOF} 終値")
         snap_fx = text_of(html, "snap-fx") or ""
-        if f"{USDJPY:g}円 / $1" not in snap_fx or JPY_DATE not in snap_fx:
+        # 表示は ja-core.js の fmtFx（小数2桁固定: 161.80円）に合わせるので、文字列ではなく数値で比べる。
+        m_fx = re.match(r"([\d,]+(?:\.\d+)?)円 / \$1", snap_fx)
+        if not m_fx or abs(float(m_fx.group(1).replace(",", "")) - USDJPY) > 0.005 or JPY_DATE not in snap_fx:
             fail(name, f"snap-fx {snap_fx!r}")
         if input_value(html, "in-fx") is None or abs(float(input_value(html, "in-fx")) - USDJPY) > 0.005:
             fail(name, f"in-fx {input_value(html, 'in-fx')} != {USDJPY}")
