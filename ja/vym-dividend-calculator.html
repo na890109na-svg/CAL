@@ -78,7 +78,7 @@
           "name": "VYMに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝161.95円なら100万円は$6,175、株価$161.22で38.30口買えます。直近12か月の分配金$2.729をそのまま当てはめると、税引前で年16,927円、特定口座（実効28.284%）なら年12,139円、月平均1,012円です。四半期分配なので1回あたり約3,035円。同じ条件を新NISA（米国10%のみ）にすると年15,234円・月1,270円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝161.80円なら100万円は$6,180、株価$161.22で38.34口買えます。直近12か月の分配金$2.729をそのまま当てはめると、税引前で年16,927円、特定口座（実効28.284%）なら年12,139円、月平均1,012円です。四半期分配なので1回あたり約3,035円。同じ条件を新NISA（米国10%のみ）にすると年15,234円・月1,270円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -173,7 +173,7 @@
     <section class="snapshot" aria-label="VYM の現在の指標">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$161.22</span><span class="s-note" id="snap-price-date">2026-12-24 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">26,110円</span><span class="s-note" id="snap-fx">161.95円 / $1（2026-12-24）</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">26,085円</span><span class="s-note" id="snap-fx">161.80円 / $1（2026-12-25）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$2.73</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">442円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">1.69%</span><span class="s-note">直近12か月</span></div>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.95" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="161.8" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.95" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-24 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="161.8" aria-label="ドル円レートのスライダー">
+              <p class="hint">2026-12-25 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -350,8 +350,8 @@
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p100-monthly">1,012円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,175（161.95円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">38.30口</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,180（161.80円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">38.34口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p100-gross">16,927円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p100-net">12,139円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p100-pp">3,035円 × 4回</b></div>
@@ -361,8 +361,8 @@
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p1000-monthly">10,116円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,747（161.95円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">383.00口</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,805（161.80円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">383.36口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p1000-gross">169,272円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p1000-net">121,395円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p1000-pp">30,349円 × 4回</b></div>
@@ -422,8 +422,8 @@
         <p>日本の投資家にとってのVYMは「米国の高配当株を、選別の手間なく薄く広く持つ道具」です。分配金利回りは2%台で、SCHDやJEPIと比べると見劣りしますが、その分だけ値動きが穏やかで、分配金を出しながら株価も緩やかに上がる構造を持っています。まずは上の計算機で、ご自身の投資額だと税引後に月いくら残るかを確認してください。</p>
 
         <h2 id="today">VYM はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月24日の終値で$161.22、直近12か月の1口あたり分配金は$2.729です。割ると分配金利回りは1.69%。1ドル＝161.95円で円に直すと、1口が26,110円、1年分の分配金が442円になります。</p>
-        <p>100万円を投じると$6,175、株価$161.22で38.30口を買えます。1年間の分配金は税引前16,927円、特定口座の28.284%を引くと12,139円です。月平均で1,012円、四半期分配なので1回あたり約3,035円。</p>
+        <p>株価は2026年12月24日の終値で$161.22、直近12か月の1口あたり分配金は$2.729です。割ると分配金利回りは1.69%。1ドル＝161.80円で円に直すと、1口が26,085円、1年分の分配金が442円になります。</p>
+        <p>100万円を投じると$6,180、株価$161.22で38.34口を買えます。1年間の分配金は税引前16,927円、特定口座の28.284%を引くと12,139円です。月平均で1,012円、四半期分配なので1回あたり約3,035円。</p>
         <p>1,000万円なら税引前169,272円、税引後121,395円、月平均10,116円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
 
 
@@ -485,7 +485,7 @@
         <h2 id="note">覚えておきたいこと</h2>
         <p>VYMは約550銘柄を時価総額加重で持つ分散型の高配当ETFです。</p>
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-24時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は2026-12-25時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -499,7 +499,7 @@
       <div class="faq">
         <details open>
           <summary>VYMに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝161.95円なら100万円は$6,175、株価$161.22で38.30口買えます。直近12か月の分配金$2.729をそのまま当てはめると、税引前で年16,927円、特定口座（実効28.284%）なら年12,139円、月平均1,012円です。四半期分配なので1回あたり約3,035円。同じ条件を新NISA（米国10%のみ）にすると年15,234円・月1,270円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝161.80円なら100万円は$6,180、株価$161.22で38.34口買えます。直近12か月の分配金$2.729をそのまま当てはめると、税引前で年16,927円、特定口座（実効28.284%）なら年12,139円、月平均1,012円です。四半期分配なので1回あたり約3,035円。同じ条件を新NISA（米国10%のみ）にすると年15,234円・月1,270円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>1,000万円を投資すると月いくらになりますか？</summary>
@@ -612,7 +612,7 @@
           <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,365円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-24時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2026-12-25時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -663,7 +663,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "VYM", "key": "vym-dividend-calculator", "slug": "vym-dividend-calculator", "unit": "口", "yieldPct": 1.69, "divGrowthPct": 5.5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 161.22, "perShare": 2.729, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.95};
+window.DIVICALC_PAGE = {"ticker": "VYM", "key": "vym-dividend-calculator", "slug": "vym-dividend-calculator", "unit": "口", "yieldPct": 1.69, "divGrowthPct": 5.5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 161.22, "perShare": 2.729, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.8};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

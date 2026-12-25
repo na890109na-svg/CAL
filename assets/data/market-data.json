@@ -1,9 +1,9 @@
 {
   "asOf": "2026-12-24",
-  "usdkrw": 1333.23,
-  "fxAsOf": "2026-12-24",
-  "usdjpy": 161.95,
-  "jpyAsOf": "2026-12-24",
+  "usdkrw": 1332.78,
+  "fxAsOf": "2026-12-25",
+  "usdjpy": 161.8,
+  "jpyAsOf": "2026-12-25",
   "source": "Yahoo Finance chart API (last close + trailing 12-month distributions)",
   "tickers": {
     "SCHD": {
@@ -167,5 +167,5 @@
       "status": "ok"
     }
   },
-  "generatedAt": "2026-12-24T22:16:27Z"
+  "generatedAt": "2026-12-25T22:15:10Z"
 }
