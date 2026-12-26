@@ -88,7 +88,7 @@
           "name": "Why is VOO's yield so low?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because it holds the whole S&amp;P 500 at market weights, and the largest companies — Apple, Nvidia, Microsoft and the rest — pay out only about a quarter of their earnings. The fund distributes what they declare: $7.70 over the trailing year, or 1.13% at today's price."
+            "text": "Because it holds the whole S&P 500 at market weights, and the largest companies — Apple, Nvidia, Microsoft and the rest — pay out only about a quarter of their earnings. The fund distributes what they declare: $7.70 over the trailing year, or 1.13% at today's price."
           }
         },
         {
@@ -104,7 +104,7 @@
           "name": "What price growth should I assume for VOO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The preset uses 6%, below the S&amp;P 500's very long-run average and deliberately moderate after the index fell about 11% from its 2026 high. Try 3% and 8% as well — the projected value changes more with this field than with any other on the page."
+            "text": "The preset uses 6%, below the S&P 500's very long-run average and deliberately moderate after the index fell about 11% from its 2026 high. Try 3% and 8% as well — the projected value changes more with this field than with any other on the page."
           }
         },
         {
@@ -113,6 +113,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "For US taxpayers, VOO's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income — the preset uses 15%. Non-US investors usually face 15% US withholding under a treaty or 30% without one. Reinvested dividends are still taxable in a taxable account. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top of these rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much VOO would I need to earn $100 a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 1.13% trailing yield and a 15% tax rate, $100 a month after tax is $1,200 a year after tax — about $1,412 before tax — which takes roughly $124,900 of VOO at today's price. With a yield this low, the capital needed for a given income is large; a higher-yield fund gets there with less, at the cost of slower growth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does VOO pay qualified dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, VOO's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income. Non-US investors usually face 15% US withholding under a treaty or 30% without one. High-income US taxpayers may also owe the 3.8% Net Investment Income Tax on top."
           }
         }
       ]
@@ -444,6 +460,45 @@
         <p>The honest comparison is not yield against yield. VOO at 1.13% against <a href="vym-dividend-calculator">VYM</a> at 1.69% or SCHD at 3.04% shows a real income gap, but the funds hold different things: VOO owns the largest technology companies at market weight, while a dividend screen excludes most of them. Over the past year that difference hurt VOO and helped HDV; over the previous decade it did the opposite.</p>
         <p>For a long-horizon investor who wants both, holding VOO as the core and a dividend fund alongside it is a common structure. The calculator can model each separately, and the <a href="yield-on-cost">yield on cost</a> page tells you what the dividends are worth against the price you actually paid.</p>
 
+<!-- deep-guide:start -->
+        <h2 id="plans">What VOO's 1.13% pays — small today, compounding later</h2>
+        <p>VOO is not a dividend fund, so its table is the shortest. Share price held flat, the 1.13% trailing yield at $680.68 (Dec 24, 2026), the 15% qualified-dividend rate, and the preset's 5.5% dividend growth set against a flat payout.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Year 1 after tax (per year)</th><th scope="col">Year 10 monthly</th><th scope="col">Year 20 monthly</th><th scope="col">After-tax dividends, years 1–20</th><th scope="col">Value at year 20</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$10,000 · 0% growth · cash out</th><td>$96</td><td>$8</td><td>$8</td><td>$1,921</td><td>$11,921</td></tr>
+              <tr><th scope="row">$10,000 · 0% growth · DRIP on</th><td>$96</td><td>$9</td><td>$10</td><td>$2,117</td><td>$12,117</td></tr>
+              <tr><th scope="row">$10,000 · 5.5% growth · cash out</th><td>$96</td><td>$13</td><td>$22</td><td>$3,349</td><td>$13,349</td></tr>
+              <tr><th scope="row">$10,000 · 5.5% growth · DRIP on</th><td>$96</td><td>$15</td><td>$30</td><td>$3,975</td><td>$13,975</td></tr>
+              <tr><th scope="row">$50,000 · 5.5% growth · DRIP on</th><td>$482</td><td>$73</td><td>$152</td><td>$19,873</td><td>$69,873</td></tr>
+              <tr><th scope="row">$100,000 · 5.5% growth · DRIP on</th><td>$965</td><td>$145</td><td>$305</td><td>$39,746</td><td>$139,746</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><small>Share price held flat so the comparison isolates dividend growth and reinvestment; the calculator above adds its own price-growth input. All figures after the 15% tax. “Year 1” is the full first year's after-tax dividends; the year 10 and year 20 columns are one twelfth of that year's after-tax dividends.</small></p>
+        <p>$10,000 of VOO pays about $96 a year after tax — $8 a month — and with no growth or reinvestment that never changes (row 1). Growth without reinvestment (row 3) takes year-20 income to $266; reinvesting a flat payout (row 2) reaches only $116; both together (row 4) give $366 a year, about $30 a month, on a position of about $13,975.</p>
+        <p>The point of the table is what it leaves out: with the price held flat, twenty years of VOO dividends at these assumptions is a story about a few hundred dollars a year. VOO's return is mostly price appreciation — the preset's 6% price growth is where the money actually comes from — and the dividend is the small half. If your goal is income today, a higher-yield fund such as SCHD or JEPI produces more cash from the same capital; if the goal is total return in a tax-advantaged account, the low yield is a feature.</p>
+
+        <h2 id="mistakes">Six VOO mistakes that change the answer</h2>
+        <ul>
+          <li><strong>Judging VOO by its yield.</strong> 1.13% is not a flaw — VOO holds the whole S&amp;P 500 at market weight, and the biggest companies return money through buybacks rather than dividends. Compare total return, not yield, against dividend funds.</li>
+          <li><strong>Reading a higher yield as a dividend raise.</strong> VOO's yield rose when the index fell about 11% from its 2026 high; the payment did not change. Yield is payout ÷ price, so a falling price lifts it.</li>
+          <li><strong>Expecting a managed payout.</strong> VOO distributes whatever the 500 companies declare: quarterly amounts ran from $1.7710 to $1.9622, and the trailing twelve months grew about 5.5%. Watch the trailing figure, not one quarter.</li>
+          <li><strong>Forgetting that reinvested dividends are still taxed in a taxable account.</strong> DRIP automates the purchase; it does not defer tax. In an IRA or similar account both the dividend and the growth compound untaxed, which is where a low-yield, high-growth holding works best.</li>
+          <li><strong>Plugging in 8–10% price growth for twenty years.</strong> The preset uses 6% after a four-month slide; at 3% the projection is less than half as large. This is the field that moves the answer most.</li>
+          <li><strong>Buying VOO for income today.</strong> At 1.13% it is a modest income holding: $10,000 pays about $96 a year after tax.</li>
+        </ul>
+
+        <h2 id="next">Compare and go deeper</h2>
+        <ul>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — A higher-yield dividend fund for the same capital.</li>
+          <li><a href="jepi-dividend-calculator">JEPI dividend calculator</a> — Monthly option income — the high-yield end of the range.</li>
+          <li><a href="dgro-dividend-calculator">DGRO dividend calculator</a> — A dividend-growth ETF sitting between VOO and SCHD on yield.</li>
+          <li><a href="yield-on-cost">Yield on Cost calculator</a> — What VOO's dividends are worth against the price you paid.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Work backwards from a monthly income target to the capital it takes.</li>
+        </ul>
+        <!-- deep-guide:end -->
         <div class="callout">
           <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 24, 2026, the index has just fallen four months in a row, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
         </div>
@@ -481,6 +536,18 @@
           <summary>How is VOO taxed?</summary>
           <div class="a"><p>For US taxpayers, VOO's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income — the preset uses 15%. Non-US investors usually face 15% US withholding under a treaty or 30% without one. Reinvested dividends are still taxable in a taxable account. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top of these rates.</p></div>
         </details>
+        <details>
+          <summary>How much VOO would I need to earn $100 a month in dividends?</summary>
+          <div class="a"><p>At the 1.13% trailing yield and a 15% tax rate, $100 a month after tax is $1,200 a year after tax — about $1,412 before tax — which takes roughly $124,900 of VOO at today's price. With a yield this low, the capital needed for a given income is large; a higher-yield fund gets there with less, at the cost of slower growth.</p></div>
+        </details>
+        <details>
+          <summary>Does VOO pay qualified dividends?</summary>
+          <div class="a"><p>For US taxpayers, VOO's distributions have generally been treated as qualified dividends, taxed at 0%, 15% or 20% depending on income. Non-US investors usually face 15% US withholding under a treaty or 30% without one. High-income US taxpayers may also owe the 3.8% Net Investment Income Tax on top.</p></div>
+        </details>
+      
+      
+      
+      
 
       </div>
     </section>

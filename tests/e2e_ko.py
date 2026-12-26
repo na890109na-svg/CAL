@@ -187,7 +187,7 @@ def main():
                 page.click('[data-preset="schd"]')
                 page.wait_for_timeout(300)
                 check("hub: 프리셋 바꾸면 결과 변화", page.inner_text("#out-final") != jepi_final)
-                check("hub: 비교표 10행", page.eval_on_selector_all("#compare ~ div table tbody tr", "e => e.length") == 10)
+                check("hub: 비교표 10행", page.eval_on_selector_all("#compare-table tbody tr", "e => e.length") == 10)
 
             # 언어 전환 버튼
             href = page.get_attribute(".lang-switch a", "href")

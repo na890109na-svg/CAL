@@ -30,14 +30,28 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "description": "Calculate yield on cost from your average purchase price, the current dividend per share and a dividend growth rate, with 5-year and 10-year projections."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "WebCalcHub", "item": "https://webcalchub.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Yield on Cost", "item": "https://webcalchub.com/yield-on-cost" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "WebCalcHub",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Yield on Cost",
+          "item": "https://webcalchub.com/yield-on-cost"
+        }
       ]
     },
     {
@@ -46,32 +60,74 @@
         {
           "@type": "Question",
           "name": "What is yield on cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yield on cost is the annual dividend per share divided by the price you originally paid, expressed as a percentage. If you bought at $50 and the stock now pays $2.00 a share, your yield on cost is 4%. It measures the income return on your own money rather than on today's share price." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yield on cost is the annual dividend per share divided by the price you originally paid, expressed as a percentage. If you bought at $50 and the stock now pays $2.00 a share, your yield on cost is 4%. It measures the income return on your own money rather than on today's share price."
+          }
         },
         {
           "@type": "Question",
           "name": "How is yield on cost different from current yield?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend per share grows — a change in the share price alone does not move it. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Current yield divides the dividend by the current share price, so it is the same number for every shareholder today. Yield on cost divides the dividend by what you paid, so it is personal and rises as the dividend per share grows — a change in the share price alone does not move it. A stock yielding 2.7% today can produce a 7% yield on cost for someone who bought it years ago."
+          }
         },
         {
           "@type": "Question",
           "name": "Does a high yield on cost mean the investment did well?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not by itself. Yield on cost only counts income and ignores the capital gain, the dividends you already spent, and the return you could have earned elsewhere. A stock that doubled in price and grew its dividend looks excellent on yield on cost; a stock that halved and cut its dividend can still show a flattering figure if you bought very cheaply. Use it with total return, not instead of it." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Yield on cost only counts income and ignores the capital gain, the dividends you already spent, and the return you could have earned elsewhere. A stock that doubled in price and grew its dividend looks excellent on yield on cost; a stock that halved and cut its dividend can still show a flattering figure if you bought very cheaply. Use it with total return, not instead of it."
+          }
         },
         {
           "@type": "Question",
           "name": "What dividend growth rate should I use?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use the long-run growth of the dividend per share, not last year's figure. Broad dividend ETFs have grown payouts at high single digits to low double digits in good periods; mature utilities and REITs grow more slowly, and covered-call funds can be flat. A rate above 10% for twenty years is unusual and should be treated as a stress test, not a base case." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the long-run growth of the dividend per share, not last year's figure. Broad dividend ETFs have grown payouts at high single digits to low double digits in good periods; mature utilities and REITs grow more slowly, and covered-call funds can be flat. A rate above 10% for twenty years is unusual and should be treated as a stress test, not a base case."
+          }
         },
         {
           "@type": "Question",
           "name": "Is yield on cost useful for comparing investments?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only within a position. Because it depends on your entry price, two investors holding the same stock can report very different yields on cost, and a new investment always looks worse on this measure than an old one. Compare candidates on current yield, dividend growth and total return — use yield on cost to track the income progress of a position you already own." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only within a position. Because it depends on your entry price, two investors holding the same stock can report very different yields on cost, and a new investment always looks worse on this measure than an old one. Compare candidates on current yield, dividend growth and total return — use yield on cost to track the income progress of a position you already own."
+          }
         },
         {
           "@type": "Question",
           "name": "What happens to yield on cost if the dividend is cut?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It falls immediately, in proportion to the cut, and the projection stops being meaningful. This calculator assumes a constant growth rate, so a dividend cut is not modelled. Re-run it with the new dividend per share and a lower growth rate after a cut." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It falls immediately, in proportion to the cut, and the projection stops being meaningful. This calculator assumes a constant growth rate, so a dividend cut is not modelled. Re-run it with the new dividend per share and a lower growth rate after a cut."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the yield on cost formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yield on cost = annual dividend per share ÷ your average cost per share × 100. Bought at $50 with a $2.00 dividend, that is 4.00%. To project it forward, grow the dividend at g for n years: (DPS × (1 + g)^n ÷ cost) × 100. The calculator uses the grown dividend from year 1 onward, so a 6% growth rate turns $2.00 into $2.12 in the first year and $3.58 by year ten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good yield on cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single threshold — it depends on the risk taken and on how long you have held the position. A 4% yield on cost bought last year is a different achievement from 4% after fifteen years. What matters is whether the dividend is still growing and whether the total return, including price change, beats your next-best option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does reinvesting dividends change my yield on cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on the whole position. DRIP buys new shares at the current price, so it pulls your average cost toward today's price. The yield on cost of the original shares does not change, but the blended figure — total dividends ÷ total cost — rises more slowly, and falls if today's yield is below your original cost yield. That is bookkeeping, not a loss: you own more shares and collect more income."
+          }
         }
       ]
     }
@@ -312,6 +368,44 @@
         <h2>How to use it well</h2>
         <p>Track YoC per position and across the whole portfolio, once a year, next to total return. Watch the trend rather than the level: if your portfolio's YoC is rising faster than inflation, your income is genuinely growing in real terms. Use current yield when you are deciding what to buy today, and yield on cost when you are deciding what to keep. If a holding's YoC is high but its dividend growth has stalled, the number is a museum piece — the future cash flow is what pays next year's bills.</p>
         <p>And remember that this calculator assumes the dividend grows at a constant rate forever. Real dividends rise in steps, pause in recessions, and sometimes get cut. Run the projection with a growth rate you would still believe in during a bad year, and treat the ten-year column as a scenario rather than a promise.</p>
+
+<!-- deep-guide:start -->
+        <h2 id="plans">Where a 4.00% yield on cost goes: 0% to 9% dividend growth</h2>
+        <p>The calculator above defaults to a $50 cost, a $2.00 dividend and 6% growth — a 4.00% yield on cost. This table holds that starting point and shows what different dividend-growth rates do to it over 5, 10, 15 and 20 years. The last column is the cash you would have collected per share along the way.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Dividend growth</th><th scope="col">Year 5</th><th scope="col">Year 10</th><th scope="col">Year 15</th><th scope="col">Year 20</th><th scope="col">Dividends collected per share, years 1–20</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0% a year</th><td>4.00%</td><td>4.00%</td><td>4.00%</td><td>4.00%</td><td>$40.00</td></tr>
+              <tr><th scope="row">3% a year</th><td>4.64%</td><td>5.38%</td><td>6.23%</td><td>7.22%</td><td>$55.35</td></tr>
+              <tr><th scope="row">6% a year</th><td>5.35%</td><td>7.16%</td><td>9.59%</td><td>12.83%</td><td>$77.99</td></tr>
+              <tr><th scope="row">9% a year</th><td>6.15%</td><td>9.47%</td><td>14.57%</td><td>22.42%</td><td>$111.53</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The yield on cost in each cell is the dividend per share at that year divided by your $50 cost — not a return on the stock's current price, which the table does not assume. Dividend growth is applied year on year, and the dividend collected column counts the grown payments (year 1 is $2.00 grown once, the same convention as the calculator above).</p>
+        <p>At 0% growth the yield on cost stays at 4.00% forever and twenty years of dividends come to $40.00 a share. At 6% — the calculator's default — it reaches 7.16% after ten years and 12.83% after twenty, and the dividends collected come to $77.99, about double the 0% case. At 9% it reaches 22.42% after twenty years. Note that even 3% growth, barely above inflation, lifts the twenty-year yield on cost to 7.22%: a fixed cost basis does most of the work. That is why a yield on cost figure says more about how long you have held something than about whether it is a good buy today.</p>
+        <p>Read from the other end, the same table is a warning. If the dividend is cut, the yield on cost falls at once from the new, lower payout — none of the growth in this table protects you from that.</p>
+
+        <h2 id="mistakes">Six yield on cost mistakes</h2>
+        <ul>
+          <li><strong>Treating yield on cost as a return.</strong> It counts income only. A stock bought at $50 with a $2 dividend shows a 4.00% yield on cost whether the shares are worth $30 or $90 today; the capital gain or loss is a separate number and it is usually the larger one.</li>
+          <li><strong>Comparing your yield on cost with someone else's current yield.</strong> The current yield is the same for every holder and is what new money can buy today. Your yield on cost is a record of your own entry price — the two answer different questions.</li>
+          <li><strong>Comparing yield on cost across holdings bought at different times.</strong> A position held for fifteen years will almost always show a higher yield on cost than one bought last year, regardless of which is the better investment now. Compare candidates on current yield, dividend growth and total return.</li>
+          <li><strong>Assuming a rising share price raises yield on cost.</strong> It does not. The cost is fixed; only the dividend per share moves it. A price rise lowers the current yield and leaves your yield on cost where it was.</li>
+          <li><strong>Letting a high yield on cost justify holding a stalled payer.</strong> The number is a museum piece if the dividend has stopped growing — next year's cash comes from next year's dividend, not from your entry price.</li>
+          <li><strong>Using a yield on cost that ignores cuts or specials.</strong> One-off special dividends inflate the annual payout and the table; a cut resets the whole line. Use the regular dividend and re-run the projection after either event.</li>
+        </ul>
+
+        <h2 id="next">Where to go next</h2>
+        <ul>
+          <li><a href="./">Dividend Snowball &amp; SCHD calculator</a> — Project income with dividend growth, price growth and DRIP.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Turn a monthly income target into a capital target and a timeline.</li>
+          <li><a href="stock-average-calculator">Stock Average Down calculator</a> — Lower your average cost and lift your yield on cost at the same time.</li>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — See a growing payout against a 3.04% trailing yield.</li>
+          <li><a href="ko-dividend-calculator">Coca-Cola (KO) dividend calculator</a> — A 64-year dividend grower where yield on cost does the talking.</li>
+        </ul>
+        <!-- deep-guide:end -->
       </div>
     </section>
 
@@ -345,6 +439,22 @@
           <summary>What happens to yield on cost if the dividend is cut?</summary>
           <div class="a"><p>It falls immediately, in proportion to the cut, and the projection stops being meaningful. This calculator assumes a constant growth rate, so a dividend cut is not modelled. Re-run it with the new dividend per share and a lower growth rate after a cut.</p></div>
         </details>
+        <details>
+          <summary>What is the yield on cost formula?</summary>
+          <div class="a"><p>Yield on cost = annual dividend per share ÷ your average cost per share × 100. Bought at $50 with a $2.00 dividend, that is 4.00%. To project it forward, grow the dividend at g for n years: (DPS × (1 + g)^n ÷ cost) × 100. The calculator uses the grown dividend from year 1 onward, so a 6% growth rate turns $2.00 into $2.12 in the first year and $3.58 by year ten.</p></div>
+        </details>
+        <details>
+          <summary>What is a good yield on cost?</summary>
+          <div class="a"><p>There is no single threshold — it depends on the risk taken and on how long you have held the position. A 4% yield on cost bought last year is a different achievement from 4% after fifteen years. What matters is whether the dividend is still growing and whether the total return, including price change, beats your next-best option.</p></div>
+        </details>
+        <details>
+          <summary>Does reinvesting dividends change my yield on cost?</summary>
+          <div class="a"><p>Yes, on the whole position. DRIP buys new shares at the current price, so it pulls your average cost toward today's price. The yield on cost of the original shares does not change, but the blended figure — total dividends ÷ total cost — rises more slowly, and falls if today's yield is below your original cost yield. That is bookkeeping, not a loss: you own more shares and collect more income.</p></div>
+        </details>
+      
+      
+      
+      
       </div>
     </section>
 

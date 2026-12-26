@@ -115,6 +115,30 @@
             "@type": "Answer",
             "text": "아닙니다. 배당률만 시장에서 가져온 값이고 성장률·세율은 가정입니다. 배당이 줄거나 주가가 빠지면 결과는 달라지고, 금융소득종합과세와 양도소득세는 반영하지 않았습니다. 결과는 '이 가정이면 이 정도'를 보여주는 범위로 읽고, 비관적인 값으로 한 번 더 계산해 보세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "배당 성장률 5%는 현실적인 가정인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상품에 따라 다릅니다. 배당 ETF는 장기간 한 자릿수 후반~두 자릿수 초반의 배당 성장을 보인 적이 있지만, SCHD는 2025년 5.4%, 2026년 0.8%로 최근 둔화했습니다. 하이일드 커버드콜 상품은 거의 늘지 않습니다. 20년 계획에는 3~6%가 무난하고, 10% 이상은 스트레스 테스트로만 쓰세요. 이 계산기의 프리셋은 SCHD 5%, JEPI 1.5%, VOO 5.5%, O 2.5%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배당락일과 지급일은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배당락일(ex-dividend date)은 그날부터 주식을 사면 이번 배당을 받지 못하는 날이고, 지급일(payment date)은 실제로 돈이 들어오는 날입니다. 배당락일에는 주가가 배당금만큼 내려 열리므로 주가가 빠진 뒤 배당을 받아도 손해가 아닙니다. 종목마다 날짜가 다르며, 계산기의 지급 주기와 배당락이 잡히는 달을 참고하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배당 재투자(DRIP)를 끄면 세금은 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 세금은 받은 배당에 붙으므로 재투자 여부와 관계없이 같습니다. DRIP를 끄면 세후 배당이 현금으로 쌓일 뿐입니다."
+          }
         }
       ]
     }
@@ -392,7 +416,7 @@
 
         <h2 id="compare">서학개미 인기 10종, 숫자로 비교</h2>
         <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,333원, 세율은 15.0%를 적용했습니다.</p>
-        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">티커</th><th scope="col">상품</th><th scope="col">배당률</th><th scope="col">주기</th><th scope="col">1,000만 원 월 세후</th><th scope="col">1억 원 월 세후</th></tr></thead><tbody><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>슈왑 미국 배당주 ETF</td><td>3.04%</td><td>분기배당</td><td>21,502원</td><td>215,022원</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JP모건 에쿼티 프리미엄 인컴 ETF</td><td>8.07%</td><td>월배당</td><td>57,128원</td><td>571,285원</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</td><td>12.66%</td><td>월배당</td><td>89,698원</td><td>896,984원</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>리얼티인컴</td><td>5.43%</td><td>월배당</td><td>38,460원</td><td>384,601원</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>뱅가드 S&amp;P500 ETF</td><td>1.13%</td><td>분기배당</td><td>8,014원</td><td>80,139원</td></tr><tr><td><a href="spyi-dividend-calculator">SPYI</a></td><td>NEOS S&amp;P500 하이인컴 ETF</td><td>11.32%</td><td>월배당</td><td>80,159원</td><td>801,586원</td></tr><tr><td><a href="qqqi-dividend-calculator">QQQI</a></td><td>NEOS 나스닥100 하이인컴 ETF</td><td>13.75%</td><td>월배당</td><td>97,380원</td><td>973,801원</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>메인스트리트 캐피탈</td><td>7.30%</td><td>월배당</td><td>51,734원</td><td>517,335원</td></tr><tr><td><a href="vig-dividend-calculator">VIG</a></td><td>뱅가드 배당성장 ETF</td><td>1.56%</td><td>분기배당</td><td>11,069원</td><td>110,692원</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>코카콜라</td><td>2.25%</td><td>분기배당</td><td>15,963원</td><td>159,633원</td></tr></tbody></table></div>
+        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">티커</th><th scope="col">상품</th><th scope="col">배당률</th><th scope="col">주기</th><th scope="col">1,000만 원 월 세후</th><th scope="col">1억 원 월 세후</th></tr></thead><tbody><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>슈왑 미국 배당주 ETF</td><td>3.04%</td><td>분기배당</td><td>21,502원</td><td>215,022원</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JP모건 에쿼티 프리미엄 인컴 ETF</td><td>8.07%</td><td>월배당</td><td>57,128원</td><td>571,285원</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</td><td>12.66%</td><td>월배당</td><td>89,698원</td><td>896,984원</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>리얼티인컴</td><td>5.43%</td><td>월배당</td><td>38,460원</td><td>384,601원</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>뱅가드 S&amp;P500 ETF</td><td>1.13%</td><td>분기배당</td><td>8,014원</td><td>80,139원</td></tr><tr><td><a href="spyi-dividend-calculator">SPYI</a></td><td>NEOS S&amp;P500 하이인컴 ETF</td><td>11.32%</td><td>월배당</td><td>80,159원</td><td>801,586원</td></tr><tr><td><a href="qqqi-dividend-calculator">QQQI</a></td><td>NEOS 나스닥100 하이인컴 ETF</td><td>13.75%</td><td>월배당</td><td>97,380원</td><td>973,801원</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>메인스트리트 캐피탈</td><td>7.30%</td><td>월배당</td><td>51,734원</td><td>517,335원</td></tr><tr><td><a href="vig-dividend-calculator">VIG</a></td><td>뱅가드 배당성장 ETF</td><td>1.56%</td><td>분기배당</td><td>11,069원</td><td>110,692원</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>코카콜라</td><td>2.25%</td><td>분기배당</td><td>15,963원</td><td>159,633원</td></tr></tbody></table></div>
         <p>표를 읽는 방법은 간단합니다. SCHD·VIG·VOO·KO는 배당률이 낮은 대신 배당이 매년 늘고 주가도 함께 오르는 구조입니다. JEPI·JEPQ·SPYI·QQQI는 옵션 프리미엄으로 당장의 현금흐름을 만들지만 원금 성장은 느립니다. O와 MAIN은 월배당이 꾸준하고, MAIN은 추가배당이 붙습니다. 어느 쪽이 나은지는 '지금 쓸 돈'이 필요한지 '20년 뒤 큰돈'이 필요한지로 갈립니다.</p>
         
 
@@ -400,6 +424,42 @@
         <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.0% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
         <p>환율은 2026-12-25 기준 1,332.78원을 반올림한 1,333원을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         
+<h2 id="plans">같은 배당률 3.04%, 여섯 가지 계획으로 비교</h2>
+        <p>위 계산기는 여러 입력을 한꺼번에 바꿉니다. 어떤 가정이 얼마를 만드는지 보려면 하나씩 바꿔 보는 게 빠릅니다. 이 표는 주가를 오늘 수준에 고정하고 배당 성장률, 재투자(DRIP), 투자금만 바꿔 가며 SCHD 기본값(배당률 3.04%, 세율 15.0%)으로 계산한 것입니다.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">계획</th><th scope="col">1년 차 세후 배당 (연)</th><th scope="col">10년 차 월 배당</th><th scope="col">20년 차 월 배당</th><th scope="col">20년 누적 세후 배당</th><th scope="col">20년 후 평가액</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자 안 함</th><td>258,400원</td><td>21,533원</td><td>21,533원</td><td>5,168,000원</td><td>15,168,000원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자</th><td>261,482원</td><td>27,489원</td><td>35,584원</td><td>6,757,224원</td><td>16,757,224원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자 안 함</th><td>258,400원</td><td>33,405원</td><td>54,414원</td><td>8,544,243원</td><td>18,544,243원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자</th><td>261,482원</td><td>45,226원</td><td>123,261원</td><td>13,461,820원</td><td>23,461,820원</td></tr>
+              <tr><th scope="row">5,000만 원 · 성장 5% · 재투자</th><td>1,307,412원</td><td>226,129원</td><td>616,307원</td><td>67,309,099원</td><td>117,309,099원</td></tr>
+              <tr><th scope="row">1억 원 · 성장 5% · 재투자</th><td>2,614,824원</td><td>452,258원</td><td>1,232,614원</td><td>134,618,197원</td><td>234,618,197원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><small>주가 상승은 0%로 두고 배당 성장과 재투자만 비교한 표입니다. 세율은 15.0% 기준, 모든 금액은 세후입니다. '1년 차'는 첫해 1년치 세후 배당이고, 10년 차·20년 차는 그해 세후 배당의 1/12입니다. 위 계산기의 기본값(매월 30만 원 추가 투자·주가 상승 5%)과는 가정이 다릅니다.</small></p>
+        <p>4행과 1행을 비교해 보세요. 1,000만 원을 지금 배당률 3.04%에 넣으면 세후 연 258,400원이고, 성장도 재투자도 없으면 20년 뒤에도 그대로입니다. 배당이 그대로인 채 재투자만 하면(2행) 20년 차 연 427,006원·월 35,584원, 배당이 매년 5%씩 늘되 재투자하지 않으면(3행) 652,964원입니다. 둘을 함께 한 4행은 20년 차 연 1,479,136원·월 123,261원, 평가액 약 23,461,820원입니다.</p>
+        <p>아래 두 행은 같은 산수의 확대일 뿐입니다. 5,000만 원과 1억 원은 각각 5배, 10배의 배당을 냅니다. 배당 스노우볼은 투자금 크기가 아니라 배당률·성장률·재투자 여부가 만드는 구조입니다.</p>
+        <p>이 표가 보여주지 않는 것도 있습니다. 주가는 내릴 수도 있고(평가액 열은 주가를 고정), 5% 성장률은 가정이지 상품의 속성이 아닙니다.</p>
+        <h2 id="mistakes">배당금 계산기에서 자주 하는 실수 여섯 가지</h2>
+        <ul>
+          <li><strong>배당 성장률과 주가 상승률을 헷갈린다.</strong> 주당 배당이 늘면 받는 현금이 늘고, 주가가 오르면 평가액과 재투자로 살 수 있는 주식 수가 달라집니다. 계산기에서 두 칸이 분리되어 있는 이유입니다.</li>
+          <li><strong>오늘의 배당률을 약속처럼 쓴다.</strong> 배당률은 지난 12개월 배당 ÷ 오늘 주가입니다. 주가가 내리면 오르고, 배당이 줄면 내립니다.</li>
+          <li><strong>재투자에는 세금이 없다고 생각한다.</strong> 과세 계좌에서는 세후 배당만 새 주식을 삽니다. DRIP를 켜도 세율 칸이 중요한 이유입니다.</li>
+          <li><strong>'월 배당'을 매달 들어오는 돈으로 읽는다.</strong> 대부분의 미국 배당 ETF·주식은 분기 지급입니다. 월 배당 칸은 그해 배당의 1/12로 비교용 숫자입니다.</li>
+          <li><strong>감액·특별배당·물가를 반영한다고 믿는다.</strong> 계산기는 한 성장률을 매년 그대로 적용합니다. 감액이 나오면 그 시점부터 전체를 다시 계산해야 합니다.</li>
+          <li><strong>스노우볼을 총수익률로 착각한다.</strong> '나중에 더 많이 받나'와 '나중에 더 비싸지나'는 다른 질문입니다. 이 계산기는 배당 소득만 따로 보여줍니다.</li>
+        </ul>
+        <h2 id="next">종목별 계산기와 더 보기</h2>
+        <ul>
+          <li><a href="schd-dividend-calculator">SCHD 배당금 계산기</a> — 이 허브가 불러오는 기본 프리셋 — 배당 성장과 3:1 분할.</li>
+          <li><a href="jepi-dividend-calculator">JEPI 배당금 계산기</a> — 옵션 프리미엄으로 월 8%대를 주는 대안.</li>
+          <li><a href="realty-income-dividend-calculator">리얼티인컴(O) 배당금 계산기</a> — 월배당 리츠 — 배당 성장은 느리지만 꾸준한 현금.</li>
+          <li><a href="qqqi-dividend-calculator">QQQI 배당금 계산기</a> — 나스닥100 커버드콜 — 가장 높은 분배금과 가장 큰 변동성.</li>
+          <li><a href="about">계산 공식과 방법론</a> — 눈금별 계산 모델과 가정을 확인하세요.</li>
+        </ul>
 
         <h2 id="limits">이 계산기가 하지 않는 것</h2>
         <p>환율은 오늘 값 하나로 고정합니다. 원화로 투자한 미국 자산의 원화 수익은 주가와 환율이 함께 만드는데, 이 모델은 달러 기준 성장률만 반영하고 환율 변동은 넣지 않았습니다. 원/달러가 10% 오르면 같은 달러 배당의 원화 값도 10% 올라가고, 반대도 마찬가지입니다. 환율 칸을 바꾸면 매수 주식 수와 원화 주가가 어떻게 달라지는지 바로 확인할 수 있습니다.</p>
@@ -445,6 +505,18 @@
         <details>
           <summary>계산 결과를 그대로 믿어도 되나요?</summary>
           <div class="a"><p>아닙니다. 배당률만 시장에서 가져온 값이고 성장률·세율은 가정입니다. 배당이 줄거나 주가가 빠지면 결과는 달라지고, 금융소득종합과세와 양도소득세는 반영하지 않았습니다. 결과는 '이 가정이면 이 정도'를 보여주는 범위로 읽고, 비관적인 값으로 한 번 더 계산해 보세요.</p></div>
+        </details>
+        <details>
+          <summary>배당 성장률 5%는 현실적인 가정인가요?</summary>
+          <div class="a"><p>상품에 따라 다릅니다. 배당 ETF는 장기간 한 자릿수 후반~두 자릿수 초반의 배당 성장을 보인 적이 있지만, SCHD는 2025년 5.4%, 2026년 0.8%로 최근 둔화했습니다. 하이일드 커버드콜 상품은 거의 늘지 않습니다. 20년 계획에는 3~6%가 무난하고, 10% 이상은 스트레스 테스트로만 쓰세요. 이 계산기의 프리셋은 SCHD 5%, JEPI 1.5%, VOO 5.5%, O 2.5%입니다.</p></div>
+        </details>
+        <details>
+          <summary>배당락일과 지급일은 어떻게 다른가요?</summary>
+          <div class="a"><p>배당락일(ex-dividend date)은 그날부터 주식을 사면 이번 배당을 받지 못하는 날이고, 지급일(payment date)은 실제로 돈이 들어오는 날입니다. 배당락일에는 주가가 배당금만큼 내려 열리므로 주가가 빠진 뒤 배당을 받아도 손해가 아닙니다. 종목마다 날짜가 다르며, 계산기의 지급 주기와 배당락이 잡히는 달을 참고하세요.</p></div>
+        </details>
+        <details>
+          <summary>배당 재투자(DRIP)를 끄면 세금은 줄어드나요?</summary>
+          <div class="a"><p>아닙니다. 세금은 받은 배당에 붙으므로 재투자 여부와 관계없이 같습니다. DRIP를 끄면 세후 배당이 현금으로 쌓일 뿐입니다.</p></div>
         </details>
       </div>
 

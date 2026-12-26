@@ -620,6 +620,7 @@ def ticker_page(t):
         <p>{t['specific']['paras'][0]}</p>
         <p>{t['specific']['paras'][1]}</p>""",
         K.section_example(n),
+        *([K.section_deep(n, t)] if "deep" in t else []),
         K.section_limits(n),
     ]
 
@@ -735,6 +736,27 @@ def hub_faq():
             "계산 결과를 그대로 믿어도 되나요?",
             "아닙니다. 배당률만 시장에서 가져온 값이고 성장률·세율은 가정입니다. 배당이 줄거나 주가가 빠지면 결과는 달라지고, 금융소득종합과세와 양도소득세는 반영하지 않았습니다. 결과는 '이 가정이면 이 정도'를 보여주는 범위로 읽고, 비관적인 값으로 한 번 더 계산해 보세요.",
         ),
+        (
+            "배당 성장률 5%는 현실적인 가정인가요?",
+            (
+                "상품에 따라 다릅니다. 배당 ETF는 장기간 한 자릿수 후반~두 자릿수 초반의 배당 성장을 보인 적이 있지만, "
+                "SCHD는 2025년 5.4%, 2026년 0.8%로 최근 둔화했습니다. 하이일드 커버드콜 상품은 거의 늘지 않습니다. "
+                "20년 계획에는 3~6%가 무난하고, 10% 이상은 스트레스 테스트로만 쓰세요. 이 계산기의 프리셋은 SCHD 5%, "
+                "JEPI 1.5%, VOO 5.5%, O 2.5%입니다."
+            ),
+        ),
+        (
+            "배당락일과 지급일은 어떻게 다른가요?",
+            (
+                "배당락일(ex-dividend date)은 그날부터 주식을 사면 이번 배당을 받지 못하는 날이고, 지급일(payment date)은 "
+                "실제로 돈이 들어오는 날입니다. 배당락일에는 주가가 배당금만큼 내려 열리므로 주가가 빠진 뒤 배당을 받아도 "
+                "손해가 아닙니다. 종목마다 날짜가 다르며, 계산기의 지급 주기와 배당락이 잡히는 달을 참고하세요."
+            ),
+        ),
+        (
+            "배당 재투자(DRIP)를 끄면 세금은 줄어드나요?",
+            "아닙니다. 세금은 받은 배당에 붙으므로 재투자 여부와 관계없이 같습니다. DRIP를 끄면 세후 배당이 현금으로 쌓일 뿐입니다.",
+        ),
     ]
 
 
@@ -794,6 +816,7 @@ def hub_page():
         <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.0% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
         <p>환율은 {K.FX_SOURCE}을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         """,
+        K.deep_section(n, K.HUB_DEEP, K.TICKERS[0]["yield"], K.TAX, K.TICKERS[0]["div_growth"]),
         K.section_limits(n),
     ]
 
@@ -805,7 +828,7 @@ def hub_page():
             f"<tr><td><a href=\"{tt['slug']}\">{tt['ticker']}</a></td><td>{tt['name_ko']}</td><td>{nn['yield']}</td><td>{nn['freq']}</td><td>{nn['monthly10']}</td><td>{nn['monthly100']}</td></tr>"
         )
     table = (
-        '<div class="table-scroll"><table class="data-table">'
+        '<div class="table-scroll" id="compare-table"><table class="data-table">'
         "<thead><tr><th scope=\"col\">티커</th><th scope=\"col\">상품</th><th scope=\"col\">배당률</th><th scope=\"col\">주기</th><th scope=\"col\">1,000만 원 월 세후</th><th scope=\"col\">1억 원 월 세후</th></tr></thead>"
         "<tbody>" + "".join(rows) + "</tbody></table></div>"
     )

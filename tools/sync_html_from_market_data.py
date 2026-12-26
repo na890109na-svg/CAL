@@ -22,6 +22,8 @@
                * $10,000 기준 파생 금액(연·월·분기·세후·보유 주식 수)
                * 메인 허브(/)의 프리셋 실제 배당률·기본값·안내 문구
                * 홈 하단 "Trailing yields checked <날짜>"
+               * tools/deep_guides_en.py — 심층 가이드(시나리오 표·흔한 실수·
+                 추가 FAQ 와 FAQPage JSON-LD·내부 링크)를 시세 파일 기준으로 재생성
              + tools/prerender_en.py (계산 결과 칸·연도별 표 재계산).
   4. JS 기본값 — ko-core.js / ja-core.js 의 FX_DEFAULT·FX_DATE,
              page-snowball.js 의 DEFAULTS·PRESETS 를 시세 파일과 맞춘다.
@@ -513,6 +515,8 @@ def run_pipeline(market: dict, log: list[str]) -> None:
     sync_en_hub(market, log)
     sync_en_known_sentences(market, log)
     sync_en_checked_dates(market, log)
+    print("[4b/5] EN deep guides")
+    run_tool(ROOT / "tools" / "deep_guides_en.py")
     print("[5/5] EN prerender + JS fallbacks")
     run_tool(ROOT / "tools" / "prerender_en.py")
     sync_js_fallbacks(market, log)

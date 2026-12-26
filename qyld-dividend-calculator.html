@@ -110,6 +110,30 @@
             "@type": "Answer",
             "text": "For US taxpayers, QYLD's monthly distributions are generally a mix of ordinary income, short-term capital gains and return of capital, so no single rate fits — the preset uses 22% as a rough middle. Non-US investors should check withholding on option income, which can differ from the rate on ordinary dividends. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top of these rates."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How much QYLD would I need to earn $500 a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 12.42% trailing yield and a 22% tax rate, $500 a month after tax is $6,000 a year after tax — about $7,692 before tax — which takes roughly $61,900 of QYLD at today's price. That assumes the distribution continues at the trailing rate and the share price stays where it is. Because the payout is option premium that changes with volatility, a quiet stretch can pay noticeably less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does return of capital affect my cost basis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Return of capital is not taxed when you receive it; it reduces your cost basis per share instead. If part of QYLD's distribution is ROC, your basis drops by that amount, and once it reaches zero further distributions are taxed as capital gains. When you eventually sell, a lower basis means a larger reported gain — so ROC defers tax rather than erasing it. The fund's year-end tax supplement gives the actual split for each year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does QYLD compare with JEPI, JEPQ or SPYI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All four sell options for income; the differences are the index and the structure. QYLD writes calls on the Nasdaq-100, JEPI on a defensive large-cap portfolio, JEPQ on the Nasdaq-100 with a different structure, and SPYI on the S&P 500 with a tax-managed options overlay. QYLD's 12.42% yield sits below JEPQ's and SPYI's and above JEPI's, and its 0.60% fee is higher than JEPI's 0.35%. Compare total return and the NAV chart, not the yield line — each has a calculator on this site."
+          }
         }
       ]
     }
@@ -434,6 +458,46 @@
         <p>Price growth is where the honest disagreements live. Set it to -3% and you are modelling the fund's NAV decay during a long bull market in which its calls capped every rally. Set it to 3% and you are assuming it keeps a third of the index's upside. Both have happened; neither is guaranteed.</p>
         <p>Finally, check the tax field against how the distributions are actually classified in your account. Ordinary income at 22% and return of capital are taxed very differently, and the split changes year to year. The calculator can only apply one rate — your 1099 will apply several.</p>
 
+<!-- deep-guide:start -->
+        <h2 id="plans">What reinvestment does for QYLD — and what it cannot do</h2>
+        <p>QYLD's table is deliberately different. Its payout has no growth mechanism — the preset assumes 0% a year — so the two levers left are how much you invest and whether you reinvest. The share price is held flat, the yield is the 12.42% trailing figure at $17.08 (Dec 24, 2026), and the tax is 22%.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Year 1 after tax (per year)</th><th scope="col">Year 10 monthly</th><th scope="col">Year 20 monthly</th><th scope="col">After-tax dividends, years 1–20</th><th scope="col">Value at year 20</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$10,000 · 0% growth · cash out</th><td>$969</td><td>$81</td><td>$81</td><td>$19,375</td><td>$29,375</td></tr>
+              <tr><th scope="row">$10,000 · 0% growth · DRIP on</th><td>$1,013</td><td>$201</td><td>$528</td><td>$58,877</td><td>$68,877</td></tr>
+              <tr><th scope="row">$50,000 · 0% growth · cash out</th><td>$4,844</td><td>$404</td><td>$404</td><td>$96,876</td><td>$146,876</td></tr>
+              <tr><th scope="row">$50,000 · 0% growth · DRIP on</th><td>$5,065</td><td>$1,006</td><td>$2,640</td><td>$294,386</td><td>$344,386</td></tr>
+              <tr><th scope="row">$100,000 · 0% growth · cash out</th><td>$9,688</td><td>$807</td><td>$807</td><td>$193,752</td><td>$293,752</td></tr>
+              <tr><th scope="row">$100,000 · 0% growth · DRIP on</th><td>$10,130</td><td>$2,012</td><td>$5,279</td><td>$588,773</td><td>$688,773</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><small>Share price held flat, distribution growth 0%, tax 22% — the same assumptions as the QYLD preset above except the 1% price growth, which is set to zero here so the table shows reinvestment alone. All figures after the 22% tax.</small></p>
+        <p>$10,000 of QYLD pays about $969 a year after tax — $81 a month — and with the cash taken out that is where it stays: the year-20 income is identical to year one (row 1). Reinvesting the same cheques (row 2) lifts year-20 income to $6,335 a year, about $528 a month, on a position of $68,877, because every payment buys more shares at a flat price.</p>
+        <p>That improvement comes entirely from buying more shares, not from the fund growing. It holds only if two things hold: the distribution stays at 12.42% of a flat NAV, and you never spend the income. QYLD's own record makes both uncertain — the trailing year's distribution fell 3.4%, and its NAV has spent most of its life flat to lower. Scale the position fivefold or tenfold and the pattern repeats exactly (rows 3–6): a yield has no memory of the balance.</p>
+
+        <h2 id="mistakes">Six QYLD mistakes that change the answer</h2>
+        <ul>
+          <li><strong>Adding the yield to the price change.</strong> A 12.42% distribution and a falling share price do not add up to a 12.42% return. Total return is price change plus distributions (before tax); a fund can pay 12% and still lose money for you if the NAV shrinks by more.</li>
+          <li><strong>Calling the distribution a dividend.</strong> Most of it is option premium, and a large part is often classified as return of capital for tax purposes — your own money coming back, with your cost basis reduced rather than the payment taxed as income today.</li>
+          <li><strong>Assuming the monthly amount is fixed.</strong> Recent payments ran about $0.16–$0.18 a share and move with implied volatility: more in a turbulent month, less in a calm one.</li>
+          <li><strong>Extrapolating the yield into growth.</strong> The preset uses 0% distribution growth because the fund has no mechanism to raise the payout — the trailing year's distribution fell 3.4%. A 12.42% yield that never grows is a very different object from a 3% yield growing 5%.</li>
+          <li><strong>Buying QYLD for Nasdaq-100 upside.</strong> Selling at-the-money calls against the index caps the rally: the gains above the strike go to the option buyer. In strong bull markets QYLD has lagged a plain Nasdaq-100 holding by a wide margin.</li>
+          <li><strong>Ignoring how your account will classify the payments.</strong> Ordinary income, short-term capital gains and return of capital are taxed differently and the mix changes from year to year — one flat 22% is a planning shortcut, not your 1099.</li>
+        </ul>
+
+        <h2 id="next">Compare and go deeper</h2>
+        <ul>
+          <li><a href="jepq-dividend-calculator">JEPQ dividend calculator</a> — The Nasdaq-100 covered-call fund with the higher distribution.</li>
+          <li><a href="spyi-dividend-calculator">SPYI dividend calculator</a> — S&amp;P 500 option income with a tax-managed structure.</li>
+          <li><a href="jepi-dividend-calculator">JEPI dividend calculator</a> — Option premium on a defensive large-cap portfolio — the lower-beta sibling.</li>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — A lower yield that grows: the opposite trade to QYLD.</li>
+          <li><a href="yield-on-cost">Yield on Cost calculator</a> — Track what QYLD's payments are worth against the price you paid.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Work backwards from a monthly income target to the capital it needs.</li>
+        </ul>
+        <!-- deep-guide:end -->
         <div class="callout">
           <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 24, 2026 that will be different by the time you read them, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
         </div>
@@ -471,6 +535,22 @@
           <summary>How is QYLD taxed?</summary>
           <div class="a"><p>For US taxpayers, QYLD's monthly distributions are generally a mix of ordinary income, short-term capital gains and return of capital, so no single rate fits — the preset uses 22% as a rough middle. Non-US investors should check withholding on option income, which can differ from the rate on ordinary dividends. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top of these rates.</p></div>
         </details>
+        <details>
+          <summary>How much QYLD would I need to earn $500 a month?</summary>
+          <div class="a"><p>At the 12.42% trailing yield and a 22% tax rate, $500 a month after tax is $6,000 a year after tax — about $7,692 before tax — which takes roughly $61,900 of QYLD at today's price. That assumes the distribution continues at the trailing rate and the share price stays where it is. Because the payout is option premium that changes with volatility, a quiet stretch can pay noticeably less.</p></div>
+        </details>
+        <details>
+          <summary>How does return of capital affect my cost basis?</summary>
+          <div class="a"><p>Return of capital is not taxed when you receive it; it reduces your cost basis per share instead. If part of QYLD's distribution is ROC, your basis drops by that amount, and once it reaches zero further distributions are taxed as capital gains. When you eventually sell, a lower basis means a larger reported gain — so ROC defers tax rather than erasing it. The fund's year-end tax supplement gives the actual split for each year.</p></div>
+        </details>
+        <details>
+          <summary>How does QYLD compare with JEPI, JEPQ or SPYI?</summary>
+          <div class="a"><p>All four sell options for income; the differences are the index and the structure. QYLD writes calls on the Nasdaq-100, JEPI on a defensive large-cap portfolio, JEPQ on the Nasdaq-100 with a different structure, and SPYI on the S&amp;P 500 with a tax-managed options overlay. QYLD's 12.42% yield sits below JEPQ's and SPYI's and above JEPI's, and its 0.60% fee is higher than JEPI's 0.35%. Compare total return and the NAV chart, not the yield line — each has a calculator on this site.</p></div>
+        </details>
+      
+      
+      
+      
       </div>
     </section>
 

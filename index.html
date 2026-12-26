@@ -43,7 +43,11 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "description": "Calculate dividend reinvestment growth with monthly contributions, dividend growth, share price growth and dividend taxes. Includes a DRIP vs no-DRIP comparison chart."
     },
     {
@@ -52,32 +56,82 @@
         {
           "@type": "Question",
           "name": "What is a dividend snowball calculator?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It projects how a dividend portfolio grows when the dividends you receive are used to buy more shares. Each reinvested dividend buys shares that pay their own dividends, so income compounds instead of staying flat. This calculator models that loop month by month and shows your portfolio value, total dividends and final monthly income." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It projects how a dividend portfolio grows when the dividends you receive are used to buy more shares. Each reinvested dividend buys shares that pay their own dividends, so income compounds instead of staying flat. This calculator models that loop month by month and shows your portfolio value, total dividends and final monthly income."
+          }
         },
         {
           "@type": "Question",
           "name": "Does the calculator reinvest dividends automatically?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only when DRIP is switched on. With DRIP on, after-tax dividends buy more shares at the current price every month. With DRIP off, dividends collect as cash and are added to your total wealth but never compound, which is exactly what the side-by-side comparison chart measures." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when DRIP is switched on. With DRIP on, after-tax dividends buy more shares at the current price every month. With DRIP off, dividends collect as cash and are added to your total wealth but never compound — which is exactly what the side-by-side comparison chart measures."
+          }
         },
         {
           "@type": "Question",
           "name": "What dividend tax rate should I enter?",
-          "acceptedAnswer": { "@type": "Answer", "text": "For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, which is commonly 15% under a treaty and 30% without one." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For US taxpayers, qualified dividends from US companies and US-listed ETFs are usually taxed at 0%, 15% or 20% depending on taxable income; 15% is a reasonable middle assumption. High-income US taxpayers (modified AGI above $200,000 single or $250,000 joint) may also owe the 3.8% Net Investment Income Tax (NIIT) on top. Interest-like distributions from funds such as JEPI are often taxed as ordinary income, so a higher rate may fit better. Non-US investors should use their local rate plus any US withholding tax, commonly 15% under a treaty and 30% without one."
+          }
         },
         {
           "@type": "Question",
           "name": "Why does the dividend per share grow over time?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income is calculated from shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The annual dividend growth rate raises the dividend per share each year, while the share price grows at the separate price growth rate you choose. Because income equals shares held times dividend per share, your yield on the original cost rises as the dividend grows — the effect long-term income investors call yield on cost."
+          }
         },
         {
           "@type": "Question",
           "name": "Can I use this for SCHD, VOO, JEPI, O or a single stock?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The four preset buttons load each fund's latest trailing 12-month yield and pair it with long-run growth assumptions for SCHD, JEPI, VOO and Realty Income (O), but you can type any yield, dividend growth and price growth you like. For a single stock, use its current dividend yield and your own expectation for dividend growth and price appreciation." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The four preset buttons load each fund's latest trailing 12-month yield and pair it with long-run growth assumptions for SCHD, JEPI, VOO and Realty Income (O), but you can type any yield, dividend growth and price growth you like. For a single stock, use its current dividend yield and your own expectation for dividend growth and price appreciation."
+          }
         },
         {
           "@type": "Question",
           "name": "Does share price growth change my dividend income?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not directly. Dividends are paid per share, so a rising share price does not raise the cash you receive. Price growth matters in two indirect ways: new contributions and reinvested dividends buy fewer shares at higher prices, and it decides what your portfolio is worth when you sell or measure it." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly. Dividends are paid per share, so a rising share price does not raise the cash you receive. Price growth matters in two indirect ways: new contributions and reinvested dividends buy fewer shares at higher prices, and it decides what your portfolio is worth when you sell or measure it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this financial advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WebCalcHub is an educational calculator. It does not know your income, your tax situation, your time horizon or your risk tolerance, and projections are not predictions. Talk to a licensed professional before acting on a plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do I need to invest to earn $100 a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a 3.04% yield and a 15% tax rate, $100 a month after tax is $1,200 a year after tax, which needs about $1,412 a year before tax — roughly $46,400 at today's yield. A higher-yield fund needs less capital, but the yield is not guaranteed and the price moves. The Monthly Dividend Goal calculator works the same sum backwards from any target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a dividend snowball calculator the same as a compound interest calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not quite. Compound interest grows one balance at a fixed rate. The snowball grows the number of shares you own as well as the dividend per share, and it keeps the two rates separate: the payout grows at the dividend-growth rate, the share price grows at the price-growth rate, and reinvestment buys shares at that price. Setting both growth rates to zero leaves a plain compound-interest calculation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What dividend growth rate is realistic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the fund. Broad dividend ETFs have raised payouts at a high single-digit pace over long stretches, but they can stall — SCHD's payout grew 5.4% in 2025 and 0.8% in 2026 against a ten-year average of about 10.6%. High-yield covered-call funds grow slowly or not at all. A rate above 10% for twenty years is a stress test, not a base case; 3% to 6% is a defensible planning range for most dividend ETFs."
+          }
         }
       ]
     }
@@ -374,6 +428,48 @@
         <h2>How to use the answer</h2>
         <p>Treat the projection as a range, not a number. Run the same plan with a 4% price growth and with an 8% price growth; run it at 15% tax and at 0%; switch DRIP off to see how much of the outcome depends on reinvesting. If the plan only works under your most optimistic assumptions, the plan is too thin. If it still produces meaningful income under the pessimistic ones, you have something worth keeping.</p>
         <p>And keep the two questions separate. "Will this portfolio be worth more later?" is a total-return question. "Will this portfolio pay me more later?" is an income question. The dividend snowball answers the second one, which is why the final-year monthly income matters more here than the headline portfolio value.</p>
+
+<!-- deep-guide:start -->
+        <h2 id="plans">What one decision at a time is worth: the snowball in six plans</h2>
+        <p>The calculator above moves every input at once. To see what each assumption contributes, this table holds the share price flat and changes one thing at a time — dividend growth, reinvestment (DRIP) and the size of the starting position — using the SCHD preset the page opens on: a 3.04% trailing yield (Dec 24, 2026 close) and a 15% dividend tax.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Year 1 after tax (per year)</th><th scope="col">Year 10 monthly</th><th scope="col">Year 20 monthly</th><th scope="col">After-tax dividends, years 1–20</th><th scope="col">Value at year 20</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$10,000 · 0% growth · cash out</th><td>$258</td><td>$22</td><td>$22</td><td>$5,168</td><td>$15,168</td></tr>
+              <tr><th scope="row">$10,000 · 0% growth · DRIP on</th><td>$261</td><td>$27</td><td>$36</td><td>$6,757</td><td>$16,757</td></tr>
+              <tr><th scope="row">$10,000 · 5% growth · cash out</th><td>$258</td><td>$33</td><td>$54</td><td>$8,544</td><td>$18,544</td></tr>
+              <tr><th scope="row">$10,000 · 5% growth · DRIP on</th><td>$261</td><td>$45</td><td>$123</td><td>$13,462</td><td>$23,462</td></tr>
+              <tr><th scope="row">$50,000 · 5% growth · DRIP on</th><td>$1,307</td><td>$226</td><td>$616</td><td>$67,309</td><td>$117,309</td></tr>
+              <tr><th scope="row">$100,000 · 5% growth · DRIP on</th><td>$2,615</td><td>$452</td><td>$1,233</td><td>$134,618</td><td>$234,618</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><small>Share price held flat at today's level so the comparison isolates dividend growth and reinvestment; the calculator above adds its own price-growth input. All figures are after the 15% tax. “Year 1” is the full first year's after-tax dividends; the year 10 and year 20 columns are one twelfth of that year's after-tax dividends.</small></p>
+        <p>Read row 4 against row 1. $10,000 invested at 3.04% gives $258 a year after tax, and with no growth and no reinvestment that is still $258 in year 20. Reinvesting a flat payout (row 2) lifts year-20 income to $427 a year, about $36 a month. Growing the payout at 5% without reinvesting (row 3) gets to $653 a year. Doing both (row 4) produces $1,479 a year by year 20 — $123 a month — and a position worth about $23,462.</p>
+        <p>The bottom two rows are the same arithmetic scaled up: $50,000 and $100,000 give exactly five and ten times the income. A snowball does not depend on the balance; it depends on the yield, the growth rate and whether the dividends are put back to work. Change any of those fields in the calculator and the same shape reappears with different numbers.</p>
+        <p>Two things this table does not show: the share price can fall as well as rise (the value column treats it as flat), and the 5% growth rate is an assumption, not a property of the fund. The “What the presets mean” section above explains where that number comes from.</p>
+
+        <h2 id="mistakes">Six dividend snowball mistakes that change the answer</h2>
+        <ul>
+          <li><strong>Confusing dividend growth with share price growth.</strong> A rising payout raises the cash you receive; a rising price changes what the position is worth and what your reinvested dividends can buy. The two inputs are separate on purpose, and the projection uses each in a different place.</li>
+          <li><strong>Using today's yield as if it were a promise.</strong> A yield is last year's payout divided by today's price. It rises when the price falls and falls when the price rises, and a fund's board can hold or cut the payout at any time.</li>
+          <li><strong>Forgetting that DRIP spends after-tax money.</strong> Reinvested dividends are still taxed in a taxable account. Only the after-tax amount buys new shares, which is why the tax field matters even when DRIP is on.</li>
+          <li><strong>Reading “monthly income” as money that arrives monthly.</strong> Most US dividend ETFs and stocks pay quarterly. The monthly figure is one twelfth of the year's dividends — useful for comparing, not a payment schedule.</li>
+          <li><strong>Assuming the projection includes cuts, specials or inflation.</strong> It does not: one growth rate is applied every year. A cut resets the whole line, and $1,000 in twenty years buys less than $1,000 today.</li>
+          <li><strong>Treating the snowball as total return.</strong> The income line answers “will this pay me more later?”, a different question from “will this be worth more later?”. Share price growth and dividends together make the total return; this calculator keeps them apart.</li>
+        </ul>
+
+        <h2 id="next">Compare the four presets and the guides</h2>
+        <ul>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — The page whose preset this hub loads — yield, payout growth and the 3-for-1 split explained.</li>
+          <li><a href="jepi-dividend-calculator">JEPI dividend calculator</a> — The high-yield, monthly alternative: option premium instead of dividend growth.</li>
+          <li><a href="voo-dividend-calculator">VOO dividend calculator</a> — The whole S&amp;P 500 at market weight — a low yield with most of the return in price.</li>
+          <li><a href="realty-income-dividend-calculator">Realty Income (O) dividend calculator</a> — A monthly-paying REIT and what a 5% yield taxed as ordinary income actually leaves.</li>
+          <li><a href="yield-on-cost">Yield on Cost calculator</a> — The other half of the story: what your dividends are worth against the price you paid.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Work backwards from the income you want to the capital it takes.</li>
+        </ul>
+        <!-- deep-guide:end -->
       </div>
     </section>
 
@@ -412,6 +508,22 @@
           <summary>Is this financial advice?</summary>
           <div class="a"><p>No. WebCalcHub is an educational calculator. It does not know your income, your tax situation, your time horizon or your risk tolerance, and projections are not predictions. Talk to a licensed professional before acting on a plan.</p></div>
         </details>
+        <details>
+          <summary>How much do I need to invest to earn $100 a month in dividends?</summary>
+          <div class="a"><p>At a 3.04% yield and a 15% tax rate, $100 a month after tax is $1,200 a year after tax, which needs about $1,412 a year before tax — roughly $46,400 at today's yield. A higher-yield fund needs less capital, but the yield is not guaranteed and the price moves. The Monthly Dividend Goal calculator works the same sum backwards from any target.</p></div>
+        </details>
+        <details>
+          <summary>Is a dividend snowball calculator the same as a compound interest calculator?</summary>
+          <div class="a"><p>Not quite. Compound interest grows one balance at a fixed rate. The snowball grows the number of shares you own as well as the dividend per share, and it keeps the two rates separate: the payout grows at the dividend-growth rate, the share price grows at the price-growth rate, and reinvestment buys shares at that price. Setting both growth rates to zero leaves a plain compound-interest calculation.</p></div>
+        </details>
+        <details>
+          <summary>What dividend growth rate is realistic?</summary>
+          <div class="a"><p>It depends on the fund. Broad dividend ETFs have raised payouts at a high single-digit pace over long stretches, but they can stall — SCHD's payout grew 5.4% in 2025 and 0.8% in 2026 against a ten-year average of about 10.6%. High-yield covered-call funds grow slowly or not at all. A rate above 10% for twenty years is a stress test, not a base case; 3% to 6% is a defensible planning range for most dividend ETFs.</p></div>
+        </details>
+      
+      
+      
+      
       </div>
     </section>
 

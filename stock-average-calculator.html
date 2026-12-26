@@ -30,14 +30,28 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "description": "Calculate the new average share price after averaging down, the total capital invested, the percentage rise needed to break even and the shares required to reach a target average."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "WebCalcHub", "item": "https://webcalchub.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Stock Average Down", "item": "https://webcalchub.com/stock-average-calculator" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "WebCalcHub",
+          "item": "https://webcalchub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Stock Average Down",
+          "item": "https://webcalchub.com/stock-average-calculator"
+        }
       ]
     },
     {
@@ -46,32 +60,74 @@
         {
           "@type": "Question",
           "name": "How is the average share price calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the shares in each buy by the price you paid, add those amounts to get the total cost, then divide by the total number of shares. Buying 100 shares at $100 and 100 shares at $50 costs $15,000 for 200 shares, so the average is $75 — not the $75 that a simple average of the two prices would also give here, but very different once the share counts differ." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the shares in each buy by the price you paid, add those amounts to get the total cost, then divide by the total number of shares. Buying 100 shares at $100 and 100 shares at $50 costs $15,000 for 200 shares, so the average is $75. Share counts matter: 100 shares at $100 plus 10 shares at $50 gives an average of $95.45."
+          }
         },
         {
           "@type": "Question",
           "name": "What does the break-even rise percentage mean?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It is the percentage the share price has to gain from its current level to reach your average cost, which is the price at which the position shows neither profit nor loss before fees and taxes. If your average is $75 and the stock trades at $50, it needs to rise 50% to break even." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the percentage the share price has to gain from its current level to reach your average cost — the price at which the position shows neither profit nor loss before fees and taxes. If your average is $75 and the stock trades at $50, it needs to rise 50% to break even."
+          }
         },
         {
           "@type": "Question",
           "name": "Is averaging down a good idea?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It lowers the price needed to break even, but only by adding more money to a position that has already fallen. If the business is intact and the fall is sentiment, averaging down can be rational. If the thesis broke — lost contracts, dividend cuts, accounting trouble — averaging down usually converts a small loss into a large one. The calculator shows the arithmetic, not the judgement." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lowers the price needed to break even, but only by adding more money to a position that has already fallen. If the business is intact and the fall is sentiment, averaging down can be rational. If the thesis broke — lost contracts, dividend cuts, accounting trouble — averaging down usually converts a small loss into a large one. The calculator shows the arithmetic, not the judgement."
+          }
         },
         {
           "@type": "Question",
           "name": "How many shares do I need to reach a target average price?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use shares needed = current shares × (current average − target average) ÷ (target average − current price). With 100 shares at an average of $100, a $50 share price and a target average of $80, that is 100 × 20 ÷ 30, or about 67 shares." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use shares needed = current shares × (current average − target average) ÷ (target average − current price). With 100 shares at an average of $100, a $50 share price and a target average of $80, that is 100 × 20 ÷ 30, or about 67 shares."
+          }
         },
         {
           "@type": "Question",
           "name": "Do commissions and taxes change the average?",
-          "acceptedAnswer": { "@type": "Answer", "text": "They do. Broker commissions and currency conversion fees are real cost, so adding them to the total cost raises the true average. Taxes matter when you close the position, not when you average, which is why the calculator works on cost basis before tax." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They do. Broker commissions and currency conversion fees are real cost, so adding them to the total cost raises the true average. Taxes matter when you close the position, not when you average, which is why the calculator works on cost basis before tax."
+          }
         },
         {
           "@type": "Question",
           "name": "Does averaging down affect my dividend income?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It raises the yield on your cost because you paid less per share for the same dividend per share. Buy more at a lower price and your yield on cost rises even though the company's yield on the current price is unchanged. Our yield on cost calculator shows the difference." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It raises the yield on your cost because you paid less per share for the same dividend per share. Buy more at a lower price and your yield on cost rises even though the company's yield on the current price is unchanged. Our yield on cost calculator shows the difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the break-even price after averaging down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The break-even price is your new average cost. After buying 50 shares at $78 alongside 100 shares at $100, the average is $13,900 ÷ 150 = $92.67, so $92.67 is the price at which the position is even — 18.8% above the $78 you just paid, against the 28.2% rise the original $100 average needed. The “break-even rise” the calculator shows is (new average ÷ current price − 1) × 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is averaging down the same as dollar-cost averaging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Dollar-cost averaging buys a fixed amount on a schedule regardless of price; averaging down is a discretionary buy after a fall. Mechanically both lower your average when prices are lower, but averaging down concentrates the extra money in one stock — which is the risk the calculator cannot measure for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do dividends change my break-even?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The price break-even ignores dividends. A dividend lowers the total-return break-even: if a $78 stock pays $5 a year, after a year your effective cost is $73 before tax. That is why dividend investors watch both the average price and the yield on cost — and why a falling price can be an opportunity rather than a loss."
+          }
         }
       ]
     }
@@ -275,6 +331,55 @@
         <h2>Why dividend investors care about the average</h2>
         <p>Your average cost sets your yield on cost. Buy the same dividend at a lower price and every dollar of income is a larger percentage of what you paid, which is why long-term dividend holders watch the average so closely. Averaging down from $100 to $92.67 with a $5 annual dividend lifts yield on cost from 5.0% to 5.4% without the company changing anything.</p>
         <p>That number is satisfying, but it is not the goal. The goal is total return, and the money you add at $78 could have bought something else. Compare the expected return of the extra buy against your next-best idea before you press it — the calculator cannot do that comparison for you, but it makes the cost of the decision visible.</p>
+
+<!-- deep-guide:start -->
+        <h2 id="plans">What one more buy does at $90, $80, $70 and $60</h2>
+        <p>The calculator above starts from 100 shares bought at $100. This table keeps that position and adds 50 shares at four falling prices, so you can see what averaging down buys and what it costs before you type your own numbers.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">If the price is</th><th scope="col">You add</th><th scope="col">New share count</th><th scope="col">New average</th><th scope="col">Break-even rise from that price</th><th scope="col">Money added</th><th scope="col">Position cost</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$90</th><td>50</td><td>150</td><td>$96.67</td><td>7.4%</td><td>$4,500</td><td>$14,500</td></tr>
+              <tr><th scope="row">$80</th><td>50</td><td>150</td><td>$93.33</td><td>16.7%</td><td>$4,000</td><td>$14,000</td></tr>
+              <tr><th scope="row">$70</th><td>50</td><td>150</td><td>$90.00</td><td>28.6%</td><td>$3,500</td><td>$13,500</td></tr>
+              <tr><th scope="row">$60</th><td>50</td><td>150</td><td>$86.67</td><td>44.4%</td><td>$3,000</td><td>$13,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Each extra buy cuts the break-even rise — from 28.2% at the original $100 average to 7.4% if you add at $90 — but it also adds money. At $60 the same 50 shares cost $3,000 and only cut the required recovery to 44.4%, because you are averaging into a bigger position in a deeper loss. That is the trade: a lower break-even for a larger exposure.</p>
+        <p>The reverse question — “how much would it take to get my average back to $X?” — has a single answer at a given price. With 100 shares at $100 and the stock at $78, pulling the average down to $90 takes 83 more shares; reaching $80 takes 1,000 shares and $78,000. The closer the target is to the current price, the more shares the formula demands — which is why the calculator's reverse solve returns nothing when the target is below the current price.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Target average</th><th scope="col">Shares to buy at $78</th><th scope="col">New share count</th><th scope="col">Money added</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$95.00</th><td>29.4</td><td>129.4</td><td>$2,294</td></tr>
+              <tr><th scope="row">$90.00</th><td>83.3</td><td>183.3</td><td>$6,500</td></tr>
+              <tr><th scope="row">$85.00</th><td>214.3</td><td>314.3</td><td>$16,714</td></tr>
+              <tr><th scope="row">$80.00</th><td>1,000.0</td><td>1,100.0</td><td>$78,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>And remember what a loss needs to recover: a 10% fall needs an 11.1% rise to get back to even, a 20% fall needs 25.0%, a 30% fall 42.9% and a 50% fall 100%. The percentage you lose is never the percentage you need.</p>
+
+        <h2 id="mistakes">Six averaging down mistakes</h2>
+        <ul>
+          <li><strong>“I only need to make back the percentage I lost.”</strong> A 20% fall needs a 25% rise to break even; a 50% fall needs 100%. Percentages are measured from a shrinking base, so losses and recoveries are not symmetrical.</li>
+          <li><strong>Thinking averaging down lowers your loss.</strong> It lowers your average price and your break-even. It does not bring back money already lost, and it enlarges the position, so a further fall costs more in dollars than before.</li>
+          <li><strong>Confusing “same number of shares” with “same dollar amount”.</strong> Buying 50 shares at $78 adds $3,900; buying $3,900 of shares buys 50. It is the same trade here, but at $60 or $40 the dollars buy far more shares, which is why the average drops faster the lower you go — and why the cost rises.</li>
+          <li><strong>Averaging down until it comes back.</strong> If the fall reflects something structural — a dividend cut, lost contracts, a balance sheet that no longer works — averaging down turns a small mistake into a large one. The arithmetic is neutral; the outcome depends on why the stock fell.</li>
+          <li><strong>Forgetting the wash-sale rule when you also sell.</strong> In the US, a loss is disallowed if you buy identical shares within 30 days before or after selling at a loss. Buying more with new money is fine; selling for a loss and rebuying straight away is not.</li>
+          <li><strong>Ignoring dividends in the break-even.</strong> The calculator's break-even is a price-only number. A stock paying $5 a year recovers its cost sooner in total-return terms — each dividend lowers your effective cost — so compare the price break-even with the yield on cost you can check on the Yield on Cost page.</li>
+        </ul>
+
+        <h2 id="next">Where to go next</h2>
+        <ul>
+          <li><a href="./">Dividend Snowball &amp; SCHD calculator</a> — Project income with dividend growth, price growth and DRIP.</li>
+          <li><a href="yield-on-cost">Yield on Cost calculator</a> — See what a lower average price does to the yield on cost of your dividends.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Turn a monthly income target into a capital target and a timeline.</li>
+          <li><a href="ko-dividend-calculator">Coca-Cola (KO) dividend calculator</a> — A dividend grower older than any streak on the market.</li>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — A 3.04% trailing yield and what averaging in does to it.</li>
+        </ul>
+        <!-- deep-guide:end -->
       </div>
     </section>
 
@@ -308,6 +413,22 @@
           <summary>Does averaging down affect my dividend income?</summary>
           <div class="a"><p>It raises the yield on your cost because you paid less per share for the same dividend per share. Buy more at a lower price and your yield on cost rises even though the company's yield on the current price is unchanged. Our yield on cost calculator shows the difference.</p></div>
         </details>
+        <details>
+          <summary>What is the break-even price after averaging down?</summary>
+          <div class="a"><p>The break-even price is your new average cost. After buying 50 shares at $78 alongside 100 shares at $100, the average is $13,900 ÷ 150 = $92.67, so $92.67 is the price at which the position is even — 18.8% above the $78 you just paid, against the 28.2% rise the original $100 average needed. The “break-even rise” the calculator shows is (new average ÷ current price − 1) × 100.</p></div>
+        </details>
+        <details>
+          <summary>Is averaging down the same as dollar-cost averaging?</summary>
+          <div class="a"><p>No. Dollar-cost averaging buys a fixed amount on a schedule regardless of price; averaging down is a discretionary buy after a fall. Mechanically both lower your average when prices are lower, but averaging down concentrates the extra money in one stock — which is the risk the calculator cannot measure for you.</p></div>
+        </details>
+        <details>
+          <summary>How do dividends change my break-even?</summary>
+          <div class="a"><p>The price break-even ignores dividends. A dividend lowers the total-return break-even: if a $78 stock pays $5 a year, after a year your effective cost is $73 before tax. That is why dividend investors watch both the average price and the yield on cost — and why a falling price can be an opportunity rather than a loss.</p></div>
+        </details>
+      
+      
+      
+      
       </div>
     </section>
 

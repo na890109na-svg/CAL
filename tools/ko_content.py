@@ -19,6 +19,8 @@ import json
 import re
 from pathlib import Path
 
+import prerender as P
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets" / "data" / "market-data.json"
 
@@ -33,6 +35,7 @@ INITIAL = 10_000_000
 MONTHLY = 300_000
 YEARS = 20
 FIN_LIMIT = 20_000_000   # 금융소득종합과세 기준
+YIELDS = {}              # market-data.json 의 종목별 최근 12개월 배당률(%). _apply_market 이 채운다.
 
 # 국내 상장 미국 배당 ETF 세금 — 본문(K.section_tax)에 1회만 온전히 쓰고,
 # 계좌 비교·입력 힌트·FAQ 에서는 이 짧은 한 문장만 반복한다.
@@ -135,6 +138,16 @@ def fill_numbers(t):
         # 금융소득종합과세 2,000만 원 선까지 필요한 원화 자본
         "limit_cap": won_ko(FIN_LIMIT / yr),
         "expense": t.get("expense", ""),
+        # 다른 종목 배당률(교차 비교 문구용) · 세후 월 50만 원 목표 자본
+        "y_schd": f"{YIELDS.get('SCHD', 0):.2f}%",
+        "y_jepi": f"{YIELDS.get('JEPI', 0):.2f}%",
+        "y_voo": f"{YIELDS.get('VOO', 0):.2f}%",
+        "y_dgro": f"{YIELDS.get('DGRO', 0):.2f}%",
+        "y_o": f"{YIELDS.get('O', 0):.2f}%",
+        "y_qqqi": f"{YIELDS.get('QQQI', 0):.2f}%",
+        "gross500_kr": won(500 * 12 / (1 - TAX / 100)),
+        "need500_kr": won_ko(500 * 12 / (1 - TAX / 100) / (yr if yr else 1)),
+        "y_after_10pct": f"{t['yield'] / 1.1:.2f}%",
     }
     return n
 
@@ -222,6 +235,158 @@ def section_limits(n):
 """
 
 
+# ---------------------------------------------------------------------------
+# 심층 가이드 — 시나리오 비교 표 · 흔한 실수 · 내부 링크
+# ---------------------------------------------------------------------------
+
+SCENARIO_NOTE_KO = (
+    "주가 상승은 0%로 두고 배당 성장과 재투자만 비교한 표입니다. 세율은 {tax} 기준, 모든 금액은 세후입니다. "
+    "'1년 차'는 첫해 1년치 세후 배당이고, 10년 차·20년 차는 그해 세후 배당의 1/12입니다. "
+    "위 계산기의 기본값(매월 {monthly_contrib_ko} 추가 투자·주가 상승 {price_growth})과는 가정이 다릅니다."
+)
+
+
+def _invest_label(v):
+    if v >= 100_000_000:
+        return f"{v // 100_000_000}억 원"
+    return f"{v // 10_000:,}만 원"
+
+
+def scenario_table_ko(y, tax, growth):
+    """투자금·배당 성장률·DRIP 유무에 따른 세후 수령액 비교 표 (주가 고정).
+
+    계산 모델은 prerender.simulate_snowball — 페이지의 divicalc-core.js 와 같은 모델이다.
+    """
+    g = float(growth)
+    specs = [
+        (10_000_000, 0.0, False),
+        (10_000_000, 0.0, True),
+        (10_000_000, g, False),
+        (10_000_000, g, True),
+        (50_000_000, g, True),
+        (100_000_000, g, True),
+    ]
+    trs, vals = [], {}
+    for i, (init, gg, drip) in enumerate(specs, start=1):
+        r = P.simulate_snowball(dict(
+            initial=float(init), monthly=0.0, yieldPct=float(y), divGrowthPct=gg,
+            priceGrowthPct=0.0, taxPct=float(tax), drip=drip, years=20,
+        ))
+        rows = r["rows"]
+        f = {
+            "y1": P.fmt_krw(rows[0]["dividendsNet"]),
+            "y1m": P.fmt_krw(rows[0]["monthlyDividendNet"]),
+            "y10m": P.fmt_krw(rows[9]["monthlyDividendNet"]),
+            "y20m": P.fmt_krw(rows[-1]["monthlyDividendNet"]),
+            "y20": P.fmt_krw(rows[-1]["dividendsNet"]),
+            "cum": P.fmt_krw(r["totalDividendsNet"]),
+            "val": P.fmt_krw(r["finalValue"]),
+        }
+        for k, v in f.items():
+            vals[f"r{i}_{k}"] = v
+        label = f"{_invest_label(init)} · 성장 {gg:g}% · {'재투자' if drip else '재투자 안 함'}"
+        trs.append(
+            "<tr>"
+            f'<th scope="row">{label}</th>'
+            f"<td>{f['y1']}</td><td>{f['y10m']}</td><td>{f['y20m']}</td>"
+            f"<td>{f['cum']}</td><td>{f['val']}</td>"
+            "</tr>"
+        )
+    head = (
+        '<th scope="col">계획</th><th scope="col">1년 차 세후 배당 (연)</th>'
+        '<th scope="col">10년 차 월 배당</th><th scope="col">20년 차 월 배당</th>'
+        '<th scope="col">20년 누적 세후 배당</th><th scope="col">20년 후 평가액</th>'
+    )
+    html = (
+        '<div class="table-scroll">\n'
+        '          <table class="data-table">\n'
+        f"            <thead><tr>{head}</tr></thead>\n"
+        "            <tbody>\n              " + "\n              ".join(trs) + "\n            </tbody>\n"
+        "          </table>\n"
+        "        </div>"
+    )
+    return html, vals
+
+
+def deep_section(n, d, y, tax, growth):
+    """시나리오 표 + 흔한 실수 + 내부 링크 블록."""
+    table, vals = scenario_table_ko(y, tax, growth)
+    fmt = {**n, **vals}
+    out = [
+        f'<h2 id="plans">{d["scenario_heading"].format(**fmt)}</h2>',
+        f'<p>{d["scenario_intro"].format(**fmt)}</p>',
+        table,
+        f'<p><small>{d.get("scenario_note", SCENARIO_NOTE_KO).format(**fmt)}</small></p>',
+    ]
+    for p in d["scenario_outro"]:
+        out.append(f"<p>{p.format(**fmt)}</p>")
+    items = "\n".join(
+        f"          <li><strong>{ti.format(**fmt)}</strong> {bo.format(**fmt)}</li>"
+        for ti, bo in d["mistakes"]
+    )
+    out.append(f'<h2 id="mistakes">{d["mistakes_heading"].format(**fmt)}</h2>')
+    out.append("<ul>\n" + items + "\n        </ul>")
+    links = "\n".join(
+        f'          <li><a href="{h}">{la.format(**fmt)}</a> — {bl.format(**fmt)}</li>'
+        for h, la, bl in d["links"]
+    )
+    out.append(f'<h2 id="next">{d["links_heading"].format(**fmt)}</h2>')
+    out.append("<ul>\n" + links + "\n        </ul>")
+    return "\n        ".join(out)
+
+
+def section_deep(n, t):
+    if "deep" not in t:
+        return ""
+    return deep_section(n, t["deep"], t["yield"], TAX, t["div_growth"])
+
+
+# 허브(/ko/)의 심층 가이드 블록 — SCHD 기본값 기준의 비교 표·실수·링크
+HUB_DEEP = {
+    "scenario_heading": "같은 배당률 {yield}, 여섯 가지 계획으로 비교",
+    "scenario_intro": (
+        "위 계산기는 여러 입력을 한꺼번에 바꿉니다. 어떤 가정이 얼마를 만드는지 보려면 하나씩 바꿔 보는 게 "
+        "빠릅니다. 이 표는 주가를 오늘 수준에 고정하고 배당 성장률, 재투자(DRIP), 투자금만 바꿔 가며 SCHD "
+        "기본값(배당률 {yield}, 세율 {tax})으로 계산한 것입니다."
+    ),
+    "scenario_outro": [
+        "4행과 1행을 비교해 보세요. {initial_ko}을 지금 배당률 {yield}에 넣으면 세후 연 {r1_y1}이고, 성장도 "
+        "재투자도 없으면 20년 뒤에도 그대로입니다. 배당이 그대로인 채 재투자만 하면(2행) 20년 차 연 "
+        "{r2_y20}·월 {r2_y20m}, 배당이 매년 {div_growth}씩 늘되 재투자하지 않으면(3행) {r3_y20}입니다. 둘을 "
+        "함께 한 4행은 20년 차 연 {r4_y20}·월 {r4_y20m}, 평가액 약 {r4_val}입니다.",
+        "아래 두 행은 같은 산수의 확대일 뿐입니다. 5,000만 원과 1억 원은 각각 5배, 10배의 배당을 냅니다. "
+        "배당 스노우볼은 투자금 크기가 아니라 배당률·성장률·재투자 여부가 만드는 구조입니다.",
+        "이 표가 보여주지 않는 것도 있습니다. 주가는 내릴 수도 있고(평가액 열은 주가를 고정), {div_growth} "
+        "성장률은 가정이지 상품의 속성이 아닙니다.",
+    ],
+    "mistakes_heading": "배당금 계산기에서 자주 하는 실수 여섯 가지",
+    "mistakes": [
+        ("배당 성장률과 주가 상승률을 헷갈린다.",
+         "주당 배당이 늘면 받는 현금이 늘고, 주가가 오르면 평가액과 재투자로 살 수 있는 주식 수가 달라집니다. "
+         "계산기에서 두 칸이 분리되어 있는 이유입니다."),
+        ("오늘의 배당률을 약속처럼 쓴다.",
+         "배당률은 지난 12개월 배당 ÷ 오늘 주가입니다. 주가가 내리면 오르고, 배당이 줄면 내립니다."),
+        ("재투자에는 세금이 없다고 생각한다.",
+         "과세 계좌에서는 세후 배당만 새 주식을 삽니다. DRIP를 켜도 세율 칸이 중요한 이유입니다."),
+        ("'월 배당'을 매달 들어오는 돈으로 읽는다.",
+         "대부분의 미국 배당 ETF·주식은 분기 지급입니다. 월 배당 칸은 그해 배당의 1/12로 비교용 숫자입니다."),
+        ("감액·특별배당·물가를 반영한다고 믿는다.",
+         "계산기는 한 성장률을 매년 그대로 적용합니다. 감액이 나오면 그 시점부터 전체를 다시 계산해야 합니다."),
+        ("스노우볼을 총수익률로 착각한다.",
+         "'나중에 더 많이 받나'와 '나중에 더 비싸지나'는 다른 질문입니다. 이 계산기는 배당 소득만 따로 "
+         "보여줍니다."),
+    ],
+    "faq": [],
+    "links_heading": "종목별 계산기와 더 보기",
+    "links": [
+        ("schd-dividend-calculator", "SCHD 배당금 계산기", "이 허브가 불러오는 기본 프리셋 — 배당 성장과 3:1 분할."),
+        ("jepi-dividend-calculator", "JEPI 배당금 계산기", "옵션 프리미엄으로 월 8%대를 주는 대안."),
+        ("realty-income-dividend-calculator", "리얼티인컴(O) 배당금 계산기", "월배당 리츠 — 배당 성장은 느리지만 꾸준한 현금."),
+        ("qqqi-dividend-calculator", "QQQI 배당금 계산기", "나스닥100 커버드콜 — 가장 높은 분배금과 가장 큰 변동성."),
+        ("about", "계산 공식과 방법론", "눈금별 계산 모델과 가정을 확인하세요."),
+    ],
+}
+
 def section_faq(n, t):
     items = [
         (
@@ -246,6 +411,8 @@ def section_faq(n, t):
         ),
         t["faq_extra"],
     ]
+    for q, a in t.get("deep", {}).get("faq", []):
+        items.append((q.format(**n), a.format(**n)))
     lis = "\n".join(
         f"""        <details{' open' if i == 0 else ''}>
           <summary>{q}</summary>
@@ -310,6 +477,70 @@ TICKERS = [
             "분할을 조정하면 2024년 주당 $0.9944에서 2025년 $1.0476으로 5.4% 늘었고, 2026년은 $1.0559로 0.8% 늘었습니다. 2025년에 평년보다 큰 인상이 있었던 만큼 2026년 증가폭은 작았습니다. 기간을 늘리면 연간 배당금은 2020년 $0.676에서 2025년 $1.048로 5년 연 9.2%, 2015년 $0.382에서 2025년 $1.048로 10년 연 10.6% 늘었습니다(찰스 슈왑 분배금 공시와 StockAnalysis.com 배당 내역, Digrin 집계). 계산기의 5%는 최근 2년 범위의 위쪽에 가깝지만 5년·10년 CAGR보다는 낮게 잡은 보수적인 값입니다. 3~7% 범위면 어느 값이든 20년 계획의 근거로 쓸 만합니다.",
         ),
         "meta_note": "SCHD는 2024년 10월 3:1 분할을 했습니다. 배당 이력을 볼 때는 분할 조정 여부를 꼭 확인하세요.",
+        "deep": {
+            "scenario_heading": "같은 SCHD 배당률 {yield}, 여섯 가지 계획으로 비교",
+            "scenario_intro": (
+                "위 계산기는 여러 입력을 동시에 바꿉니다. 이 표는 SCHD 주가를 오늘 수준에 고정하고 "
+                "투자금·배당 성장률·재투자 여부만 바꿔 계산했습니다. 배당률은 {asof} 종가 {price_usd} "
+                "기준 {yield}, 세율은 기본값 {tax}입니다."
+            ),
+            "scenario_outro": [
+                "4행과 1행을 비교해 보세요. {initial_ko}을 지금 배당률 {yield}에 넣으면 세후 연 {r1_y1}이고, "
+                "성장도 재투자도 없으면 20년 뒤에도 그대로입니다. 배당이 그대로인 채 재투자만 하면(2행) 20년 차 "
+                "연 배당 {r2_y20}, 월 {r2_y20m}까지 늘고, 배당이 매년 {div_growth}씩 늘되 재투자하지 않으면"
+                "(3행) {r3_y20}입니다. 둘을 함께 한 4행은 20년 차 연 {r4_y20}·월 {r4_y20m}, 평가액 약 "
+                "{r4_val}입니다.",
+                "2행과 4행의 차이가 배당 성장률 가정이 만드는 몫입니다. 성장률을 2%로 낮추면 같은 {initial_ko}은 "
+                "두 값 사이 어딘가에서 끝납니다. 마지막 두 행은 같은 산수의 규모 확대일 뿐입니다 — 5,000만 원과 "
+                "1억 원은 1,000만 원의 5배·10배 배당을 냅니다.",
+                "재투자를 끄면 배당은 포지션 밖에 현금으로 쌓입니다. 1행의 20년 후 평가액 {r1_val}은 투자금 "
+                "{initial_ko}이 그대로 남아 있고 그동안 받은 세후 배당 {r1_cum}이 더해진 값입니다. 더 나쁜 결과가 "
+                "아니라 다른 목적의 결과입니다.",
+            ],
+            "mistakes_heading": "SCHD 계산에서 자주 하는 실수 여섯 가지",
+            "mistakes": [
+                ("3:1 분할을 '배당 삭감'으로 읽는다.",
+                 "SCHD는 2024년 10월 11일 3:1로 분할했습니다. 분할 전 주당 배당을 조정하지 않은 차트는 60%가 넘는 "
+                 "감소처럼 보이지만, 오늘 주식 기준으로 2024년 $0.9944에서 2025년 $1.0476으로 5.4% 늘었습니다."),
+                ("10년 성장률 10.6%를 20년 전망으로 쓴다.",
+                 "분할 조정 기준 5년 연 9.2%, 10년 연 10.6%였지만 2025년은 5.4%, 2026년은 0.8%에 그쳤습니다. "
+                 "계산기 기본값 {div_growth}는 최근 2년 범위의 위쪽으로 이미 낙관적인 편입니다."),
+                ("오늘의 배당률이 고정이라고 생각한다.",
+                 "{yield}는 {per_share_usd} ÷ {price_usd}입니다. 주가가 10% 오르면 같은 배당으로 배당률은 "
+                 "{y_after_10pct}로 내려갑니다. 이미 가진 주식은 yield on cost로, 새로 살 돈은 현재 배당률로 보세요."),
+                ("재투자 배당에는 세금이 없다고 생각한다.",
+                 "과세 계좌에서 재투자된 배당도 과세됩니다. {tax}를 뗀 금액만 새 주식을 삽니다."),
+                ("월배당처럼 예산을 짠다.",
+                 "SCHD는 연 4회 지급입니다. '월 배당' 칸은 연간 배당의 1/12입니다."),
+                ("계산기 결과를 총수익률로 착각한다.",
+                 "이 표는 주가를 고정했기 때문에 배당과 재투자만 보여줍니다. 실제 총수익률에서는 주가 등락이 더 큰 "
+                 "몫을 차지합니다."),
+            ],
+            "faq": [
+                ("SCHD로 세후 월 50만 원을 받으려면 얼마가 필요한가요?",
+                 "배당률 {yield}, 세율 {tax} 기준으로 세후 월 50만 원은 연 600만 원, 세전으로는 약 "
+                 "{gross500_kr}입니다. 오늘 배당률로 나누면 약 {need500_kr}이 필요합니다. 배당 성장 "
+                 "{div_growth}와 재투자를 넣으면 같은 월 배당이 더 적은 원금에서도 나오지만, 배당률과 주가는 계속 "
+                 "움직이니 시작점으로만 보세요."),
+                ("SCHD와 JEPI·VOO·DGRO는 뭐가 다른가요?",
+                 "SCHD의 {yield}는 VOO({y_voo})와 JEPI({y_jepi}) 사이입니다. VOO는 S&P500 전체라 배당률은 "
+                 "낮지만 배당 성장이 가장 빠르고, JEPI는 옵션 프리미엄으로 높은 월 분배금을 주되 거의 늘지 "
+                 "않습니다. DGRO는 배당률이 {y_dgro}로 낮지만 최근 1년 배당 성장은 SCHD(0.8%)보다 빠른 "
+                 "8.6%였습니다. 당장 현금이 필요하면 SCHD, 20년 재투자라면 배당률만 보지 말고 각 페이지의 성장 "
+                 "가정을 비교하세요."),
+                ("SCHD의 운용보수 0.06%는 배당에서 빠지나요?",
+                 "아니요. 보수는 펀드 자산에서 빠지므로 분배금이 아니라 순자산가치(NAV)와 총수익률을 줄입니다. "
+                 "{initial_ko} 기준으로 연 6,000원 수준입니다."),
+            ],
+            "links_heading": "비교하고 더 보기",
+            "links": [
+                ("jepi-dividend-calculator", "JEPI 배당금 계산기", "옵션 프리미엄으로 월 8%대를 주는 대안."),
+                ("voo-dividend-calculator", "VOO 배당금 계산기", "S&P500 전체 — 배당률은 낮고 수익의 대부분은 주가."),
+                ("ko-dividend-calculator", "코카콜라(KO) 배당금 계산기", "64년 연속 증배, 배당 성장이 일하는 배당주."),
+                ("qqqi-dividend-calculator", "QQQI 배당금 계산기", "나스닥100 커버드콜 — 더 높은 분배금과 더 큰 변동성."),
+                ("about", "계산 공식과 방법론", "눈금별 계산 모델과 가정을 확인하세요."),
+            ],
+        },
     },
     {
         "slug": "jepi-dividend-calculator",
@@ -356,6 +587,67 @@ TICKERS = [
             "보장되지 않습니다. 분배금의 핵심 재원인 옵션 프리미엄이 시장 변동성에 따라 달라지기 때문에, 배당률은 7%대와 10%대 사이를 오갑니다. 주가가 내려가면 같은 분배금으로도 배당률이 높아 보이는 착시도 생깁니다. 계획을 세울 때는 최근 12개월 배당률과 함께 3년 평균, 그리고 NAV(순자산가치) 추이를 같이 보세요.",
         ),
         "meta_note": "JEPI의 분배금은 옵션 프리미엄 비중이 커서 매달 금액이 달라집니다.",
+        "deep": {
+            "scenario_heading": "같은 JEPI 배당률 {yield}, 재투자가 얼마나 벌어 주는가",
+            "scenario_intro": (
+                "JEPI는 배당이 거의 늘지 않기 때문에, 이 표는 남아 있는 두 가지 — 큰 배당률과 재투자 여부 — 를 "
+                "분리해 보여줍니다. 주가 고정, {asof} 종가 {price_usd} 기준 배당률 {yield}, 세율 {tax}, 기본 "
+                "성장률 {div_growth} 기준입니다."
+            ),
+            "scenario_outro": [
+                "{initial_ko}을 JEPI에 넣으면 세후 연 {r1_y1} — 월 {r1_y1m} — 이고, 성장도 재투자도 없으면 "
+                "20년 뒤에도 그대로입니다. 기본 성장률 {div_growth}만 적용하고 재투자하지 않으면(3행) 20년 차 "
+                "연 {r3_y20}, 같은 배당을 재투자하면(2행) 연 {r2_y20}·월 {r2_y20m}, 둘을 함께 하면(4행) 연 "
+                "{r4_y20}·월 {r4_y20m}, 평가액 약 {r4_val}입니다.",
+                "이 모델에서 JEPI의 배당 성장은 거의 전부 '배당으로 더 많은 주식을 사는 것'에서 나옵니다. 2행이 "
+                "3행을 크게 앞서는 이유입니다. 재투자를 끄면 JEPI의 답이 크게 달라지는 것도 그래서입니다. "
+                "동시에 이는 위험이기도 합니다: 재투자는 내년에도 배당률 {yield}가 유지된다는 가정 위에 서 있고, "
+                "변동성이 잦아들면 프리미엄과 배당률이 함께 내려갑니다.",
+            ],
+            "mistakes_heading": "JEPI 계산에서 자주 하는 실수 여섯 가지",
+            "mistakes": [
+                ("{yield}를 '배당'이라고 부른다.",
+                 "JEPI 분배금의 상당 부분은 보유 주식이 주는 배당이 아니라 옵션 프리미엄입니다. 최근 월 지급액은 "
+                 "주당 0.34~0.45달러로 매달 같지 않습니다."),
+                ("15% 양도성 배당세율을 적용한다.",
+                 "미국 납세자 기준 분배금의 대부분은 일반소득으로 과세되어 기본 세율을 {tax}로 잡았습니다. 해외 "
+                 "투자자는 조약이 없으면 30% 원천징수일 수 있습니다."),
+                ("배당 성장 펀드처럼 배당이 는다고 본다.",
+                 "최근 12개월 분배금은 전년 대비 약 1.8% 줄었습니다. 분배금은 기업 배당 정책이 아니라 "
+                 "변동성을 따라갑니다."),
+                ("S&P500 상승을 기대한다.",
+                 "JEPI의 베타는 0.52로, 옵션 행사가 위의 상승분은 포기합니다. 강세장에서 지수에 크게 뒤처진 적이 "
+                 "있습니다."),
+                ("{yield}를 은퇴 생활비로 안전하게 잡는다.",
+                 "변동성이 큰 해에는 오르고 조용한 해에는 내립니다. 5~6%에서도 계획이 서는지 확인하세요."),
+                ("프리미엄이 어디서 오는지 모른다.",
+                 "JEPI는 은행이 발행한 ELN(주식연계증권)을 통해 옵션 노출을 얻습니다. 직접 옵션과 다른 "
+                 "거래상대방 위험·과세 분류 차이가 있습니다."),
+            ],
+            "faq": [
+                ("JEPI로 세후 월 50만 원을 받으려면 얼마가 필요한가요?",
+                 "배당률 {yield}, 세율 {tax} 기준으로 세후 월 50만 원은 연 600만 원, 세전으로는 약 "
+                 "{gross500_kr}입니다. 오늘 배당률로 나누면 약 {need500_kr}이 필요합니다. 분배금이 옵션 "
+                 "프리미엄이라 조용한 장세에서는 덜 나올 수 있으니, 배당률을 6%로 낮춘 경우도 함께 계산해 "
+                 "보세요."),
+                ("JEPI 분배금은 양도성 배당(qualified dividend)인가요?",
+                 "미국 납세자 기준으로는 대부분 일반소득으로 과세됩니다. 일부 단기 자본이득이 섞일 수 있고, "
+                 "정확한 비율은 펀드의 연말 세금 안내서에 나옵니다. 해외 투자자는 조약이 없으면 30% "
+                 "원천징수 대상입니다."),
+                ("JEPI는 시장이 급락하면 어떻게 되나요?",
+                 "베타가 약 0.52라 S&P500 하락의 절반 정도만 따라가는 편입니다. 변동성이 튀면 옵션 "
+                 "프리미엄이 커져 분배금에는 도움이 될 수 있지만, 주가는 프리미엄보다 더 크게 빠질 수 "
+                 "있습니다."),
+            ],
+            "links_heading": "비교하고 더 보기",
+            "links": [
+                ("jepq-dividend-calculator", "JEPQ 배당금 계산기", "나스닥100에 같은 옵션 프리미엄 구조를 얹은 월배당."),
+                ("qqqi-dividend-calculator", "QQQI 배당금 계산기", "나스닥100 커버드콜 — 더 높은 분배금과 더 큰 변동성."),
+                ("schd-dividend-calculator", "SCHD 배당금 계산기", "배당률은 낮고 배당이 늘어나는 쪽 — 반대의 거래."),
+                ("realty-income-dividend-calculator", "리얼티인컴(O) 배당금 계산기", "임대료가 재원인 월배당 — 옵션과 다른 현금흐름."),
+                ("about", "계산 공식과 방법론", "눈금별 계산 모델과 가정을 확인하세요."),
+            ],
+        },
     },
     {
         "slug": "jepq-dividend-calculator",
@@ -759,6 +1051,10 @@ def _apply_market():
 
     repl = {}
     fresh = {}
+    YIELDS.clear()
+    for sym, e in book.items():
+        if e.get("price") and e.get("annualDividend"):
+            YIELDS[sym] = round(float(e["annualDividend"]) / float(e["price"]) * 100, 2)
     for t in TICKERS:
         e = book.get(t["ticker"])
         if not e or not e.get("price") or not e.get("annualDividend"):

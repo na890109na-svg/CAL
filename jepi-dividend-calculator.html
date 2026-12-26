@@ -114,6 +114,30 @@
             "@type": "Answer",
             "text": "Treat it as a range. The yield is a trailing figure that rises in volatile years and falls in quiet ones, and the fund's total return has trailed the S&P 500 in strong markets. A plan that still works at a 5-6% distribution is more robust than one that needs 8.07% every year for twenty years."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How much JEPI would I need to earn $500 a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 8.07% trailing yield and a 22% tax rate, $500 a month after tax is $6,000 a year after tax — about $7,692 before tax — which takes roughly $95,300 of JEPI at today's price. Because the distribution is option premium, a quiet market can pay noticeably less; check the same figure at a 6% yield before committing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are JEPI's distributions qualified dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly no. For US taxpayers, the larger part of JEPI's distribution has been ordinary income, taxed at marginal rates rather than the qualified-dividend rate; some can be short-term capital gain. The exact split varies by year and is reported in the fund's tax supplement. Non-US investors usually face 30% US withholding unless a treaty applies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to JEPI in a sharp market fall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JEPI's beta of about 0.52 means it has typically fallen roughly half as much as the S&P 500 in selloffs — cushioning, not protection. Option premiums usually rise when volatility spikes, which can support the distribution in a falling market, but the share price can still drop far more than the premium adds."
+          }
         }
       ]
     }
@@ -443,6 +467,46 @@
         <p>Then model the price honestly. Set price growth to 0% and to 6%. At 0%, the entire projection rests on distributions; at 6% you are assuming the fund captures most of an equity market's return, which its option overlay is designed to prevent. Somewhere around 2-4% is the range the fund's own history supports.</p>
         <p>Finally, look at the tax field. Raising it from 22% to 30% cuts every after-tax figure in the projection by about a tenth. If JEPI is going into a taxable account, that is the number to get right before you compare it with anything else.</p>
 
+<!-- deep-guide:start -->
+        <h2 id="plans">What JEPI's 8.07% pays — and how much reinvesting does</h2>
+        <p>JEPI's distribution barely grows, so the table separates the two things it has: a big yield and the choice of what to do with it. Share price held flat, the 8.07% trailing yield at $57.06 (Dec 24, 2026), the 22% tax rate used above (most of the distribution is ordinary income), and the preset's 1.5% distribution growth set against a flat payout.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Year 1 after tax (per year)</th><th scope="col">Year 10 monthly</th><th scope="col">Year 20 monthly</th><th scope="col">After-tax dividends, years 1–20</th><th scope="col">Value at year 20</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$10,000 · 0% growth · cash out</th><td>$629</td><td>$52</td><td>$52</td><td>$12,589</td><td>$22,589</td></tr>
+              <tr><th scope="row">$10,000 · 0% growth · DRIP on</th><td>$648</td><td>$95</td><td>$178</td><td>$25,100</td><td>$35,100</td></tr>
+              <tr><th scope="row">$10,000 · 1.5% growth · cash out</th><td>$629</td><td>$60</td><td>$70</td><td>$14,555</td><td>$24,555</td></tr>
+              <tr><th scope="row">$10,000 · 1.5% growth · DRIP on</th><td>$648</td><td>$113</td><td>$284</td><td>$32,679</td><td>$42,679</td></tr>
+              <tr><th scope="row">$50,000 · 1.5% growth · DRIP on</th><td>$3,240</td><td>$565</td><td>$1,420</td><td>$163,393</td><td>$213,393</td></tr>
+              <tr><th scope="row">$100,000 · 1.5% growth · DRIP on</th><td>$6,479</td><td>$1,130</td><td>$2,841</td><td>$326,787</td><td>$426,787</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><small>Share price held flat so the comparison isolates distribution growth and reinvestment; the calculator above adds its own price-growth input. All figures after the 22% tax. “Year 1” is the full first year's after-tax distributions; the year 10 and year 20 columns are one twelfth of that year's after-tax distributions.</small></p>
+        <p>$10,000 of JEPI pays about $629 a year after tax — $52 a month — at the 8.07% trailing yield, and with no growth or reinvestment that is still the figure in year 20 (row 1). With the preset's 1.5% distribution growth but no reinvestment (row 3), year-20 income reaches $835; reinvesting the same cheques (row 2) takes it to $2,136 a year, about $178 a month; both together (row 4) give $3,409 a year, about $284 a month, on a position of about $42,679.</p>
+        <p>Almost all of JEPI's income growth in this model comes from buying more shares with the distribution, not from a rising payout — row 2 beats row 3 by a wide margin. That is why turning DRIP off changes the JEPI answer so much more than it changes a dividend-growth fund's. It also explains the risk: reinvesting assumes the 8.07% yield is still there next year. When volatility falls, the premium and the yield fall with it.</p>
+
+        <h2 id="mistakes">Six JEPI mistakes that change the answer</h2>
+        <ul>
+          <li><strong>Calling the 8.07% a dividend.</strong> Most of JEPI's distribution is option premium, not dividends paid by the companies it holds. Recent monthly payments ran from about $0.34 to $0.45 a share — the amount is not fixed.</li>
+          <li><strong>Using the 15% qualified-dividend rate.</strong> Most of the distribution is ordinary income for US taxpayers, which is why the preset uses 22%; non-US investors typically face 30% US withholding unless a treaty reduces it.</li>
+          <li><strong>Assuming the payout grows like a dividend fund's.</strong> The trailing twelve months fell about 1.8% year over year to December 2026. The payout follows volatility, not corporate dividend policy — 1.5% is already more optimistic than the record.</li>
+          <li><strong>Expecting S&amp;P 500 upside.</strong> JEPI's beta is 0.52: it sells the upside above its option strikes. In strong bull markets it has lagged the index by a wide margin; 3% price growth is the preset for a reason.</li>
+          <li><strong>Treating 8.07% as a safe retirement number.</strong> It rises in volatile years and falls in calm ones. A plan that still works at 5–6% is more robust than one that needs the trailing figure every year for twenty years.</li>
+          <li><strong>Ignoring how the fund gets its premium.</strong> JEPI's option exposure is held through exchange-traded notes (ELNs) issued by banks, which brings counterparty and tax-classification wrinkles that a direct index option would not. Read the fund's own tax supplement before assuming a rate.</li>
+        </ul>
+
+        <h2 id="next">Compare and go deeper</h2>
+        <ul>
+          <li><a href="jepq-dividend-calculator">JEPQ dividend calculator</a> — The Nasdaq-100 version of the same option-income idea, with a higher yield.</li>
+          <li><a href="schd-dividend-calculator">SCHD dividend calculator</a> — Lower yield, rising payout — the opposite trade.</li>
+          <li><a href="qyld-dividend-calculator">QYLD dividend calculator</a> — The higher-yield, lower-growth covered-call comparison.</li>
+          <li><a href="spyi-dividend-calculator">SPYI dividend calculator</a> — S&amp;P 500 option income with a tax-managed structure.</li>
+          <li><a href="yield-on-cost">Yield on Cost calculator</a> — What JEPI's monthly payments are worth against your own purchase price.</li>
+          <li><a href="monthly-dividend-goal">Monthly Dividend Goal calculator</a> — Solve for the capital a monthly income target needs.</li>
+        </ul>
+        <!-- deep-guide:end -->
         <div class="callout">
           <p><strong>What this page is not.</strong> It is not a recommendation, a forecast, or tax advice. The yield, payout and price are trailing figures from Dec 24, 2026 that will be different by the time you read them, and the growth and tax rates are assumptions. Every number the calculator prints is hypothetical.</p>
         </div>
@@ -480,6 +544,22 @@
           <summary>Is an 8.07% yield safe to plan a retirement on?</summary>
           <div class="a"><p>Treat it as a range. The yield is a trailing figure that rises in volatile years and falls in quiet ones, and the fund's total return has trailed the S&amp;P 500 in strong markets. A plan that still works at a 5-6% distribution is more robust than one that needs 8.07% every year for twenty years.</p></div>
         </details>
+        <details>
+          <summary>How much JEPI would I need to earn $500 a month?</summary>
+          <div class="a"><p>At the 8.07% trailing yield and a 22% tax rate, $500 a month after tax is $6,000 a year after tax — about $7,692 before tax — which takes roughly $95,300 of JEPI at today's price. Because the distribution is option premium, a quiet market can pay noticeably less; check the same figure at a 6% yield before committing.</p></div>
+        </details>
+        <details>
+          <summary>Are JEPI's distributions qualified dividends?</summary>
+          <div class="a"><p>Mostly no. For US taxpayers, the larger part of JEPI's distribution has been ordinary income, taxed at marginal rates rather than the qualified-dividend rate; some can be short-term capital gain. The exact split varies by year and is reported in the fund's tax supplement. Non-US investors usually face 30% US withholding unless a treaty applies.</p></div>
+        </details>
+        <details>
+          <summary>What happens to JEPI in a sharp market fall?</summary>
+          <div class="a"><p>JEPI's beta of about 0.52 means it has typically fallen roughly half as much as the S&amp;P 500 in selloffs — cushioning, not protection. Option premiums usually rise when volatility spikes, which can support the distribution in a falling market, but the share price can still drop far more than the premium adds.</p></div>
+        </details>
+      
+      
+      
+      
       </div>
     </section>
 

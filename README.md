@@ -167,6 +167,32 @@ before `build_ja.py`: the Japanese build is the one that adds the 日本語 swit
 to the English pages, while the Korean build emits its own `hreflang="ja"` link
 and switch entry when `ja/<slug>.html` exists.
 
+## Deep-guide sections (en · ko · ja)
+
+Ten English pages carry a reusable in-depth block inside the article, wrapped in
+`<!-- deep-guide:start -->` … `<!-- deep-guide:end -->` and rebuilt from
+`assets/data/market-data.json` by `tools/deep_guides_en.py` (run inside
+`sync_html_from_market_data.py`, after the preset sync and before the prerender):
+
+- `/` (hub), `schd-`, `jepi-`, `voo-`, `ko-`, `qyld-`, `dgro-`,
+  `realty-income-dividend-calculator.html`, `yield-on-cost.html`,
+  `stock-average-calculator.html` — scenario comparison tables (`#plans`), common
+  mistakes (`#mistakes`), internal guide links (`#next`), 2–3 extra FAQ items.
+- The scenario tables come from `prerender.simulate_snowball()` (the Python port
+  of `divicalc-core.js`) with the share price held flat, so only dividend growth,
+  DRIP and the starting position move the after-tax income figures.
+- The script also rebuilds the visible FAQ list and the `FAQPage` JSON-LD from the
+  same visible items, so the two always match (it repaired three older pages —
+  HDV, SPYI, VYM — whose schema text had drifted). `tests/check_faq_schema.py`
+  checks that parity on every page of all three languages.
+
+The Korean and Japanese equivalents live in `tools/ko_content.py`
+(`deep` entries on the SCHD and JEPI tickers + `HUB_DEEP`) and
+`tools/ja_content.py` (`deep` on VYM and SCHD + `HUB_DEEP`), rendered by
+`deep_section()` inside `build_ko.py` / `build_ja.py`. Their numbers are
+computed on every build from the live market data, and the extra FAQ goes through
+the same `section_faq()` list that feeds the JSON-LD.
+
 ## Tests
 
 `tests/check_tickers.py` loads every per-ticker page in headless Chromium and
@@ -195,6 +221,9 @@ mobile width, zero console errors). The formula
 test suite and the link/SEO checker used during development are kept outside this
 repository so the deployment stays a pure static bundle.
 
+FAQ schema parity: `python3 tests/check_faq_schema.py` — visible `<details>` FAQ
+and `FAQPage` JSON-LD must match on every page (en · ko · ja).
+
 ## Daily sync — one file, three languages
 
 `assets/data/market-data.json` is the single source for every number on the site.
@@ -209,7 +238,8 @@ python3 tests/check_static_sync.py                     # verify every baked-in n
 now reads market-data.json for price, payout, yield, FX and 기준일) and /ja/
 (`build_ja.py`), syncs the English ticker presets (`sync_presets_en.py`) plus
 cross-ticker yields in prose/related cards, $10,000 derived amounts, the English
-hub presets and dates, re-runs the English prerender (`prerender_en.py`), and keeps
+hub presets and dates, rebuilds the English deep-guide blocks and FAQ schema
+(`deep_guides_en.py`), re-runs the English prerender (`prerender_en.py`), and keeps
 the JS fallbacks (`ko-core.js`, `ja-core.js`, `page-snowball.js`) in step. Run it
 right after `tools/update_market_data.py`; running it twice changes nothing the
 second time. The 07:10 scheduled refresh chains both.
