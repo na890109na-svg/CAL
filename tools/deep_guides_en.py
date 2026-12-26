@@ -542,8 +542,10 @@ def page_configs(market: dict) -> dict:
                 ("Using the 15% qualified-dividend rate.",
                  "REIT distributions are generally non-qualified and taxed at ordinary rates for US taxpayers (a "
                  "20% deduction for qualified REIT dividends applies under section 199A), which is why the "
-                 "preset uses {tax}. Non-US investors usually face 30% US withholding with narrower treaty "
-                 "relief."),
+                 "preset uses {tax}. Non-US investors face 30% US withholding unless a treaty lowers it — with "
+                 "a Form W-8BEN, individual investors with a small stake are generally at 15% for residents of "
+                 "Korea and 10% for residents of Japan (30% above a 10% stake under the Japan treaty), though "
+                 "some treaties give REIT dividends narrower relief."),
                 ("Expecting the 32-year streak to mean large raises.",
                  "The dividend has gone up every year for 32 years and has been paid monthly for more than 660 "
                  "months, but the trailing year's increase was about 1%. A streak is evidence of intent, not of "
@@ -650,9 +652,9 @@ def page_configs(market: dict) -> dict:
                  "reported earnings that fund the dividend, which helps explain why some years' increases are "
                  "smaller."),
                 ("Confusing the ex-dividend date with the payment date.",
-                 "KO goes ex-dividend in late February, May, August and November, with payment on the first "
-                 "business day of the following month. Buy after the ex-date and you wait a quarter for the "
-                 "next one."),
+                 "KO went ex-dividend on Mar 13, Jun 15, Sep 15 and Dec 1 in 2026 (with T+1 settlement the "
+                 "ex-date is also the record date), with payment on Apr 1, Jul 1, Oct 1 and Dec 15 — roughly "
+                 "two weeks later. Buy after the ex-date and you wait a quarter for the next one."),
                 ("Assuming a defensive stock cannot fall.",
                  "KO's price has had long flat stretches; the preset's {pg} price growth is an assumption. Income "
                  "is the reason to own it, so optimise the income line, not the value line."),
@@ -944,8 +946,8 @@ def page_configs(market: dict) -> dict:
                  "dividend and the growth compound untaxed, which is where a low-yield, high-growth holding "
                  "works best."),
                 ("Plugging in 8–10% price growth for twenty years.",
-                 "The preset uses {pg} after a four-month slide; at 3% the projection is less than half as "
-                 "large. This is the field that moves the answer most."),
+                 "The preset uses {pg} after a four-month slide; at 3% the projection is about 27% "
+                 "smaller. This is the field that moves the answer most."),
                 ("Buying VOO for income today.",
                  "At {Y} it is a modest income holding: $10,000 pays about {r1_y1} a year after tax."),
             ],
