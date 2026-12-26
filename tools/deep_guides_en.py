@@ -540,9 +540,10 @@ def page_configs(market: dict) -> dict:
                  "their value. Against AFFO the payout has run in the mid-70s percent — a normal level for a "
                  "net-lease REIT."),
                 ("Using the 15% qualified-dividend rate.",
-                 "REIT distributions are generally non-qualified and taxed at ordinary rates for US taxpayers (a "
-                 "20% deduction for qualified REIT dividends applies under section 199A), which is why the "
-                 "preset uses {tax}. Non-US investors face 30% US withholding unless a treaty lowers it — with "
+                 "REIT distributions are generally non-qualified and taxed at ordinary rates for US taxpayers; "
+                 "individuals can deduct up to 20% of qualified REIT dividends under section 199A (within an "
+                 "income limit), which brings a 24% bracket down to about 19.2%. The preset uses {tax} as a rough "
+                 "pre-deduction bracket rate. Non-US investors face 30% US withholding unless a treaty lowers it — with "
                  "a Form W-8BEN, individual investors with a small stake are generally at 15% for residents of "
                  "Korea and 10% for residents of Japan (30% above a 10% stake under the Japan treaty), though "
                  "some treaties give REIT dividends narrower relief."),
@@ -568,7 +569,7 @@ def page_configs(market: dict) -> dict:
              "today's price. With a monthly payer the arithmetic is direct: the annual figure divided by twelve "
              "is close to what lands in the account each month."),
             ("How reliable is Realty Income's dividend?",
-             "It has the longest record on this site: 32 consecutive years of increases and more than 660 "
+             "It has one of the longest records on this site: 32 consecutive years of increases and more than 660 "
              "consecutive monthly payments, with an AFFO payout in the mid-70s percent. The risks are on the "
              "other side of the ledger — tenants' credit, interest rates and the pace of acquisitions. The "
              "payout is safe in an ordinary year; it is not guaranteed, and the recent increase was only about "
@@ -629,8 +630,8 @@ def page_configs(market: dict) -> dict:
                 "That is why a {Y} yield can be a serious income holding: the payout has risen every year for 64 "
                 "years, and {g} a year doubles the dividend roughly every eighteen years. Set against a higher "
                 "yield that never grows — the Realty Income preset on the calculator above, at {y_o} — the "
-                "incomes cross over around year {cross_o}. Before then the high yield is ahead; after it, the "
-                "grower is.",
+                "after-tax incomes cross over around year {cross_o} (each after its preset tax rate). Before then "
+                "the high yield is ahead; after it, the grower is.",
             ],
         },
         "mistakes": {
@@ -1191,9 +1192,12 @@ def guide_configs() -> dict:
                  "that no longer works — averaging down turns a small mistake into a large one. The arithmetic "
                  "is neutral; the outcome depends on why the stock fell."),
                 ("Forgetting the wash-sale rule when you also sell.",
-                 "In the US, a loss is disallowed if you buy identical shares within 30 days before or after "
-                 "selling at a loss. Buying more with new money is fine; selling for a loss and rebuying "
-                 "straight away is not."),
+                 "In the US, the wash-sale rule disallows the loss if you buy substantially identical shares in "
+                 "the 61-day window around the sale — from 30 days before to 30 days after it, including the "
+                 "sale day — whether with new money, in another account or in an IRA. Buying more without a "
+                 "loss sale is fine; selling at a loss and rebuying inside that window is not. It is a US tax "
+                 "rule for US taxpayers: a Korean resident's Korean tax on overseas-stock gains has no "
+                 "wash-sale rule."),
                 ("Ignoring dividends in the break-even.",
                  "The calculator's break-even is a price-only number. A stock paying $5 a year recovers its "
                  "cost sooner in total-return terms — each dividend lowers your effective cost — so compare the "
