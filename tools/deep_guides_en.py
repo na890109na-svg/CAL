@@ -471,7 +471,8 @@ def page_configs(market: dict) -> dict:
              "All four sell options for income; the differences are the index and the structure. QYLD writes "
              "calls on the Nasdaq-100, JEPI on a defensive large-cap portfolio, JEPQ on the Nasdaq-100 with a "
              "different structure, and SPYI on the S&amp;P 500 with a tax-managed options overlay. QYLD's {Y} "
-             "yield sits below JEPQ's and SPYI's and above JEPI's, and its 0.60% fee is higher than JEPI's "
+             "yield is lower than JEPQ's {y_jepq} and higher than SPYI's {y_spyi} and JEPI's {y_jepi}, and its "
+             "0.60% fee is higher than JEPI's "
              "0.35%. Compare total return and the NAV chart, not the yield line — each has a calculator on this "
              "site."),
         ],
@@ -629,7 +630,8 @@ def page_configs(market: dict) -> dict:
                 "{r4_val}.",
                 "That is why a {Y} yield can be a serious income holding: the payout has risen every year for 64 "
                 "years, and {g} a year doubles the dividend roughly every eighteen years. Set against a higher "
-                "yield that never grows — the Realty Income preset on the calculator above, at {y_o} — the "
+                "yield that never grows — the Realty Income preset on the calculator above, at {y_o} and "
+                "assuming O's dividend does not grow (0% dividend growth) — the "
                 "after-tax incomes cross over around year {cross_o} (each after its preset tax rate). Before then "
                 "the high yield is ahead; after it, the grower is.",
             ],
@@ -1437,6 +1439,7 @@ def build_ctx(page: dict, preset: dict | None, market: dict) -> dict:
         "price": f"${price:,.2f}", "dps": f"${dps:,.4f}".rstrip("0").rstrip(".") if dps else "",
         "asof": en_date(market["asOf"]),
         "y_o": pct(y_live["O"]), "y_schd": pct(y_live["SCHD"]), "y_jepi": pct(y_live["JEPI"]),
+        "y_jepq": pct(y_live["JEPQ"]), "y_spyi": pct(y_live["SPYI"]),
         "y_dgro": pct(y_live["DGRO"]), "y_voo": pct(y_live["VOO"]),
     }
     fmt["dps"] = f"${dps:,.3f}".rstrip("0").rstrip(".") if dps else ""
