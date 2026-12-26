@@ -211,7 +211,14 @@ def main():
                     continue
                 shown = normalize(spage.inner_text("#" + element_id))
                 if shown != static[element_id]:
-                    mismatched.append(f"#{element_id}: static {static[element_id]!r} / js {shown!r}")
+                    # CSS text-transform: uppercase 가 innerText 에 반영되므로, 대문자로
+                    # 렌더되는 라벨(#out-final-label)은 정적 HTML 의 원문과 대소문자가 다르다.
+                    # 표시 변환을 적용한 값과 비교한다.
+                    transform = spage.eval_on_selector(
+                        "#" + element_id, "e => getComputedStyle(e).textTransform")
+                    expected = static[element_id].upper() if transform == "uppercase" else static[element_id]
+                    if shown != expected:
+                        mismatched.append(f"#{element_id}: static {static[element_id]!r} / js {shown!r}")
             check(f"{name}: 정적 HTML = JS 기본값 ({len(prerender[name])}칸)", not mismatched,
                   "; ".join(mismatched[:2]))
         static_ctx.close()
