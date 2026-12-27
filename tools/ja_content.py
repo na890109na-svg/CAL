@@ -158,6 +158,8 @@ def fill_numbers(t: dict) -> dict:
         # 新NISA（米国10%のみ）の手取りと、特定口座に対する倍率
         "nisa1": yen(INITIAL * rate * (1 - TAX_NISA / 100)),
         "nisa_m1": yen(INITIAL * rate * (1 - TAX_NISA / 100) / 12),
+        "nisa10": yen(INITIAL_BIG * rate * (1 - TAX_NISA / 100)),
+        "nisa_m10": yen(INITIAL_BIG * rate * (1 - TAX_NISA / 100) / 12),
         "nisa_ratio": f"{(1 - TAX_NISA / 100) / (1 - TAX_SPECIFIC / 100):.2f}",
         # 100万円
         "usd1": b1["usd"], "shares1": b1["shares"], "gross1": b1["gross"],
@@ -185,6 +187,53 @@ def section_numbers(n):
         <p>株価は{n['asof_ja']}の終値で{n['price_usd']}、直近12か月の1{n['unit']}あたり分配金は{n['per_share_usd']}です。割ると分配金利回りは{n['yield']}。1ドル＝{n['fx']}で円に直すと、1{n['unit']}が{n['price_jpy']}、1年分の分配金が{n['per_share_jpy']}になります。</p>
         <p>100万円を投じると{n['usd1']}、株価{n['price_usd']}で{n['shares1']}を買えます。1年間の分配金は税引前{n['gross1']}、特定口座の{n['tax']}を引くと{n['net1']}です。月平均で{n['monthly1']}、{n['freq']}なので1回あたり約{n['pp1']}。</p>
         <p>1,000万円なら税引前{n['gross10']}、税引後{n['net10']}、月平均{n['monthly10']}になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
+"""
+
+
+def section_summary(n, t):
+    """ページ上端の要約表 — 1口あたり分配金・支払月・税引後の金額（＋増配率）。
+
+    銘柄定義に summary を置いたページ（今は VYM）だけが出力する。数値は
+    market-data.json から計算した n を使うので、毎朝の更新と食い違わない。
+    """
+    s = t.get("summary")
+    if not s:
+        return ""
+    g = s.get("growth")
+    growth_row = growth_para = ""
+    if g:
+        growth_row = (
+            '<tr><th scope="row">増配率（分配金の成長率）</th>'
+            f'<td><strong>1年 {g["y1"]} ／ 5年 年平均 {g["y5"]} ／ 10年 年平均 {g["y10"]}</strong>'
+            f'<span class="small">{g["row_note"]}</span></td></tr>'
+        )
+        growth_para = (
+            '\n      <div class="card-pad">\n'
+            f'        <p style="margin:0"><strong>VYMの増配率（直近1年・5年・10年）:</strong> {g["para"].format(**n)}</p>\n'
+            "      </div>"
+        )
+    return f"""
+    <section class="card" aria-labelledby="summary-title" style="margin-bottom:22px">
+      <div class="card-head">
+        <h2 id="summary-title">{s['heading'].format(**n)}</h2>
+        <span class="sub">{n['asof_ja']}時点</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table summary-table">
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1{n['unit']}あたり分配金（直近12か月）</th><td><strong>{n['per_share_usd']}</strong>（{n['per_share_jpy']}） — 分配金利回り <strong>{n['yield']}</strong><span class="small">{n['asof_ja']}の終値 {n['price_usd']}（1{n['unit']} = {n['price_jpy']}、1ドル = {n['fx']}）に対する直近12か月の分配金</span></td></tr>
+            <tr><th scope="row">支払月</th><td><strong>{n['pay_months']}</strong>（{n['freq']}・年{n['payments']}回）<span class="small">{n['freq_note']}。1回あたりの金額は四半期ごとに変わります</span></td></tr>
+            <tr><th scope="row">100万円の税引後（特定口座）</th><td>年 <strong>{n['net1']}</strong> ／ 月平均 <strong>{n['monthly1']}</strong>（1回あたり約{n['pp1']}）<span class="small">実効{n['tax']}で計算。新NISA（米国10%のみ）なら年{n['nisa1']}・月平均{n['nisa_m1']}</span></td></tr>
+            <tr><th scope="row">1,000万円の税引後（特定口座）</th><td>年 <strong>{n['net10']}</strong> ／ 月平均 <strong>{n['monthly10']}</strong>（1回あたり約{n['pp10']}）<span class="small">実効{n['tax']}で計算。新NISA（米国10%のみ）なら年{n['nisa10']}・月平均{n['nisa_m10']}</span></td></tr>
+            {growth_row}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">{s['note'].format(**n)}</p>{growth_para}
+    </section>
 """
 
 
@@ -487,6 +536,17 @@ TICKERS = [
             "増えています。米国の高配当株は増配を続ける企業が多く、VYMの1口あたり分配金は長い目で見て右肩上がりです。ただし増配のペースは年によってばらつき、景気後退期には伸びが止まることもあります。計算機の分配金成長率を0%や2%に下げて、増配が止まった場合の20年後も確認しておくと安心です。",
         ),
         "meta_note": "VYMは約550銘柄を時価総額加重で持つ分散型の高配当ETFです。",
+        "summary": {
+            "heading": "VYMの分配金サマリー（1口あたり・支払月・税引後）",
+            "note": "{asof_ja}の終値と1ドル＝{fx}のレートで計算した数字です。税引後は特定口座（源泉徴収あり・実効{tax}）と新NISA（米国10%のみ）の2通り。実際の入金額は支払日の為替と実際の分配金で決まります。",
+            "growth": {
+                "y1": "+7.0%",
+                "y5": "+3.8%",
+                "y10": "+5.0%",
+                "row_note": "2026年12月時点の分配金データ。年ごとのばらつきが大きい",
+                "para": "直近1年の増配率は +7.0%（2026年の年間分配金が前年比 +7.0%）、5年平均は年 +3.8%、10年平均は年 +5.0% です（2026年12月時点、S&amp;P Global Market Intelligence の分配金データを集計した stockanalysis.com などによる）。VYMの分配金は長期では右肩上がりですが、年ごとの振れが大きく、2024年は +0.5%、2025年は +0.2% とほぼ横ばいの年もありました。計算機の初期値は 5.5% です。",
+            },
+        },
         "deep": {
             "scenario_heading": "同じVYMの分配金利回り {yield} を、6つのプランで比べる",
             "scenario_intro": (
@@ -534,9 +594,10 @@ TICKERS = [
                  "です。今日の利回りで割ると約 {need60} が必要です。VYMは四半期分配なので、月5万円は"
                  "平均値で、実際は年に4回まとまって入ります。"),
                 ("VYMの増配率はどのくらいですか？",
-                 "VYMの1口あたり分配金は長期では右肩上がりに増えてきましたが、年ごとのばらつきが大きく、"
-                 "景気後退期には伸びが止まることもあります。計算機の初期値は {div_growth} です。3〜7%の"
-                 "範囲で試し、0%でも計画が成り立つか確認するのが安全です。"),
+                 "直近1年の増配率は約 +7.0%、5年平均は年約 +3.8%、10年平均は年約 +5.0% です（2026年12月時点の"
+                 "分配金データ）。ただし年ごとのばらつきが大きく、2024年は +0.5%、2025年は +0.2% とほぼ横ばいの"
+                 "年もありました。計算機の初期値は {div_growth} です。3〜7%の範囲で試し、0%でも計画が"
+                 "成り立つか確認するのが安全です。"),
                 ("VYMは新NISAで買えますか？",
                  "はい、新NISAの成長投資枠の対象です（つみたて投資枠は対象商品が限られ、米国ETFは基本的に"
                  "対象外）。成長投資枠は年240万円・生涯1,200万円。NISA口座なら日本の20.315%はかからず、"

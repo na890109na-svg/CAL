@@ -719,6 +719,7 @@ def ticker_page(t, n):
         hero(t2)
         + '\n  <div class="container" id="calculator">'
         + snapshot(n, t)
+        + J.section_summary(n, t)
         + inputs(t2)
         + results()
         + payout_cards(n)
