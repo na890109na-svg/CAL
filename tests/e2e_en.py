@@ -14,7 +14,8 @@ For the 20 ticker calculators, the hub and the three tool pages it checks:
     is the same answer everyone else sees
   * every ticker's baked-in preset matches assets/data/market-data.json
   * the brand is WebCalcHub everywhere and DiviCalc is gone
-  * HDV is quarterly in the markup, the preset and the ticker card
+  * HDV is monthly in the markup, the preset and the ticker card (iShares moved
+    it from quarterly to monthly on 2026-07-15)
 """
 
 import html as html_mod
@@ -223,15 +224,15 @@ def main():
                   "; ".join(mismatched[:2]))
         static_ctx.close()
 
-        # ------------------------------------------------------ HDV 분기배당
+        # ------------------------------------------------------ HDV 월배당 (2026-07-15 전환)
         hdv = (ROOT / "hdv-dividend-calculator.html").read_text(encoding="utf-8")
-        check("HDV: DIVICALC_PAGE 분기(4회)", '"paymentsPerYear": 4' in hdv and '"frequency": "Quarterly"' in hdv)
-        check("HDV: 스냅숏 Quarterly", 'id="snap-price"' in hdv and '<span class="s-value">Quarterly</span>' in hdv)
+        check("HDV: DIVICALC_PAGE 월배당(12회)", '"paymentsPerYear": 12' in hdv and '"frequency": "Monthly"' in hdv)
+        check("HDV: 스냅숏 Monthly", 'id="snap-price"' in hdv and '<span class="s-value">Monthly</span>' in hdv)
         hdv_card = re.search(r'<a class="tick-card"[^>]*>\s*<span class="tick-top"><span class="tick-sym">HDV</span>.*?</a>', hdv, re.S)
-        check("HDV: 카드 Quarterly payouts",
-              bool(hdv_card) and "Quarterly payouts" in hdv_card.group(0) and "Monthly payouts" not in hdv_card.group(0))
-        check("HDV: 'monthly payouts since 2026' 삭제", "monthly payouts since 2026" not in hdv)
-        check("HDV: 본문 월배당 서사 삭제", "has paid monthly since June 2026" not in hdv)
+        check("HDV: 카드 Monthly payouts",
+              bool(hdv_card) and "Monthly payouts" in hdv_card.group(0) and "Quarterly payouts" not in hdv_card.group(0))
+        check("HDV: 본문 월배당 서사", "has paid monthly since July 2026" in hdv)
+        check("HDV: 옛 Quarterly distributions 칩 없음", "Quarterly distributions" not in hdv)
 
         # ---------------------------------------- YOC: 표 Year 1~N 합계 · 단위 표기 · 0% 예외
         page.goto(f"{base}/yield-on-cost.html", wait_until="networkidle")

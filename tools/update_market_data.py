@@ -19,6 +19,9 @@ the window, so the trailing sum and the price come from the same response.
 
 Safety rules, because this file feeds live numbers to visitors:
   * every value is range-checked (a 0, a NaN or a 10x spike is rejected);
+  * a distribution Yahoo has not posted yet can be supplied from the verified
+    MANUAL_DISTRIBUTIONS layer below (added only when Yahoo lacks it, so nothing
+    is ever counted twice);
   * a symbol that fails keeps the value already in the file;
   * the file is only rewritten when at least 80% of the tickers came back
     fresh — a bad day upstream leaves yesterday's data in place;
@@ -59,7 +62,7 @@ TICKERS: list[tuple[str, int]] = [
     ("SPYD", 4),
     ("DIVO", 12),
     ("DGRO", 4),
-    ("HDV", 4),
+    ("HDV", 12),   # iShares moved HDV from quarterly to monthly on 2026-07-15 (first monthly ex-date)
     ("VOO", 4),
     ("SPYI", 12),
     ("QQQI", 12),
@@ -69,6 +72,28 @@ TICKERS: list[tuple[str, int]] = [
     ("PEP", 4),
     ("MO", 4),
 ]
+
+# Verified distributions used when Yahoo's chart feed is late or rounds an amount.
+# Each entry is a real ex-date + per-share amount verified against the issuer or
+# S&P Global Market Intelligence (stockanalysis.com):
+#   * no Yahoo event on that date (+/- 3 days) → the entry is ADDED (Yahoo has lagged
+#     a new payout for days: VYM 12/18, SPYI and QQQI 12/16 of 2026);
+#   * a Yahoo event exists → its amount is replaced by the verified one, so the
+#     trailing sum matches the published total to the cent (VYM $3.747 = 0.8617 +
+#     0.9795 + 0.8869 + 1.0189; Yahoo stores those older payouts rounded to 3 dp).
+# Nothing is counted twice, and once an ex-date leaves the trailing 365-day window
+# the entry simply stops applying.
+MANUAL_DISTRIBUTIONS: dict[str, list[tuple[str, float]]] = {
+    # Vanguard High Dividend Yield — four quarterly payouts to Dec 18, 2026 ($1.0189 paid Dec 22)
+    "VYM": [
+        ("2026-03-20", 0.8617), ("2026-06-18", 0.9795),
+        ("2026-09-18", 0.8869), ("2026-12-18", 1.0189),
+    ],
+    # NEOS S&P 500 High Income — Dec 16, 2026 $0.4866 (paid Dec 18)
+    "SPYI": [("2026-12-16", 0.4866)],
+    # NEOS Nasdaq-100 High Income — Dec 16, 2026 $0.5566 (paid Dec 18)
+    "QQQI": [("2026-12-16", 0.5566)],
+}
 
 # (json key, yahoo symbol, min, max, as-of key, label)
 FX_PAIRS: list[tuple[str, str, float, float, str, str]] = [
@@ -125,12 +150,15 @@ def market_date(result: dict) -> date:
     return datetime.fromtimestamp(int(ts), tz).date()
 
 
-def ttm_dividend(result: dict, asof: date) -> tuple[float, int]:
-    """Sum of distributions with an ex-date inside the last 365 days."""
+def ttm_dividend(result: dict, asof: date, symbol: str | None = None) -> tuple[float, int, date | None, list[str]]:
+    """Sum of distributions with an ex-date inside the last 365 days.
+
+    Returns (total, count, last ex-date, notes). The verified MANUAL_DISTRIBUTIONS
+    layer fills in a payout Yahoo has not posted yet.
+    """
     events = (result.get("events") or {}).get("dividends") or {}
     cutoff = asof - timedelta(days=365)
-    total = 0.0
-    count = 0
+    rows: list[tuple[date, float]] = []
     for stamp, event in events.items():
         try:
             ex_date = datetime.fromtimestamp(int(stamp), timezone.utc).date()
@@ -138,9 +166,23 @@ def ttm_dividend(result: dict, asof: date) -> tuple[float, int]:
         except (TypeError, ValueError):
             continue
         if cutoff < ex_date <= asof and amount > 0:
-            total += amount
-            count += 1
-    return total, count
+            rows.append((ex_date, amount))
+    notes: list[str] = []
+    for iso, amount in MANUAL_DISTRIBUTIONS.get(symbol or "", []):
+        ex_date = date.fromisoformat(iso)
+        if not (cutoff < ex_date <= asof):
+            continue
+        match = next((i for i, (d, _a) in enumerate(rows) if abs((d - ex_date).days) <= 3), None)
+        if match is not None:
+            if abs(rows[match][1] - amount) > 1e-9:
+                notes.append(f"  ~ {symbol}: manual amount {iso} ${amount} (Yahoo had ${rows[match][1]})")
+            rows[match] = (rows[match][0], amount)
+        else:
+            rows.append((ex_date, amount))
+            notes.append(f"  + {symbol}: manual distribution {iso} ${amount} added (Yahoo feed missing it)")
+    total = sum(a for _, a in rows)
+    last_ex = max((d for d, _ in rows), default=None)
+    return total, len(rows), last_ex, notes
 
 
 def valid_number(value, low: float, high: float) -> bool:
@@ -178,13 +220,15 @@ def build(previous: dict) -> tuple[dict, list[str], int]:
             "yieldPct": prev.get("yieldPct"),
             "asOf": prev.get("asOf"),
             "paymentsPerYear": payments,
+            "paymentsTTM": prev.get("paymentsTTM"),
+            "lastExDate": prev.get("lastExDate"),
             "status": "stale",
         }
         try:
             result = yahoo_chart(symbol)
             asof = market_date(result)
             price = float((result.get("meta") or {}).get("regularMarketPrice"))
-            div, count = ttm_dividend(result, asof)
+            div, count, last_ex, manual_notes = ttm_dividend(result, asof, symbol)
             if not valid_number(price, PRICE_MIN, PRICE_MAX):
                 raise ValueError(f"price out of range: {price!r}")
             if not valid_number(div, DIV_MIN, DIV_MAX) or count < 1:
@@ -192,11 +236,14 @@ def build(previous: dict) -> tuple[dict, list[str], int]:
             yield_pct = round(div / price * 100, 2)
             if not valid_number(yield_pct, YIELD_MIN, YIELD_MAX):
                 raise ValueError(f"yield out of range: {yield_pct!r}")
+            notes.extend(manual_notes)
             entry.update(
                 price=round(price, 2),
                 annualDividend=round(div, 4),
                 yieldPct=yield_pct,
                 asOf=asof.isoformat(),
+                paymentsTTM=count,
+                lastExDate=last_ex.isoformat() if last_ex else None,
                 status="ok",
             )
             fresh += 1
@@ -279,7 +326,9 @@ def main() -> int:
         print(
             f"  {symbol:<6} {('%.2f' % price) if price else '   —':>9}  "
             f"{('%.4f' % div) if div else '    —':>8}  "
-            f"{('%.2f%%' % yld) if yld else '   —':>7}  {t.get('asOf') or '—'}  {t['status']}"
+            f"{('%.2f%%' % yld) if yld else '   —':>7}  {t.get('asOf') or '—'}  "
+            f"{str(t.get('paymentsTTM') or '—'):>2}/{t.get('paymentsPerYear')}  "
+            f"ex {t.get('lastExDate') or '—'}  {t['status']}"
         )
     print(f"  USDKRW {data['usdkrw']} ({data['fxAsOf']})")
     print(f"  USDJPY {data['usdjpy']} ({data['jpyAsOf']})")

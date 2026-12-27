@@ -439,7 +439,7 @@ def page_configs(market: dict) -> dict:
                  "purposes — your own money coming back, with your cost basis reduced rather than the payment "
                  "taxed as income today."),
                 ("Assuming the monthly amount is fixed.",
-                 "Recent payments ran about $0.16–$0.18 a share and move with implied volatility: more in a "
+                 "Recent payments ran about $0.16–$0.19 a share and move with implied volatility: more in a "
                  "turbulent month, less in a calm one."),
                 ("Extrapolating the yield into growth.",
                  "The preset uses 0% distribution growth because the fund has no mechanism to raise the payout — "
@@ -938,11 +938,11 @@ def page_configs(market: dict) -> dict:
                  "companies return money through buybacks rather than dividends. Compare total return, not "
                  "yield, against dividend funds."),
                 ("Reading a higher yield as a dividend raise.",
-                 "VOO's yield rose when the index fell about 11% from its 2026 high; the payment did not change. "
+                 "VOO's yield rose when the index fell about 5% from its 2026 high; the payment did not change. "
                  "Yield is payout ÷ price, so a falling price lifts it."),
                 ("Expecting a managed payout.",
                  "VOO distributes whatever the 500 companies declare: quarterly amounts ran from $1.7710 to "
-                 "$1.9622, and the trailing twelve months grew about 5.5%. Watch the trailing figure, not one "
+                 "$2.0439, and the trailing twelve months grew about 9.0%. Watch the trailing figure, not one "
                  "quarter."),
                 ("Forgetting that reinvested dividends are still taxed in a taxable account.",
                  "DRIP automates the purchase; it does not defer tax. In an IRA or similar account both the "
@@ -1162,8 +1162,8 @@ def guide_configs() -> dict:
             "position and adds 50 shares at four falling prices, so you can see what averaging down buys and "
             "what it costs before you type your own numbers.</p>\n"
             "        " + average_down_table_html() + "\n"
-            '        <p>Each extra buy cuts the break-even rise — from 28.2% at the original $100 average to '
-            "7.4% if you add at $90 — but it also adds money. At $60 the same 50 shares cost $3,000 and only "
+            '        <p>Each extra buy cuts the break-even rise — from 11.1% with the original $100 average at $90 to '
+            "7.4% after adding 50 shares at $90 — but it also adds money. At $60 the same 50 shares cost $3,000 and only "
             "cut the required recovery to 44.4%, because you are averaging into a bigger position in a deeper "
             "loss. That is the trade: a lower break-even for a larger exposure.</p>\n"
             '        <p>The reverse question — “how much would it take to get my average back to $X?” — has a '
@@ -1233,7 +1233,7 @@ def guide_configs() -> dict:
                 ("monthly-dividend-goal", "Monthly Dividend Goal calculator",
                  "Turn a monthly income target into a capital target and a timeline."),
                 ("ko-dividend-calculator", "Coca-Cola (KO) dividend calculator",
-                 "A dividend grower older than any streak on the market."),
+                 "A long-running dividend grower with 64 straight years of increases."),
                 ("schd-dividend-calculator", "SCHD dividend calculator",
                  "A 3.04% trailing yield and what averaging in does to it."),
             ],

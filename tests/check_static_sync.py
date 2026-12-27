@@ -111,7 +111,12 @@ def check_ko_dates(name: str, html: str) -> None:
 
 
 def check_ja_dates(name: str, html: str) -> None:
-    allowed = {jp_date(ASOF), jp_date(JPY_DATE), "2024年10月11日"}  # SCHD 3:1 split (historical fact)
+    allowed = {
+        jp_date(ASOF), jp_date(JPY_DATE),
+        "2024年10月11日",   # SCHD 3:1 split (historical fact)
+        "2026年4月29日",    # HDV 5-for-1 split
+        "2026年6月16日",    # HDV quarterly → monthly distribution switch
+    }
     for d in set(re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", html)):
         if d not in allowed:
             fail(name, f"date {d} != {jp_date(ASOF)}")

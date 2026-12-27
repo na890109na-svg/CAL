@@ -78,7 +78,7 @@
           "name": "HDVに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝161.80円なら100万円は$6,180、株価$30.38で203.44口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,007円、特定口座（実効28.284%）なら年21,520円、月平均1,793円です。四半期分配なので1回あたり約5,380円。同じ条件を新NISA（米国10%のみ）にすると年27,006円・月2,250円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝161.80円なら100万円は$6,180、株価$30.38で203.44口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,007円、特定口座（実効28.284%）なら年21,520円、月平均1,793円です。毎月分配なので1回あたり約1,793円。同じ条件を新NISA（米国10%のみ）にすると年27,006円・月2,250円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "1,000万円を投資すると月いくらになりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "同じ条件で1,000万円なら、税引前で年300,066円、特定口座で年215,195円、月平均17,933円、1回あたり約53,799円です。月10万円の分配金を特定口座で受け取るには、利回り3.00%のこの銘柄ならおよそ5,578万円が必要という計算になります。"
+            "text": "同じ条件で1,000万円なら、税引前で年300,066円、特定口座で年215,195円、月平均17,933円、1回あたり約17,933円です。月10万円の分配金を特定口座で受け取るには、利回り3.00%のこの銘柄ならおよそ5,578万円が必要という計算になります。"
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "HDVの分配金はいつ支払われますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "四半期に1回、年4回の分配。権利確定日は3・6・9・12月が目安で、実際の入金はその数日後です。正確な支払日は運用会社の公告か証券会社の分配金予定で確認するのが確実です。なお計算機の「月平均分配金」は年間分配金を12で割った平均値なので、実際の入金のリズムとは違います。"
+            "text": "毎月1回、年12回の分配。2026年は6月15日まで四半期分配（3月17日・6月15日）でしたが、iSharesは2026年6月16日に毎月分配へ変更し、7月15日から毎月の分配が始まりました。2026年の権利落ち日は7月15日・8月19日・9月16日・10月21日・11月18日・12月15日で、支払日はその3営業日後。2027年からは原則、毎月第3水曜日が権利落ち日です。なおHDVは2026年4月29日に5対1の株式分割を行っており、分配金は分割後の1口あたり金額です。正確な支払日は運用会社の公告か証券会社の分配金予定で確認するのが確実です。なお計算機の「月平均分配金」は年間分配金を12で割った平均値なので、実際の入金のリズムとは違います。"
           }
         },
         {
@@ -162,7 +162,7 @@
       <p class="lede">HDVは生活必需品・ヘルスケア・エネルギーなど、景気に左右されにくい高配当株に絞ったETFです。円建ての手取りを計算します。</p>
       <div class="chips">
         <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>分配金利回り 3%台</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>四半期分配</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>毎月分配</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>ディフェンシブ</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 16.8 4.8 12l1.6-1.6 3.2 3.2 8-8L19.2 7.2z"/></svg>新NISA対応</span>
       </div>
@@ -177,7 +177,7 @@
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$0.91</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">147円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">3.00%</span><span class="s-note">直近12か月</span></div>
-        <div class="snap"><span class="s-label">支払頻度</span><span class="s-value">四半期</span><span class="s-note">四半期に1回、年4回の分配</span></div>
+        <div class="snap"><span class="s-label">支払頻度</span><span class="s-value">毎月</span><span class="s-note">毎月1回、年12回の分配</span></div>
       </div>
       <p class="snap-source">株価と分配金は <a href="https://stockanalysis.com/etf/hdv/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a> とiSharesの公告を2026年12月に確認した値です。</p>
     </section>
@@ -354,7 +354,7 @@
             <div><span>購入できる口数</span><b id="p100-shares">203.44口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p100-gross">30,007円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p100-net">21,520円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p100-pp">5,380円 × 4回</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p100-pp">1,793円 × 12回</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
@@ -365,7 +365,7 @@
             <div><span>購入できる口数</span><b id="p1000-shares">2,034.39口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p1000-gross">300,066円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p1000-net">215,195円</b></div>
-            <div><span>1回あたり（税引後）</span><b id="p1000-pp">53,799円 × 4回</b></div>
+            <div><span>1回あたり（税引後）</span><b id="p1000-pp">17,933円 × 12回</b></div>
           </div>
         </div>
       </div>
@@ -423,7 +423,7 @@
 
         <h2 id="today">HDV はいま、いくら分配しているか</h2>
         <p>株価は2026年12月24日の終値で$30.38、直近12か月の1口あたり分配金は$0.9116です。割ると分配金利回りは3.00%。1ドル＝161.80円で円に直すと、1口が4,915円、1年分の分配金が147円になります。</p>
-        <p>100万円を投じると$6,180、株価$30.38で203.44口を買えます。1年間の分配金は税引前30,007円、特定口座の28.284%を引くと21,520円です。月平均で1,793円、四半期分配なので1回あたり約5,380円。</p>
+        <p>100万円を投じると$6,180、株価$30.38で203.44口を買えます。1年間の分配金は税引前30,007円、特定口座の28.284%を引くと21,520円です。月平均で1,793円、毎月分配なので1回あたり約1,793円。</p>
         <p>1,000万円なら税引前300,066円、税引後215,195円、月平均17,933円になります。この数字は株価と分配金が今日のまま続くという前提の計算で、実際にはどちらも動きますし、為替も動きます。</p>
 
 
@@ -499,15 +499,15 @@
       <div class="faq">
         <details open>
           <summary>HDVに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝161.80円なら100万円は$6,180、株価$30.38で203.44口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,007円、特定口座（実効28.284%）なら年21,520円、月平均1,793円です。四半期分配なので1回あたり約5,380円。同じ条件を新NISA（米国10%のみ）にすると年27,006円・月2,250円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝161.80円なら100万円は$6,180、株価$30.38で203.44口買えます。直近12か月の分配金$0.9116をそのまま当てはめると、税引前で年30,007円、特定口座（実効28.284%）なら年21,520円、月平均1,793円です。毎月分配なので1回あたり約1,793円。同じ条件を新NISA（米国10%のみ）にすると年27,006円・月2,250円で、特定口座の約1.25倍が手元に残ります。株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>1,000万円を投資すると月いくらになりますか？</summary>
-          <div class="a"><p>同じ条件で1,000万円なら、税引前で年300,066円、特定口座で年215,195円、月平均17,933円、1回あたり約53,799円です。月10万円の分配金を特定口座で受け取るには、利回り3.00%のこの銘柄ならおよそ5,578万円が必要という計算になります。</p></div>
+          <div class="a"><p>同じ条件で1,000万円なら、税引前で年300,066円、特定口座で年215,195円、月平均17,933円、1回あたり約17,933円です。月10万円の分配金を特定口座で受け取るには、利回り3.00%のこの銘柄ならおよそ5,578万円が必要という計算になります。</p></div>
         </details>
         <details>
           <summary>HDVの分配金はいつ支払われますか？</summary>
-          <div class="a"><p>四半期に1回、年4回の分配。権利確定日は3・6・9・12月が目安で、実際の入金はその数日後です。正確な支払日は運用会社の公告か証券会社の分配金予定で確認するのが確実です。なお計算機の「月平均分配金」は年間分配金を12で割った平均値なので、実際の入金のリズムとは違います。</p></div>
+          <div class="a"><p>毎月1回、年12回の分配。2026年は6月15日まで四半期分配（3月17日・6月15日）でしたが、iSharesは2026年6月16日に毎月分配へ変更し、7月15日から毎月の分配が始まりました。2026年の権利落ち日は7月15日・8月19日・9月16日・10月21日・11月18日・12月15日で、支払日はその3営業日後。2027年からは原則、毎月第3水曜日が権利落ち日です。なおHDVは2026年4月29日に5対1の株式分割を行っており、分配金は分割後の1口あたり金額です。正確な支払日は運用会社の公告か証券会社の分配金予定で確認するのが確実です。なお計算機の「月平均分配金」は年間分配金を12で割った平均値なので、実際の入金のリズムとは違います。</p></div>
         </details>
         <details>
           <summary>税金はいくら引かれますか？</summary>
@@ -562,14 +562,14 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="vym-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">1.69%</span></span>
+          <span class="tick-top"><span class="tick-sym">VYM</span><span class="tick-yield">2.32%</span></span>
           <span class="tick-name">バンガード・ハイ・ディビデンド・イールドETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,012円</span>
+          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,389円</span>
         </a>
         <a class="tick-card" href="hdv-dividend-calculator" aria-current="page">
           <span class="tick-top"><span class="tick-sym">HDV</span><span class="tick-yield">3.00%</span></span>
           <span class="tick-name">iShares Core 高配当ETF</span>
-          <span class="tick-meta">四半期分配 ・ 100万円 → 月 1,793円</span>
+          <span class="tick-meta">毎月分配 ・ 100万円 → 月 1,793円</span>
         </a>
         <a class="tick-card" href="spyd-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">SPYD</span><span class="tick-yield">4.52%</span></span>
@@ -663,7 +663,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "HDV", "key": "hdv-dividend-calculator", "slug": "hdv-dividend-calculator", "unit": "口", "yieldPct": 3.0, "divGrowthPct": 4, "priceGrowthPct": 4, "taxPct": 28.284, "price": 30.38, "perShare": 0.9116, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 161.8};
+window.DIVICALC_PAGE = {"ticker": "HDV", "key": "hdv-dividend-calculator", "slug": "hdv-dividend-calculator", "unit": "口", "yieldPct": 3.0, "divGrowthPct": 4, "priceGrowthPct": 4, "taxPct": 28.284, "price": 30.38, "perShare": 0.9116, "paymentsPerYear": 12, "frequencyJa": "毎月分配", "fx": 161.8};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>
