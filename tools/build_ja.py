@@ -658,7 +658,7 @@ def ticker_page(t, n):
         <p>{t['intro'][1].format(**n)}</p>""",
         J.section_numbers(n),
         J.section_preset(n, t),
-        J.section_tax(n),
+        J.section_tax(n, t.get("nisa_line")),
         J.section_account(n),
         f"""
         <h2>{t['specific']['h2']}</h2>

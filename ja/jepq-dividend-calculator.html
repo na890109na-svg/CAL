@@ -258,18 +258,18 @@
             <div class="field">
               <label for="in-divgrowth">分配金の成長率（年）</label>
               <div class="input-shell">
-                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="1.5" inputmode="decimal">
+                <input id="in-divgrowth" type="number" min="0" max="50" step="0.1" value="2" inputmode="decimal">
                 <span class="affix suffix">%</span>
               </div>
-              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.1" value="1.5" aria-label="分配金の成長率のスライダー">
+              <input id="in-divgrowth-range" type="range" min="0" max="20" step="0.1" value="2" aria-label="分配金の成長率のスライダー">
             </div>
             <div class="field">
               <label for="in-pricegrowth">株価の上昇率（年）</label>
               <div class="input-shell">
-                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="3" inputmode="decimal">
+                <input id="in-pricegrowth" type="number" min="-20" max="30" step="0.1" value="4" inputmode="decimal">
                 <span class="affix suffix">%</span>
               </div>
-              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.1" value="3" aria-label="株価の上昇率のスライダー">
+              <input id="in-pricegrowth-range" type="range" min="-5" max="15" step="0.1" value="4" aria-label="株価の上昇率のスライダー">
             </div>
           </div>
 
@@ -303,8 +303,8 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label" id="out-final-label">20年後の評価額（予想）</div>
-            <div class="rh-value" id="out-final">3,289万円</div>
-            <div class="rh-sub" id="out-final-sub">32,892,233円 ・ 累計投資 820万円 ＋ 税引後の分配金 1,760万円 を再投資 ＋ 株価上昇分 709万円</div>
+            <div class="rh-value" id="out-final">3,581万円</div>
+            <div class="rh-sub" id="out-final-sub">35,806,353円 ・ 累計投資 820万円 ＋ 税引後の分配金 1,755万円 を再投資 ＋ 株価上昇分 1,006万円</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
@@ -314,23 +314,23 @@
             </div>
             <div class="stat accent">
               <div class="s-label">税引後の分配金合計</div>
-              <div class="s-value" id="out-divs">17,599,031円</div>
-              <div class="s-note" id="out-divs-note">税率 28.284% 適用 ・ 税引前 2,454万円</div>
+              <div class="s-value" id="out-divs">17,545,852円</div>
+              <div class="s-note" id="out-divs-note">税率 28.284% 適用 ・ 税引前 2,447万円</div>
             </div>
             <div class="stat accent">
               <div class="s-label">最終年の月平均分配金</div>
-              <div class="s-value" id="out-monthly">175,279円</div>
-              <div class="s-note" id="out-annual-note">年 210万円 ・ 評価額比 6.39%（税引後ベース）</div>
+              <div class="s-value" id="out-monthly">173,330円</div>
+              <div class="s-note" id="out-annual-note">年 208万円 ・ 評価額比 5.81%（税引後ベース）</div>
             </div>
             <div class="stat">
               <div class="s-label">再投資効果</div>
-              <div class="s-value" id="out-drip-gain">12,667,768円</div>
+              <div class="s-value" id="out-drip-gain">13,955,089円</div>
               <div class="s-note">現金で受け取った場合との差</div>
             </div>
           </div>
         </div>
         <div class="card card-pad" style="margin-top:16px">
-          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">月平均の分配金は 9,152円 から 175,279円 へ、20年で約 19.2倍になります（分配金を再投資した場合）。</span></p>
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">ひとこと:</strong> <span id="out-quick">月平均の分配金は 9,146円 から 173,330円 へ、20年で約 19倍になります（分配金を再投資した場合）。</span></p>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">結果をコピー</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
@@ -408,7 +408,7 @@
               <th scope="col">月平均分配金</th>
             </tr>
           </thead>
-          <tbody id="year-body"><tr><td>1年目</td><td>1,360,000円</td><td>1,506,144円</td><td>109,822円</td><td>109,822円</td><td>9,152円</td></tr><tr><td>2年目</td><td>1,720,000円</td><td>2,073,593円</td><td>155,329円</td><td>265,151円</td><td>12,944円</td></tr><tr><td>3年目</td><td>2,080,000円</td><td>2,708,467円</td><td>205,059円</td><td>470,211円</td><td>17,088円</td></tr><tr><td>4年目</td><td>2,440,000円</td><td>3,417,404円</td><td>259,344円</td><td>729,554円</td><td>21,612円</td></tr><tr><td>5年目</td><td>2,800,000円</td><td>4,207,598円</td><td>318,533円</td><td>1,048,087円</td><td>26,544円</td></tr><tr><td>6年目</td><td>3,160,000円</td><td>5,086,834円</td><td>382,999円</td><td>1,431,086円</td><td>31,917円</td></tr><tr><td>7年目</td><td>3,520,000円</td><td>6,063,529円</td><td>453,134円</td><td>1,884,220円</td><td>37,761円</td></tr><tr><td>8年目</td><td>3,880,000円</td><td>7,146,775円</td><td>529,354円</td><td>2,413,574円</td><td>44,113円</td></tr><tr><td>9年目</td><td>4,240,000円</td><td>8,346,379円</td><td>612,097円</td><td>3,025,671円</td><td>51,008円</td></tr><tr><td>10年目</td><td>4,600,000円</td><td>9,672,912円</td><td>701,825円</td><td>3,727,496円</td><td>58,485円</td></tr><tr><td>11年目</td><td>4,960,000円</td><td>11,137,755円</td><td>799,025円</td><td>4,526,522円</td><td>66,585円</td></tr><tr><td>12年目</td><td>5,320,000円</td><td>12,753,149円</td><td>904,209円</td><td>5,430,730円</td><td>75,351円</td></tr><tr><td>13年目</td><td>5,680,000円</td><td>14,532,246円</td><td>1,017,913円</td><td>6,448,643円</td><td>84,826円</td></tr><tr><td>14年目</td><td>6,040,000円</td><td>16,489,166円</td><td>1,140,702円</td><td>7,589,345円</td><td>95,059円</td></tr><tr><td>15年目</td><td>6,400,000円</td><td>18,639,051円</td><td>1,273,168円</td><td>8,862,514円</td><td>106,097円</td></tr><tr><td>16年目</td><td>6,760,000円</td><td>20,998,127円</td><td>1,415,931円</td><td>10,278,445円</td><td>117,994円</td></tr><tr><td>17年目</td><td>7,120,000円</td><td>23,583,763円</td><td>1,569,638円</td><td>11,848,083円</td><td>130,803円</td></tr><tr><td>18年目</td><td>7,480,000円</td><td>26,414,534円</td><td>1,734,968円</td><td>13,583,050円</td><td>144,581円</td></tr><tr><td>19年目</td><td>7,840,000円</td><td>29,510,293円</td><td>1,912,627円</td><td>15,495,677円</td><td>159,386円</td></tr><tr class="hl"><td>20年目</td><td>8,200,000円</td><td>32,892,233円</td><td>2,103,354円</td><td>17,599,031円</td><td>175,279円</td></tr></tbody>
+          <tbody id="year-body"><tr><td>1年目</td><td>1,360,000円</td><td>1,518,168円</td><td>109,754円</td><td>109,754円</td><td>9,146円</td></tr><tr><td>2年目</td><td>1,720,000円</td><td>2,103,739円</td><td>155,606円</td><td>265,361円</td><td>12,967円</td></tr><tr><td>3年目</td><td>2,080,000円</td><td>2,763,733円</td><td>205,707円</td><td>471,068円</td><td>17,142円</td></tr><tr><td>4年目</td><td>2,440,000円</td><td>3,505,777円</td><td>260,373円</td><td>731,440円</td><td>21,698円</td></tr><tr><td>5年目</td><td>2,800,000円</td><td>4,338,137円</td><td>319,937円</td><td>1,051,377円</td><td>26,661円</td></tr><tr><td>6年目</td><td>3,160,000円</td><td>5,269,771円</td><td>384,749円</td><td>1,436,126円</td><td>32,062円</td></tr><tr><td>7年目</td><td>3,520,000円</td><td>6,310,363円</td><td>455,175円</td><td>1,891,301円</td><td>37,931円</td></tr><tr><td>8年目</td><td>3,880,000円</td><td>7,470,378円</td><td>531,599円</td><td>2,422,900円</td><td>44,300円</td></tr><tr><td>9年目</td><td>4,240,000円</td><td>8,761,106円</td><td>614,420円</td><td>3,037,320円</td><td>51,202円</td></tr><tr><td>10年目</td><td>4,600,000円</td><td>10,194,715円</td><td>704,057円</td><td>3,741,377円</td><td>58,671円</td></tr><tr><td>11年目</td><td>4,960,000円</td><td>11,784,303円</td><td>800,946円</td><td>4,542,322円</td><td>66,745円</td></tr><tr><td>12年目</td><td>5,320,000円</td><td>13,543,951円</td><td>905,539円</td><td>5,447,861円</td><td>75,462円</td></tr><tr><td>13年目</td><td>5,680,000円</td><td>15,488,786円</td><td>1,018,307円</td><td>6,466,168円</td><td>84,859円</td></tr><tr><td>14年目</td><td>6,040,000円</td><td>17,635,037円</td><td>1,139,741円</td><td>7,605,909円</td><td>94,978円</td></tr><tr><td>15年目</td><td>6,400,000円</td><td>20,000,098円</td><td>1,270,346円</td><td>8,876,255円</td><td>105,862円</td></tr><tr><td>16年目</td><td>6,760,000円</td><td>22,602,594円</td><td>1,410,648円</td><td>10,286,904円</td><td>117,554円</td></tr><tr><td>17年目</td><td>7,120,000円</td><td>25,462,448円</td><td>1,561,191円</td><td>11,848,094円</td><td>130,099円</td></tr><tr><td>18年目</td><td>7,480,000円</td><td>28,600,951円</td><td>1,722,535円</td><td>13,570,629円</td><td>143,545円</td></tr><tr><td>19年目</td><td>7,840,000円</td><td>32,040,836円</td><td>1,895,260円</td><td>15,465,889円</td><td>157,938円</td></tr><tr class="hl"><td>20年目</td><td>8,200,000円</td><td>35,806,353円</td><td>2,079,963円</td><td>17,545,852円</td><td>173,330円</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">分配金は入力した税率を適用した税引後の金額です。「月平均分配金」はその年の分配金を12で割った平均で、実際の支払い頻度とは異なります。</p>
@@ -436,8 +436,8 @@
             </thead>
             <tbody>
               <tr><td>分配金利回り</td><td>12.66%</td><td>2026年12月24日の終値$55.57と直近12か月の分配金$7.037から計算</td></tr>
-              <tr><td>分配金の成長率</td><td>1.5%</td><td>オプションプレミアムが原資で、長期の増配は見込みにくい</td></tr>
-              <tr><td>株価の上昇率</td><td>3%</td><td>ナスダック100の成長性を一部反映しつつ上昇には上限。3%</td></tr>
+              <tr><td>分配金の成長率</td><td>2%</td><td>オプションプレミアムが原資で、長期の増配は見込みにくい</td></tr>
+              <tr><td>株価の上昇率</td><td>4%</td><td>ナスダック100の成長性を一部反映しつつ上昇には上限。4%</td></tr>
               <tr><td>税率</td><td>28.284%</td><td>特定口座の実効28.284%。新NISAなら米国10%のみ</td></tr>
             </tbody>
           </table>
@@ -470,9 +470,9 @@
         <p>初期値のまま、JEPQに100万円を入れて毎月3万円を20年間積み立て、受け取った分配金をすべて再投資する場合です。</p>
         <ul>
           <li>20年間で自分が入れるお金は<strong id="ex-contrib">8,200,000円</strong>。</li>
-          <li>分配金を再投資すると評価額は<strong id="ex-final">32,892,233円</strong>になり、そのうち<strong id="ex-divs">17,599,031円</strong>が税引後の分配金で買い増した分です。</li>
-          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">175,279円</strong>、1年目は<strong id="ex-monthly-1">9,152円</strong>から始まります。</li>
-          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">20,224,466円</strong>で止まります。</li>
+          <li>分配金を再投資すると評価額は<strong id="ex-final">35,806,353円</strong>になり、そのうち<strong id="ex-divs">17,545,852円</strong>が税引後の分配金で買い増した分です。</li>
+          <li>20年目の月平均分配金（税引後）は<strong id="ex-monthly">173,330円</strong>、1年目は<strong id="ex-monthly-1">9,146円</strong>から始まります。</li>
+          <li>分配金を現金で受け取るだけなら<strong id="ex-nodrip">21,851,264円</strong>で止まります。</li>
         </ul>
         <p>この文の数字は、上の計算機の初期値から計算したものです。「初期値に戻す」を押せば同じ値に戻り、入力を変えれば表・グラフ・この文章の数字が一緒に動きます。再投資と現金受け取りの差は、分配金をもう一度株に変えるかどうか、その一点から生まれます。</p>
 
@@ -663,7 +663,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq-dividend-calculator", "slug": "jepq-dividend-calculator", "unit": "口", "yieldPct": 12.66, "divGrowthPct": 1.5, "priceGrowthPct": 3, "taxPct": 28.284, "price": 55.57, "perShare": 7.037, "paymentsPerYear": 12, "frequencyJa": "毎月分配", "fx": 161.8};
+window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq-dividend-calculator", "slug": "jepq-dividend-calculator", "unit": "口", "yieldPct": 12.66, "divGrowthPct": 2, "priceGrowthPct": 4, "taxPct": 28.284, "price": 55.57, "perShare": 7.037, "paymentsPerYear": 12, "frequencyJa": "毎月分配", "fx": 161.8};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>
