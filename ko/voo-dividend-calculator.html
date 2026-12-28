@@ -77,7 +77,7 @@
           "name": "VOO에 1,000만 원을 넣으면 월 배당금이 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "환율 1,333원 기준으로 1,000만 원은 $7,502이고, 주가 $680.68로 11.02주를 살 수 있습니다. 최근 12개월 배당 $7.70를 그대로 적용하면 세전 연 113,137원, 배당소득세 15.0%를 뗀 세후 96,166원입니다. 분기배당이므로 1회 지급액은 약 24,042원, 월평균으로는 8,014원입니다. VOO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
+            "text": "환율 1,339원 기준으로 1,000만 원은 $7,468이고, 주가 $679.22로 11.00주를 살 수 있습니다. 최근 12개월 배당 $7.70를 그대로 적용하면 세전 연 113,380원, 배당소득세 15.0%를 뗀 세후 96,373원입니다. 분기배당이므로 1회 지급액은 약 24,093원, 월평균으로는 8,031원입니다. VOO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "VOO에 1억 원을 넣으면 월 얼마를 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "같은 조건에서 1억 원이면 세전 연 1,131,369원, 세후 연 961,663원, 월평균 80,139원입니다. 분기배당 기준 1회 지급액은 약 240,416원입니다. VOO보다 배당률이 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커집니다."
+            "text": "같은 조건에서 1억 원이면 세전 연 1,133,801원, 세후 연 963,730원, 월평균 80,311원입니다. 분기배당 기준 1회 지급액은 약 240,933원입니다. VOO보다 배당률이 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커집니다."
           }
         },
         {
@@ -170,14 +170,14 @@
   <div class="container" id="calculator">
     <section class="snapshot" aria-label="VOO 현재 지표">
       <div class="snap-grid">
-        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$680.68</span><span class="s-note" id="snap-price-date">2026-12-24 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">907,346원</span><span class="s-note" id="snap-fx">1,333원 / $1</span></div>
+        <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$679.22</span><span class="s-note" id="snap-price-date">2026-12-28 종가</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">909,476원</span><span class="s-note" id="snap-fx">1,339원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$7.70</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">10,265원</span><span class="s-note">주당</span></div>
+        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">10,312원</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">1.13%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">분기</span><span class="s-note">분기 1회, 연 4회 지급</span></div>
       </div>
-      <p class="snap-source">배당과 주가는 <a href="https://stockanalysis.com/etf/voo/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a>과 운용사 공시를 2026-12-24에 확인했습니다.</p>
+      <p class="snap-source">배당과 주가는 <a href="https://stockanalysis.com/etf/voo/dividend/" rel="nofollow noopener" target="_blank">stockanalysis.com</a>과 운용사 공시를 2026-12-28에 확인했습니다.</p>
     </section>
 
     <div class="calc-layout">
@@ -211,11 +211,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1333" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1339" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1333" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-26 기준 1,332.78원을 반올림한 1,333원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1339" aria-label="환율 슬라이더">
+              <p class="hint">2026-12-28 기준 1,338.70원을 반올림한 1,339원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -235,7 +235,7 @@
               <span class="affix suffix">%</span>
             </div>
             <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="1.13" aria-label="배당률 슬라이더">
-            <p class="hint">2026-12-24 종가 $680.68와 12개월 배당 $7.70로 계산한 1.13%입니다. 더 최신 수치가 있으면 바꿔 넣으세요.</p>
+            <p class="hint">2026-12-28 종가 $679.22와 12개월 배당 $7.70로 계산한 1.13%입니다. 더 최신 수치가 있으면 바꿔 넣으세요.</p>
           </div>
 
           <div class="field-row">
@@ -332,24 +332,24 @@
       <div class="pay-grid">
         <div class="pay-card card card-pad">
           <p class="pay-head"><strong>1,000만 원</strong><span class="tag">세후 기준</span></p>
-          <div class="pay-hero"><span id="p10m-monthly">8,014원</span><small>월평균 실수령액(세후)</small></div>
+          <div class="pay-hero"><span id="p10m-monthly">8,031원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p10m-usd">약 $7,502 (1,333원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p10m-shares">11.02주</b></div>
-            <div><span>연 배당금(세전)</span><b id="p10m-gross">113,137원</b></div>
-            <div><span>연 배당금(세후)</span><b id="p10m-net">96,166원</b></div>
-            <div><span>1회 지급액(세후)</span><b id="p10m-pp">24,042원 × 4회</b></div>
+            <div><span>환산 금액</span><b id="p10m-usd">약 $7,468 (1,339원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p10m-shares">11.00주</b></div>
+            <div><span>연 배당금(세전)</span><b id="p10m-gross">113,380원</b></div>
+            <div><span>연 배당금(세후)</span><b id="p10m-net">96,373원</b></div>
+            <div><span>1회 지급액(세후)</span><b id="p10m-pp">24,093원 × 4회</b></div>
           </div>
         </div>
         <div class="pay-card card card-pad hl">
           <p class="pay-head"><strong>1억 원</strong><span class="tag">세후 기준</span></p>
-          <div class="pay-hero"><span id="p1e-monthly">80,139원</span><small>월평균 실수령액(세후)</small></div>
+          <div class="pay-hero"><span id="p1e-monthly">80,311원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p1e-usd">약 $75,019 (1,333원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p1e-shares">110.21주</b></div>
-            <div><span>연 배당금(세전)</span><b id="p1e-gross">1,131,369원</b></div>
-            <div><span>연 배당금(세후)</span><b id="p1e-net">961,663원</b></div>
-            <div><span>1회 지급액(세후)</span><b id="p1e-pp">240,416원 × 4회</b></div>
+            <div><span>환산 금액</span><b id="p1e-usd">약 $74,683 (1,339원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p1e-shares">109.95주</b></div>
+            <div><span>연 배당금(세전)</span><b id="p1e-gross">1,133,801원</b></div>
+            <div><span>연 배당금(세후)</span><b id="p1e-net">963,730원</b></div>
+            <div><span>1회 지급액(세후)</span><b id="p1e-pp">240,933원 × 4회</b></div>
           </div>
         </div>
       </div>
@@ -406,9 +406,9 @@
         <p>배당률은 1.13%로 낮습니다. 배당만 보고 고르는 상품은 아니지만, 배당을 재투자하면 20년 뒤에는 다른 그림이 됩니다. 배당금 계산기로 확인해야 할 것은 '지금 얼마 받나'보다 '재투자했을 때 배당이 얼마까지 커지나'입니다.</p>
 
         <h2 id="today">VOO는 지금 얼마를 지급하나</h2>
-        <p>주가는 2026-12-24 종가 $680.68이고, 최근 12개월 동안 주당 $7.70를 지급했습니다. 나누면 배당률은 1.13%입니다. 원화로 바꾸면 1주에 약 907,346원, 1년 배당은 약 10,265원입니다(환율 1,333원 기준).</p>
-        <p>1,000만 원을 넣는다고 가정하면 환율 1,333원에서 $7,502이 되고, 주가 $680.68로는 11.02주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 113,137원, 배당소득세 15.0%를 떼면 96,166원입니다. 월평균으로 나누면 8,014원, 분기배당이므로 1회 지급액은 24,042원 정도입니다.</p>
-        <p>VOO에 1억 원을 넣으면 세전 연 1,131,369원, 세후 961,663원, 월평균 80,139원입니다. 다만 이 숫자는 2026-12-24의 주가와 최근 12개월 배당이 그대로 이어진다고 볼 때의 산수이므로, 실제 입금액은 계속 달라집니다.</p>
+        <p>주가는 2026-12-28 종가 $679.22이고, 최근 12개월 동안 주당 $7.70를 지급했습니다. 나누면 배당률은 1.13%입니다. 원화로 바꾸면 1주에 약 909,476원, 1년 배당은 약 10,312원입니다(환율 1,339원 기준).</p>
+        <p>1,000만 원을 넣는다고 가정하면 환율 1,339원에서 $7,468이 되고, 주가 $679.22로는 11.00주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 113,380원, 배당소득세 15.0%를 떼면 96,373원입니다. 월평균으로 나누면 8,031원, 분기배당이므로 1회 지급액은 24,093원 정도입니다.</p>
+        <p>VOO에 1억 원을 넣으면 세전 연 1,133,801원, 세후 963,730원, 월평균 80,311원입니다. 다만 이 숫자는 2026-12-28의 주가와 최근 12개월 배당이 그대로 이어진다고 볼 때의 산수이므로, 실제 입금액은 계속 달라집니다.</p>
 
 
         <h2 id="preset">VOO 계산기의 기본 가정</h2>
@@ -419,7 +419,7 @@
               <tr><th scope="col">가정</th><th scope="col">기본값</th><th scope="col">왜 이 값인가</th></tr>
             </thead>
             <tbody>
-              <tr><td>배당률</td><td>1.13%</td><td>2026-12-24 종가 $680.68과 최근 12개월 주당 배당 $7.701로 계산</td></tr>
+              <tr><td>배당률</td><td>1.13%</td><td>2026-12-28 종가 $679.22과 최근 12개월 주당 배당 $7.701로 계산</td></tr>
               <tr><td>배당 성장률</td><td>5.5%</td><td>S&amp;P500 배당의 장기 성장률을 반영. 최근 10년 증가 속도는 연 5~7%</td></tr>
               <tr><td>주가 상승률</td><td>6%</td><td>미국 대형주 장기 주가 상승률의 중립 가정. 낙관적으로 잡지 않음</td></tr>
               <tr><td>배당소득세</td><td>15.0%</td><td>미국 원천징수 15.0%. 양도차익 과세(22%)는 별도</td></tr>
@@ -431,7 +431,7 @@
 
         <h2 id="tax">VOO 한국 투자자 실수령액: 배당소득세 15.0%</h2>
         <p>미국에 상장된 ETF 종목 VOO의 배당금은 미국에서 먼저 15%가 원천징수됩니다. VOO 배당에는 한국 배당소득세 15.4%(소득세 14%＋지방소득세 1.4%)가 매겨지지만, 외국납부세액공제로 미국에서 낸 15%가 상계되어 연 금융소득 2,000만 원 이하에서는 국내에서 추가로 원천징수되는 세금이 없습니다.</p>
-        <p>VOO만으로 금융소득 2,000만 원을 넘으려면 원화로 약 17억 6,777만원이 필요하고, 이 선을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 그래서 VOO 계산기의 기본 세율은 15.0%입니다. 세율 칸에 0을 넣으면 VOO를 세금이 붙지 않는 계좌에 담았다고 가정한 결과를 볼 수 있습니다.</p>
+        <p>VOO만으로 금융소득 2,000만 원을 넘으려면 원화로 약 17억 6,397만원이 필요하고, 이 선을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 그래서 VOO 계산기의 기본 세율은 15.0%입니다. 세율 칸에 0을 넣으면 VOO를 세금이 붙지 않는 계좌에 담았다고 가정한 결과를 볼 수 있습니다.</p>
         <p>참고로 VOO 같은 미국 상장 상품 대신 국내 상장 미국 배당 ETF를 고르면 펀드에서 미국 세금이 먼저 빠지고 2025년부터 분배금 원천징수 시 외국납부세액 일부를 공제합니다. 미국 상장 상품의 세금 계산과 ISA·연금저축 조건은 <a href="./#tax">배당소득세·계좌 가이드</a>에 정리했습니다.</p>
 
 
@@ -465,7 +465,7 @@
         <p>환율은 오늘 값 하나로 고정하므로, 원/달러가 움직일 때 VOO의 원화 수익이 어떻게 달라지는지는 반영하지 않았습니다. 배당률과 배당 성장률은 과거 수치와 가정이고 세율은 15.0% 단일 값이라, 금융소득종합과세(연 2,000만 원 초과), 해외주식 양도소득세(연 250만 원 공제 후 22%), 증권사 수수료와 환전 스프레드, VOO의 분배금 성격 변화는 들어 있지 않습니다. VOO의 결과는 예측이 아니라 가정을 숫자로 바꾼 것입니다.</p>
 
         <div class="callout">
-          <p><strong>VOO 페이지는 투자 조언이 아닙니다.</strong> VOO의 배당률·주가·환율은 2026-12-24 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
+          <p><strong>VOO 페이지는 투자 조언이 아닙니다.</strong> VOO의 배당률·주가·환율은 2026-12-28 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
         </div>
       </div>
     </section>
@@ -479,11 +479,11 @@
       <div class="faq">
         <details open>
           <summary>VOO에 1,000만 원을 넣으면 월 배당금이 얼마인가요?</summary>
-          <div class="a"><p>환율 1,333원 기준으로 1,000만 원은 $7,502이고, 주가 $680.68로 11.02주를 살 수 있습니다. 최근 12개월 배당 $7.70를 그대로 적용하면 세전 연 113,137원, 배당소득세 15.0%를 뗀 세후 96,166원입니다. 분기배당이므로 1회 지급액은 약 24,042원, 월평균으로는 8,014원입니다. VOO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
+          <div class="a"><p>환율 1,339원 기준으로 1,000만 원은 $7,468이고, 주가 $679.22로 11.00주를 살 수 있습니다. 최근 12개월 배당 $7.70를 그대로 적용하면 세전 연 113,380원, 배당소득세 15.0%를 뗀 세후 96,373원입니다. 분기배당이므로 1회 지급액은 약 24,093원, 월평균으로는 8,031원입니다. VOO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
         </details>
         <details>
           <summary>VOO에 1억 원을 넣으면 월 얼마를 받나요?</summary>
-          <div class="a"><p>같은 조건에서 1억 원이면 세전 연 1,131,369원, 세후 연 961,663원, 월평균 80,139원입니다. 분기배당 기준 1회 지급액은 약 240,416원입니다. VOO보다 배당률이 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커집니다.</p></div>
+          <div class="a"><p>같은 조건에서 1억 원이면 세전 연 1,133,801원, 세후 연 963,730원, 월평균 80,311원입니다. 분기배당 기준 1회 지급액은 약 240,933원입니다. VOO보다 배당률이 높은 상품으로 바꾸면 금액은 커지지만 그만큼 원금 변동 위험도 커집니다.</p></div>
         </details>
         <details>
           <summary>VOO 배당은 언제 지급되나요?</summary>
@@ -513,17 +513,17 @@
       <div class="rel-grid">
         <a class="rel-card" href="schd-dividend-calculator">
           <h3>SCHD · 슈왑 미국 배당주 ETF</h3>
-          <p>배당률 3.04%, 분기배당. 1,000만 원이면 세후 월 21,502원.</p>
+          <p>배당률 3.03%, 분기배당. 1,000만 원이면 세후 월 21,435원.</p>
           <p class="small"><span class="arrow">→</span> SCHD 계산하기</p>
         </a>
         <a class="rel-card" href="jepi-dividend-calculator">
           <h3>JEPI · JP모건 에쿼티 프리미엄 인컴 ETF</h3>
-          <p>배당률 8.07%, 월배당. 1,000만 원이면 세후 월 57,128원.</p>
+          <p>배당률 8.06%, 월배당. 1,000만 원이면 세후 월 57,058원.</p>
           <p class="small"><span class="arrow">→</span> JEPI 계산하기</p>
         </a>
         <a class="rel-card" href="realty-income-dividend-calculator">
           <h3>O · 리얼티인컴</h3>
-          <p>배당률 5.43%, 월배당. 1,000만 원이면 세후 월 38,460원.</p>
+          <p>배당률 5.41%, 월배당. 1,000만 원이면 세후 월 38,351원.</p>
           <p class="small"><span class="arrow">→</span> O 계산하기</p>
         </a>
         <a class="rel-card" href="./">
@@ -542,57 +542,57 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="schd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.04%</span></span>
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.03%</span></span>
           <span class="tick-name">슈왑 미국 배당주 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 21,502원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 21,435원</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.07%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.06%</span></span>
           <span class="tick-name">JP모건 에쿼티 프리미엄 인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 57,128원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 57,058원</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.66%</span></span>
           <span class="tick-name">JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 89,698원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 89,682원</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.43%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.41%</span></span>
           <span class="tick-name">리얼티인컴</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 38,460원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 38,351원</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator" aria-current="page">
           <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.13%</span></span>
           <span class="tick-name">뱅가드 S&amp;P500 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 8,014원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 8,031원</span>
         </a>
         <a class="tick-card" href="spyi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.27%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.28%</span></span>
           <span class="tick-name">NEOS S&amp;P500 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 86,901원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 87,003원</span>
         </a>
         <a class="tick-card" href="qqqi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">14.85%</span></span>
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">14.88%</span></span>
           <span class="tick-name">NEOS 나스닥100 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 105,186원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 105,373원</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.30%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.20%</span></span>
           <span class="tick-name">메인스트리트 캐피탈</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 51,734원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 51,031원</span>
         </a>
         <a class="tick-card" href="vig-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.56%</span></span>
           <span class="tick-name">뱅가드 배당성장 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 11,069원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 11,060원</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.25%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.23%</span></span>
           <span class="tick-name">코카콜라</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 15,963원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 15,830원</span>
         </a>
       </div>
-      <p class="hint">배당률은 2026-12-24 기준값입니다. 투자 조언이 아닙니다.</p>
+      <p class="hint">배당률은 2026-12-28 기준값입니다. 투자 조언이 아닙니다.</p>
     </section>
 
   </div>
@@ -643,7 +643,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "VOO", "key": "voo-dividend-calculator", "slug": "voo-dividend-calculator", "yieldPct": 1.13, "divGrowthPct": 5.5, "priceGrowthPct": 6, "taxPct": 15.0, "price": 680.68, "perShare": 7.701, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1333};
+window.DIVICALC_PAGE = {"ticker": "VOO", "key": "voo-dividend-calculator", "slug": "voo-dividend-calculator", "yieldPct": 1.13, "divGrowthPct": 5.5, "priceGrowthPct": 6, "taxPct": 15.0, "price": 679.22, "perShare": 7.701, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1339};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

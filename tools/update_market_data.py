@@ -93,6 +93,8 @@ MANUAL_DISTRIBUTIONS: dict[str, list[tuple[str, float]]] = {
     "SPYI": [("2026-12-16", 0.4866)],
     # NEOS Nasdaq-100 High Income — Dec 16, 2026 $0.5566 (paid Dec 18)
     "QQQI": [("2026-12-16", 0.5566)],
+    # Altria Group — Dec 28, 2026 $1.11 ex-date (declared Dec 16, record Dec 28, paid Jan 11, 2027)
+    "MO": [("2026-12-28", 1.11)],
 }
 
 # (json key, yahoo symbol, min, max, as-of key, label)
