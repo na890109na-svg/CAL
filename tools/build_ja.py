@@ -418,14 +418,18 @@ def chart_and_table():
 """
 
 
-def article(blocks):
+def article(blocks, ticker=None):
     inner = "\n".join(blocks)
+    if ticker:
+        lead = f"<strong>{ticker} のページは投資助言ではありません。</strong>{ticker} の分配金利回り・株価・為替は{FX_DATE}時点で確認した値で、読む時点では変わっています。"
+    else:
+        lead = f"<strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は{FX_DATE}時点で確認した値で、読む時点では変わっています。"
     return f"""
     <section class="section">
       <div class="article">
 {inner}
         <div class="callout">
-          <p><strong>このページは投資助言ではありません。</strong>分配金利回り・株価・為替は{FX_DATE}時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p>{lead}成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -664,6 +668,7 @@ def ticker_page(t, n):
         <h2>{t['specific']['h2']}</h2>
         <p>{t['specific']['paras'][0]}</p>
         <p>{t['specific']['paras'][1]}</p>""",
+        J.section_points(n),
         J.section_example(n),
         *([J.section_deep(n, t)] if "deep" in t else []),
         J.section_limits(n),
@@ -724,7 +729,7 @@ def ticker_page(t, n):
         + results()
         + payout_cards(n)
         + chart_and_table()
-        + article(body_blocks)
+        + article(body_blocks, n["ticker"])
         + faq_block(faq_html)
         + related(slug)
         + ticker_grid(slug, "人気10銘柄の配当金計算ツール")
@@ -840,8 +845,8 @@ def hub_page():
         <p>計算は1か月単位で進みます。今月受け取った分配金が来月の株を買い、その株がまた分配金を生む。1年単位でざっくり計算すると20年後に大きくずれるため、月単位で回して表とグラフにそのまま出しています。分配金の再投資を切れば、同じ条件で現金として受け取った場合の結果が並びます。</p>
         <p>日本の投資家にとって重要なのは、税金と為替です。この計算ツールは特定口座（源泉徴収あり）の実効税率28.284%を初期値にして、結果をすべて円で表示します。ドル円レートの欄は米国株の株価と分配金を円に換算するのに使い、銘柄別ページでは100万円・1,000万円を投資したときの税引後の手取りまでその場で確認できます。分配金はドルで入りますが、生活費は円で払うので、両方の数字を並べて見る必要があります。</p>
         """,
-        J.section_tax(n),
-        J.section_account(n),
+        J.section_tax(n, full=True),
+        J.section_account(n, full=True),
         f"""
         <h2 id="compare">人気10銘柄を、数字で比べる</h2>
         <p>利回りだけを見ればJEPQやJEPIが圧倒的です。ただし利回りの高い商品は、その分だけ元本の変動が大きく、分配金の性格も異なります。下の表は100万円と1,000万円を投資したときの、特定口座（実効28.284%）での月平均の手取りを同じ条件で並べたものです。</p>
@@ -860,7 +865,7 @@ def hub_page():
         <p>ドル円レートは{J.jp_date(FX_DATE)}時点のレートを初期値にしています。計算機の上のレート欄を書き換えれば、買える株数と円換算の株価がすぐ計算し直されます。円での投資額を基準にした場合、分配金は「投資額 × 利回り」で決まるので、レートを変えても円での分配金額は変わりません。変わるのは、同じ円で買える株数と、将来ドルの分配金を円に換えるときの価値です。</p>
         """,
         J.deep_section(n, J.HUB_DEEP, n_yield, TAX, J.TICKERS[3]["div_growth"]),
-        J.section_limits(n),
+        J.section_limits(n, full=True),
     ]
 
     page = {

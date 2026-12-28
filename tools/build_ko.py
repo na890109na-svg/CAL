@@ -379,14 +379,18 @@ def chart_and_table():
 """
 
 
-def article(blocks):
+def article(blocks, ticker=None):
     inner = "\n".join(blocks)
+    if ticker:
+        lead = f"<strong>{ticker} 페이지는 투자 조언이 아닙니다.</strong> {ticker}의 배당률·주가·환율은 {K.ASOF} 기준 값으로, 읽는 시점에는 달라져 있습니다. "
+    else:
+        lead = f"<strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 {K.ASOF} 기준 값으로, 읽는 시점에는 달라져 있습니다. "
     return f"""
     <section class="section">
       <div class="article">
 {inner}
         <div class="callout">
-          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 {K.ASOF} 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
+          <p>{lead}성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
         </div>
       </div>
     </section>
@@ -619,6 +623,7 @@ def ticker_page(t):
         <h2>{t['specific']['h2']}</h2>
         <p>{t['specific']['paras'][0]}</p>
         <p>{t['specific']['paras'][1]}</p>""",
+        K.section_points(n),
         K.section_example(n),
         *([K.section_deep(n, t)] if "deep" in t else []),
         K.section_limits(n),
@@ -670,7 +675,7 @@ def ticker_page(t):
         + results()
         + payout_cards(n)
         + chart_and_table()
-        + article(body_blocks)
+        + article(body_blocks, n["ticker"])
         + faq_block(faq_html)
         + related(t["slug"])
         + ticker_grid(t["slug"], "서학개미 인기 10종 배당금 계산기")
@@ -803,8 +808,8 @@ def hub_page():
         <p>계산기는 매달 단위로 움직입니다. 이번 달에 받은 배당이 다음 달 주식을 사고, 그 주식이 다시 배당을 만듭니다. 1년 단위로 어림하면 20년 뒤에 눈에 띄게 틀어지기 때문에, 월 단위로 굴려서 표와 차트에 그대로 보여줍니다. 배당 재투자를 끄면 같은 조건에서 배당을 현금으로만 받았을 때의 결과가 나옵니다.</p>
         <p>한국 투자자에게 중요한 것은 세금과 환율입니다. 이 계산기는 미국 원천징수 15.0%를 기본값으로 두고 결과를 모두 원화로 보여줍니다. 한국 주식 배당은 15.4%로 바꿔 계산할 수 있고, 국내 상장 미국 배당 ETF의 세금은 아래 '배당소득세' 절에서 다룹니다. 환율 칸은 미국 종목의 주가와 배당을 원화로 환산할 때 쓰이고, 종목별 페이지에서는 1,000만 원·1억 원을 넣었을 때의 세후 실수령액까지 바로 확인할 수 있습니다. 미국 배당은 달러로 들어오지만 생활비는 원화로 쓰기 때문에, 두 숫자를 함께 봐야 실제 감이 잡힙니다.</p>
         """,
-        K.section_tax(n),
-        K.section_account(n, table_pos="below"),
+        K.section_tax(n, full=True),
+        K.section_account(n, table_pos="below", full=True),
         f"""
         <h2 id="compare">서학개미 인기 10종, 숫자로 비교</h2>
         <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 {K.FX:,}원, 세율은 {K.TAX:.1f}%를 적용했습니다.</p>
@@ -817,7 +822,7 @@ def hub_page():
         <p>환율은 {K.FX_SOURCE}을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         """,
         K.deep_section(n, K.HUB_DEEP, K.TICKERS[0]["yield"], K.TAX, K.TICKERS[0]["div_growth"]),
-        K.section_limits(n),
+        K.section_limits(n, full=True),
     ]
 
     # 비교 표
