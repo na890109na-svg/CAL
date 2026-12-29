@@ -97,7 +97,7 @@
           "name": "1,000만 원으로 월 10만 원 배당을 받으려면 어떻게 해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "세후 월 10만 원은 연 120만 원, 세율 15.0% 기준 세전으로는 약 141만 원입니다. 배당률 3%대 상품(SCHD, 3.03%)이라면 약 4,700만 원, 8%대 상품(JEPI, 8.06%)이라면 약 1,800만 원이 필요합니다. 배당률이 높을수록 필요한 자본은 줄지만 원금 변동과 분배금 지속성 위험이 커집니다."
+            "text": "세후 월 10만 원은 연 120만 원, 세율 15.0% 기준 세전으로는 약 141만 원입니다. 배당률 3%대 상품(SCHD, 3.02%)이라면 약 4,700만 원, 8%대 상품(JEPI, 8.06%)이라면 약 1,800만 원이 필요합니다. 배당률이 높을수록 필요한 자본은 줄지만 원금 변동과 분배금 지속성 위험이 커집니다."
           }
         },
         {
@@ -198,16 +198,16 @@
           <p class="field-label" id="presets-label">빠른 선택 <span class="tag">참고용</span></p>
           <div class="presets" role="group" aria-labelledby="presets-label">
             <button type="button" class="preset" data-preset="schd" aria-pressed="true">
-              <span class="p-name">SCHD</span><span class="p-meta">3.03% 배당률 · 성장 5%</span>
+              <span class="p-name">SCHD</span><span class="p-meta">3.02% 배당률 · 성장 5%</span>
             </button>
             <button type="button" class="preset" data-preset="jepi" aria-pressed="false">
               <span class="p-name">JEPI</span><span class="p-meta">8.06% 배당률 · 월배당</span>
             </button>
             <button type="button" class="preset" data-preset="voo" aria-pressed="false">
-              <span class="p-name">VOO</span><span class="p-meta">1.13% 배당률 · S&amp;P500</span>
+              <span class="p-name">VOO</span><span class="p-meta">1.14% 배당률 · S&amp;P500</span>
             </button>
             <button type="button" class="preset" data-preset="o" aria-pressed="false">
-              <span class="p-name">O · 리얼티인컴</span><span class="p-meta">5.41% 배당률 · 월배당</span>
+              <span class="p-name">O · 리얼티인컴</span><span class="p-meta">5.45% 배당률 · 월배당</span>
             </button>
           </div>
           <p class="hint" style="margin:-8px 0 18px">실제 배당률을 불러온 프리셋입니다. 선택 후에도 모든 값을 직접 바꿀 수 있습니다.</p>
@@ -236,11 +236,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1339" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1332" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1339" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-28 기준 1,338.70원을 반올림한 1,339원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1332" aria-label="환율 슬라이더">
+              <p class="hint">2026-12-29 기준 1,331.71원을 반올림한 1,332원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -256,11 +256,11 @@
           <div class="field">
             <label for="in-yield">연 배당률</label>
             <div class="input-shell">
-              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.03" inputmode="decimal">
+              <input id="in-yield" type="number" min="0" max="30" step="0.01" value="3.02" inputmode="decimal">
               <span class="affix suffix">%</span>
             </div>
-            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.03" aria-label="배당률 슬라이더">
-            <p class="hint">SCHD의 최근 12개월 배당률 3.03%로 시작합니다. 원하는 배당률로 바꿔보세요.</p>
+            <input id="in-yield-range" type="range" min="0" max="20" step="0.05" value="3.02" aria-label="배당률 슬라이더">
+            <p class="hint">SCHD의 최근 12개월 배당률 3.02%로 시작합니다. 원하는 배당률로 바꿔보세요.</p>
           </div>
 
           <div class="field-row">
@@ -312,8 +312,8 @@
         <div class="card">
           <div class="result-hero">
             <div class="rh-label" id="out-final-label">20년 후 예상 평가액</div>
-            <div class="rh-value" id="out-final">2.08억원</div>
-            <div class="rh-sub" id="out-final-sub">208,029,935원 · 총 투입 8,200만원 + 세후 배당 4,284만원 재투자 + 주가 상승분 8,319만원</div>
+            <div class="rh-value" id="out-final">2.078억원</div>
+            <div class="rh-sub" id="out-final-sub">207,790,414원 · 총 투입 8,200만원 + 세후 배당 4,267만원 재투자 + 주가 상승분 8,313만원</div>
           </div>
           <div class="stat-grid">
             <div class="stat">
@@ -323,23 +323,23 @@
             </div>
             <div class="stat accent">
               <div class="s-label">세후 배당 합계</div>
-              <div class="s-value" id="out-divs">42,839,666원</div>
-              <div class="s-note" id="out-divs-note">세율 15.0% 적용 · 세전 5,040만원</div>
+              <div class="s-value" id="out-divs">42,665,001원</div>
+              <div class="s-note" id="out-divs-note">세율 15.0% 적용 · 세전 5,019만원</div>
             </div>
             <div class="stat accent">
               <div class="s-label">마지막 해 월 배당금</div>
-              <div class="s-value" id="out-monthly">415,536원</div>
-              <div class="s-note" id="out-annual-note">연 499만원 · 평가액 대비 2.40% (세후 기준)</div>
+              <div class="s-value" id="out-monthly">413,702원</div>
+              <div class="s-note" id="out-annual-note">연 496만원 · 평가액 대비 2.39% (세후 기준)</div>
             </div>
             <div class="stat">
               <div class="s-label">재투자 효과</div>
-              <div class="s-value" id="out-drip-gain">25,625,015원</div>
+              <div class="s-value" id="out-drip-gain">25,498,137원</div>
               <div class="s-note">현금으로 받았을 때와의 차이</div>
             </div>
           </div>
         </div>
         <div class="card card-pad" style="margin-top:16px">
-          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">한 줄 요약:</strong> <span id="out-quick">월 배당금이 25,217원에서 415,536원으로 20년 동안 약 16.5배 늘어납니다 — 배당을 계속 재투자했을 때 기준입니다.</span></p>
+          <p class="small" style="margin:0 0 8px;color:var(--muted)"><strong style="color:var(--navy)">한 줄 요약:</strong> <span id="out-quick">월 배당금이 25,133원에서 413,702원으로 20년 동안 약 16.5배 늘어납니다 — 배당을 계속 재투자했을 때 기준입니다.</span></p>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">결과 복사</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">기본값으로 되돌리기</button>
@@ -385,7 +385,7 @@
               <th scope="col">월 배당금</th>
             </tr>
           </thead>
-          <tbody id="year-body"><tr><td>1년</td><td>13,600,000원</td><td>14,490,850원</td><td>302,608원</td><td>302,608원</td><td>25,217원</td></tr><tr><td>2년</td><td>17,200,000원</td><td>19,325,902원</td><td>419,621원</td><td>722,229원</td><td>34,968원</td></tr><tr><td>3년</td><td>20,800,000원</td><td>24,531,536원</td><td>545,602원</td><td>1,267,831원</td><td>45,467원</td></tr><tr><td>4년</td><td>24,400,000원</td><td>30,136,155원</td><td>681,239원</td><td>1,949,070원</td><td>56,770원</td></tr><tr><td>5년</td><td>28,000,000원</td><td>36,170,341원</td><td>827,272원</td><td>2,776,342원</td><td>68,939원</td></tr><tr><td>6년</td><td>31,600,000원</td><td>42,667,017원</td><td>984,498원</td><td>3,760,840원</td><td>82,041원</td></tr><tr><td>7년</td><td>35,200,000원</td><td>49,661,630원</td><td>1,153,774원</td><td>4,914,615원</td><td>96,148원</td></tr><tr><td>8년</td><td>38,800,000원</td><td>57,192,345원</td><td>1,336,025원</td><td>6,250,639원</td><td>111,335원</td></tr><tr><td>9년</td><td>42,400,000원</td><td>65,300,252원</td><td>1,532,244원</td><td>7,782,883원</td><td>127,687원</td></tr><tr><td>10년</td><td>46,000,000원</td><td>74,029,589원</td><td>1,743,502원</td><td>9,526,385원</td><td>145,292원</td></tr><tr><td>11년</td><td>49,600,000원</td><td>83,427,986원</td><td>1,970,952원</td><td>11,497,337원</td><td>164,246원</td></tr><tr><td>12년</td><td>53,200,000원</td><td>93,546,723원</td><td>2,215,835원</td><td>13,713,172원</td><td>184,653원</td></tr><tr><td>13년</td><td>56,800,000원</td><td>104,441,010원</td><td>2,479,487원</td><td>16,192,660원</td><td>206,624원</td></tr><tr><td>14년</td><td>60,400,000원</td><td>116,170,290원</td><td>2,763,347원</td><td>18,956,007원</td><td>230,279원</td></tr><tr><td>15년</td><td>64,000,000원</td><td>128,798,561원</td><td>3,068,963원</td><td>22,024,970원</td><td>255,747원</td></tr><tr><td>16년</td><td>67,600,000원</td><td>142,394,724원</td><td>3,398,003원</td><td>25,422,973원</td><td>283,167원</td></tr><tr><td>17년</td><td>71,200,000원</td><td>157,032,966원</td><td>3,752,263원</td><td>29,175,236원</td><td>312,689원</td></tr><tr><td>18년</td><td>74,800,000원</td><td>172,793,155원</td><td>4,133,674원</td><td>33,308,910원</td><td>344,473원</td></tr><tr><td>19년</td><td>78,400,000원</td><td>189,761,284원</td><td>4,544,319원</td><td>37,853,228원</td><td>378,693원</td></tr><tr class="hl"><td>20년</td><td>82,000,000원</td><td>208,029,935원</td><td>4,986,438원</td><td>42,839,666원</td><td>415,536원</td></tr></tbody>
+          <tbody id="year-body"><tr><td>1년</td><td>13,600,000원</td><td>14,489,819원</td><td>301,598원</td><td>301,598원</td><td>25,133원</td></tr><tr><td>2년</td><td>17,200,000원</td><td>19,323,361원</td><td>418,194원</td><td>719,792원</td><td>34,849원</td></tr><tr><td>3년</td><td>20,800,000원</td><td>24,526,940원</td><td>543,715원</td><td>1,263,507원</td><td>45,310원</td></tr><tr><td>4년</td><td>24,400,000원</td><td>30,128,884원</td><td>678,846원</td><td>1,942,354원</td><td>56,571원</td></tr><tr><td>5년</td><td>28,000,000원</td><td>36,159,691원</td><td>824,322원</td><td>2,766,676원</td><td>68,694원</td></tr><tr><td>6년</td><td>31,600,000원</td><td>42,652,192원</td><td>980,935원</td><td>3,747,611원</td><td>81,745원</td></tr><tr><td>7년</td><td>35,200,000원</td><td>49,641,734원</td><td>1,149,538원</td><td>4,897,149원</td><td>95,795원</td></tr><tr><td>8년</td><td>38,800,000원</td><td>57,166,367원</td><td>1,331,048원</td><td>6,228,197원</td><td>110,921원</td></tr><tr><td>9년</td><td>42,400,000원</td><td>65,267,056원</td><td>1,526,454원</td><td>7,754,651원</td><td>127,205원</td></tr><tr><td>10년</td><td>46,000,000원</td><td>73,987,902원</td><td>1,736,820원</td><td>9,491,471원</td><td>144,735원</td></tr><tr><td>11년</td><td>49,600,000원</td><td>83,376,381원</td><td>1,963,290원</td><td>11,454,761원</td><td>163,608원</td></tr><tr><td>12년</td><td>53,200,000원</td><td>93,483,605원</td><td>2,207,098원</td><td>13,661,859원</td><td>183,925원</td></tr><tr><td>13년</td><td>56,800,000원</td><td>104,364,598원</td><td>2,469,571원</td><td>16,131,430원</td><td>205,798원</td></tr><tr><td>14년</td><td>60,400,000원</td><td>116,078,597원</td><td>2,752,138원</td><td>18,883,568원</td><td>229,345원</td></tr><tr><td>15년</td><td>64,000,000원</td><td>128,689,373원</td><td>3,056,337원</td><td>21,939,904원</td><td>254,695원</td></tr><tr><td>16년</td><td>67,600,000원</td><td>142,265,579원</td><td>3,383,824원</td><td>25,323,728원</td><td>281,985원</td></tr><tr><td>17년</td><td>71,200,000원</td><td>156,881,127원</td><td>3,736,382원</td><td>29,060,110원</td><td>311,365원</td></tr><tr><td>18년</td><td>74,800,000원</td><td>172,615,583원</td><td>4,115,931원</td><td>33,176,041원</td><td>342,994원</td></tr><tr><td>19년</td><td>78,400,000원</td><td>189,554,606원</td><td>4,524,537원</td><td>37,700,578원</td><td>377,045원</td></tr><tr class="hl"><td>20년</td><td>82,000,000원</td><td>207,790,414원</td><td>4,964,423원</td><td>42,665,001원</td><td>413,702원</td></tr></tbody>
         </table>
       </div>
       <p class="table-note">배당금은 입력한 세율을 적용한 세후 금액입니다. '월 배당금'은 그해 배당을 12로 나눈 평균값이고, 실제 지급 주기는 위의 지급 주기를 따릅니다.</p>
@@ -403,7 +403,7 @@
         <h2 id="tax">한국 투자자의 실수령액: 배당소득세 15.0%</h2>
         <p>미국에 상장된 ETF의 배당금은 미국에서 먼저 15%가 원천징수됩니다. 한국의 배당소득세는 소득세 14%에 지방소득세 1.4%를 더한 15.4%지만, 외국납부세액공제로 미국에서 낸 15%를 빼면 국내에서 추가로 원천징수되는 세금이 없습니다(연 금융소득 2,000만 원 이하 기준). 일반적으로 미국 원천징수 15%로 과세가 종결되고, 한국에 따로 배당소득을 신고할 필요도 없습니다. 다만 지방소득세 처리나 개인별 종합소득세 상황에 따라 달라질 수 있으니, 개별 세무 처리는 증권사·국세청 안내를 기준으로 확인하세요. 그래서 계산기의 기본 세율은 15.0%입니다.</p>
         <p>국내 상장 미국 배당 ETF(예: TIGER·SOL·ACE 미국배당다우존스)는 펀드에서 미국 세금이 먼저 빠지며, 2025년부터는 분배금을 원천징수할 때 이 외국납부세액을 일정 비율로 공제합니다. 2024년까지는 해외에서 원천징수된 세금을 국세청이 먼저 환급(선환급)한 뒤 증권사가 국내 배당소득세를 원천징수했고, 2025년부터는 선환급 없이 증권사가 분배금을 원천징수할 때 외국납부세액 인정 비율만큼 기납부세액으로 공제합니다. 실제 부담은 상품과 계좌, 개인 상황에 따라 다를 수 있으니 증권사·국세청 안내를 확인하세요. 세율 칸에 0을 넣으면 세금이 붙지 않는 계좌를 가정한 결과를 볼 수 있습니다.</p>
-        <p>한 가지 더 알아야 합니다. 배당과 이자를 합친 금융소득이 연 2,000만 원을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 이것이 금융소득종합과세입니다. 배당률 3.0% ETF만으로 이 선을 넘으려면 원화로 약 6억 6,092만원이 필요합니다. 20년 뒤처럼 배당이 커진 시점에는 이 계산기의 단일 세율이 실제보다 관대할 수 있습니다.</p>
+        <p>한 가지 더 알아야 합니다. 배당과 이자를 합친 금융소득이 연 2,000만 원을 넘으면 초과분이 근로소득 등과 합산되어 6~45% 누진세율로 과세됩니다. 이것이 금융소득종합과세입니다. 배당률 3.0% ETF만으로 이 선을 넘으려면 원화로 약 6억 6,168만원이 필요합니다. 20년 뒤처럼 배당이 커진 시점에는 이 계산기의 단일 세율이 실제보다 관대할 수 있습니다.</p>
 
 
         <h2 id="account">직접 투자 vs ISA·연금저축</h2>
@@ -415,32 +415,32 @@
 
 
         <h2 id="compare">서학개미 인기 10종, 숫자로 비교</h2>
-        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,339원, 세율은 15.0%를 적용했습니다.</p>
-        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">티커</th><th scope="col">상품</th><th scope="col">배당률</th><th scope="col">주기</th><th scope="col">1,000만 원 월 세후</th><th scope="col">1억 원 월 세후</th></tr></thead><tbody><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>슈왑 미국 배당주 ETF</td><td>3.03%</td><td>분기배당</td><td>21,435원</td><td>214,345원</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JP모건 에쿼티 프리미엄 인컴 ETF</td><td>8.06%</td><td>월배당</td><td>57,058원</td><td>570,585원</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</td><td>12.66%</td><td>월배당</td><td>89,682원</td><td>896,823원</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>리얼티인컴</td><td>5.41%</td><td>월배당</td><td>38,351원</td><td>383,514원</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>뱅가드 S&amp;P500 ETF</td><td>1.13%</td><td>분기배당</td><td>8,031원</td><td>80,311원</td></tr><tr><td><a href="spyi-dividend-calculator">SPYI</a></td><td>NEOS S&amp;P500 하이인컴 ETF</td><td>12.28%</td><td>월배당</td><td>87,003원</td><td>870,032원</td></tr><tr><td><a href="qqqi-dividend-calculator">QQQI</a></td><td>NEOS 나스닥100 하이인컴 ETF</td><td>14.88%</td><td>월배당</td><td>105,373원</td><td>1,053,734원</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>메인스트리트 캐피탈</td><td>7.20%</td><td>월배당</td><td>51,031원</td><td>510,310원</td></tr><tr><td><a href="vig-dividend-calculator">VIG</a></td><td>뱅가드 배당성장 ETF</td><td>1.56%</td><td>분기배당</td><td>11,060원</td><td>110,598원</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>코카콜라</td><td>2.23%</td><td>분기배당</td><td>15,830원</td><td>158,303원</td></tr></tbody></table></div>
+        <p>배당률만 보면 QQQI와 SPYI가 압도적입니다. 하지만 배당률이 높은 상품은 그만큼 원금 변동이 크고 분배금의 성격도 다릅니다. 아래 표는 1,000만 원과 1억 원을 넣었을 때 세후 월 실수령액을 같은 기준으로 계산한 것입니다. 환율은 1,332원, 세율은 15.0%를 적용했습니다.</p>
+        <div class="table-scroll" id="compare-table"><table class="data-table"><thead><tr><th scope="col">티커</th><th scope="col">상품</th><th scope="col">배당률</th><th scope="col">주기</th><th scope="col">1,000만 원 월 세후</th><th scope="col">1억 원 월 세후</th></tr></thead><tbody><tr><td><a href="schd-dividend-calculator">SCHD</a></td><td>슈왑 미국 배당주 ETF</td><td>3.02%</td><td>분기배당</td><td>21,410원</td><td>214,100원</td></tr><tr><td><a href="jepi-dividend-calculator">JEPI</a></td><td>JP모건 에쿼티 프리미엄 인컴 ETF</td><td>8.06%</td><td>월배당</td><td>57,058원</td><td>570,585원</td></tr><tr><td><a href="jepq-dividend-calculator">JEPQ</a></td><td>JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</td><td>12.70%</td><td>월배당</td><td>89,941원</td><td>899,412원</td></tr><tr><td><a href="realty-income-dividend-calculator">O</a></td><td>리얼티인컴</td><td>5.45%</td><td>월배당</td><td>38,602원</td><td>386,019원</td></tr><tr><td><a href="voo-dividend-calculator">VOO</a></td><td>뱅가드 S&amp;P500 ETF</td><td>1.14%</td><td>분기배당</td><td>8,059원</td><td>80,590원</td></tr><tr><td><a href="spyi-dividend-calculator">SPYI</a></td><td>NEOS S&amp;P500 하이인컴 ETF</td><td>12.32%</td><td>월배당</td><td>87,277원</td><td>872,767원</td></tr><tr><td><a href="qqqi-dividend-calculator">QQQI</a></td><td>NEOS 나스닥100 하이인컴 ETF</td><td>14.95%</td><td>월배당</td><td>105,877원</td><td>1,058,773원</td></tr><tr><td><a href="main-dividend-calculator">MAIN</a></td><td>메인스트리트 캐피탈</td><td>7.24%</td><td>월배당</td><td>51,252원</td><td>512,517원</td></tr><tr><td><a href="vig-dividend-calculator">VIG</a></td><td>뱅가드 배당성장 ETF</td><td>1.56%</td><td>분기배당</td><td>11,063원</td><td>110,634원</td></tr><tr><td><a href="ko-dividend-calculator">KO</a></td><td>코카콜라</td><td>2.24%</td><td>분기배당</td><td>15,857원</td><td>158,571원</td></tr></tbody></table></div>
         <p>표를 읽는 방법은 간단합니다. SCHD·VIG·VOO·KO는 배당률이 낮은 대신 배당이 매년 늘고 주가도 함께 오르는 구조입니다. JEPI·JEPQ·SPYI·QQQI는 옵션 프리미엄으로 당장의 현금흐름을 만들지만 원금 성장은 느립니다. O와 MAIN은 월배당이 꾸준하고, MAIN은 추가배당이 붙습니다. 어느 쪽이 나은지는 '지금 쓸 돈'이 필요한지 '20년 뒤 큰돈'이 필요한지로 갈립니다.</p>
         
 
         <h2 id="how">계산기가 쓰는 가정</h2>
         <p>배당률은 각 상품의 최근 12개월 배당을 현재 주가로 나눈 값입니다. 배당 성장률과 주가 상승률은 과거 기록과 구조를 보고 고른 가정이고, 화면에서 자유롭게 바꿀 수 있습니다. 세율은 15.0% 단일 값이며 금융소득종합과세(연 2,000만 원 초과)는 반영하지 않습니다.</p>
-        <p>환율은 2026-12-28 기준 1,338.70원을 반올림한 1,339원을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
+        <p>환율은 2026-12-29 기준 1,331.71원을 반올림한 1,332원을 기본값으로 넣었습니다. 계산기 위쪽 환율 칸에서 오늘 환율로 바꾸면 1,000만 원·1억 원 카드와 주가 환산이 즉시 다시 계산됩니다.</p>
         
-<h2 id="plans">같은 배당률 3.03%, 여섯 가지 계획으로 비교</h2>
-        <p>위 계산기는 여러 입력을 한꺼번에 바꿉니다. 어떤 가정이 얼마를 만드는지 보려면 하나씩 바꿔 보는 게 빠릅니다. 이 표는 주가를 오늘 수준에 고정하고 배당 성장률, 재투자(DRIP), 투자금만 바꿔 가며 SCHD 기본값(배당률 3.03%, 세율 15.0%)으로 계산한 것입니다.</p>
+<h2 id="plans">같은 배당률 3.02%, 여섯 가지 계획으로 비교</h2>
+        <p>위 계산기는 여러 입력을 한꺼번에 바꿉니다. 어떤 가정이 얼마를 만드는지 보려면 하나씩 바꿔 보는 게 빠릅니다. 이 표는 주가를 오늘 수준에 고정하고 배당 성장률, 재투자(DRIP), 투자금만 바꿔 가며 SCHD 기본값(배당률 3.02%, 세율 15.0%)으로 계산한 것입니다.</p>
         <div class="table-scroll">
           <table class="data-table">
             <thead><tr><th scope="col">계획</th><th scope="col">1년 차 세후 배당 (연)</th><th scope="col">10년 차 월 배당</th><th scope="col">20년 차 월 배당</th><th scope="col">20년 누적 세후 배당</th><th scope="col">20년 후 평가액</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자 안 함</th><td>257,550원</td><td>21,463원</td><td>21,463원</td><td>5,151,000원</td><td>15,151,000원</td></tr>
-              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자</th><td>260,612원</td><td>27,376원</td><td>35,408원</td><td>6,728,822원</td><td>16,728,822원</td></tr>
-              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자 안 함</th><td>257,550원</td><td>33,295원</td><td>54,235원</td><td>8,516,136원</td><td>18,516,136원</td></tr>
-              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자</th><td>260,612원</td><td>45,032원</td><td>122,526원</td><td>13,396,221원</td><td>23,396,221원</td></tr>
-              <tr><th scope="row">5,000만 원 · 성장 5% · 재투자</th><td>1,303,060원</td><td>225,161원</td><td>612,632원</td><td>66,981,106원</td><td>116,981,106원</td></tr>
-              <tr><th scope="row">1억 원 · 성장 5% · 재투자</th><td>2,606,121원</td><td>450,322원</td><td>1,225,264원</td><td>133,962,213원</td><td>233,962,213원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자 안 함</th><td>256,700원</td><td>21,392원</td><td>21,392원</td><td>5,134,000원</td><td>15,134,000원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 0% · 재투자</th><td>259,742원</td><td>27,264원</td><td>35,233원</td><td>6,700,468원</td><td>16,700,468원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자 안 함</th><td>256,700원</td><td>33,185원</td><td>54,056원</td><td>8,488,030원</td><td>18,488,030원</td></tr>
+              <tr><th scope="row">1,000만 원 · 성장 5% · 재투자</th><td>259,742원</td><td>44,839원</td><td>121,795원</td><td>13,330,805원</td><td>23,330,805원</td></tr>
+              <tr><th scope="row">5,000만 원 · 성장 5% · 재투자</th><td>1,298,709원</td><td>224,194원</td><td>608,973원</td><td>66,654,027원</td><td>116,654,027원</td></tr>
+              <tr><th scope="row">1억 원 · 성장 5% · 재투자</th><td>2,597,418원</td><td>448,389원</td><td>1,217,946원</td><td>133,308,054원</td><td>233,308,054원</td></tr>
             </tbody>
           </table>
         </div>
         <p><small>주가 상승은 0%로 두고 배당 성장과 재투자만 비교한 표입니다. 세율은 15.0% 기준, 모든 금액은 세후입니다. '1년 차'는 첫해 1년치 세후 배당이고, 10년 차·20년 차는 그해 세후 배당의 1/12입니다. 위 계산기의 기본값(매월 30만 원 추가 투자·주가 상승 5%)과는 가정이 다릅니다.</small></p>
-        <p>4행과 1행을 비교해 보세요. 1,000만 원을 지금 배당률 3.03%에 넣으면 세후 연 257,550원이고, 성장도 재투자도 없으면 20년 뒤에도 그대로입니다. 배당이 그대로인 채 재투자만 하면(2행) 20년 차 연 424,900원·월 35,408원, 배당이 매년 5%씩 늘되 재투자하지 않으면(3행) 650,816원입니다. 둘을 함께 한 4행은 20년 차 연 1,470,317원·월 122,526원, 평가액 약 23,396,221원입니다.</p>
+        <p>4행과 1행을 비교해 보세요. 1,000만 원을 지금 배당률 3.02%에 넣으면 세후 연 256,700원이고, 성장도 재투자도 없으면 20년 뒤에도 그대로입니다. 배당이 그대로인 채 재투자만 하면(2행) 20년 차 연 422,799원·월 35,233원, 배당이 매년 5%씩 늘되 재투자하지 않으면(3행) 648,668원입니다. 둘을 함께 한 4행은 20년 차 연 1,461,535원·월 121,795원, 평가액 약 23,330,805원입니다.</p>
         <p>아래 두 행은 같은 산수의 확대일 뿐입니다. 5,000만 원과 1억 원은 각각 5배, 10배의 배당을 냅니다. 배당 스노우볼은 투자금 크기가 아니라 배당률·성장률·재투자 여부가 만드는 구조입니다.</p>
         <p>이 표가 보여주지 않는 것도 있습니다. 주가는 내릴 수도 있고(평가액 열은 주가를 고정), 5% 성장률은 가정이지 상품의 속성이 아닙니다.</p>
         <h2 id="mistakes">배당금 계산기에서 자주 하는 실수 여섯 가지</h2>
@@ -466,7 +466,7 @@
         <p>배당률과 배당 성장률은 과거 수치와 가정이고, 세율은 단일 값입니다. 금융소득종합과세, 해외주식 양도소득세(연 250만 원 공제 후 22%), 증권사 수수료와 환전 스프레드, 분배금 성격의 변화는 반영하지 않습니다. 계산 결과는 예측이 아니라 가정을 숫자로 바꾼 것입니다.</p>
 
         <div class="callout">
-          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 2026-12-28 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
+          <p><strong>이 페이지는 투자 조언이 아닙니다.</strong> 배당률·주가·환율은 2026-12-29 기준 값으로, 읽는 시점에는 달라져 있습니다. 성장률과 세율은 가정이고, 계산기가 출력하는 모든 숫자는 가정을 바꾸면 함께 바뀌는 가상의 결과입니다. 세법과 계좌 조건은 개인마다 다르니 납세 전에 전문가 확인을 권합니다.</p>
         </div>
       </div>
     </section>
@@ -496,7 +496,7 @@
         </details>
         <details>
           <summary>1,000만 원으로 월 10만 원 배당을 받으려면 어떻게 해야 하나요?</summary>
-          <div class="a"><p>세후 월 10만 원은 연 120만 원, 세율 15.0% 기준 세전으로는 약 141만 원입니다. 배당률 3%대 상품(SCHD, 3.03%)이라면 약 4,700만 원, 8%대 상품(JEPI, 8.06%)이라면 약 1,800만 원이 필요합니다. 배당률이 높을수록 필요한 자본은 줄지만 원금 변동과 분배금 지속성 위험이 커집니다.</p></div>
+          <div class="a"><p>세후 월 10만 원은 연 120만 원, 세율 15.0% 기준 세전으로는 약 141만 원입니다. 배당률 3%대 상품(SCHD, 3.02%)이라면 약 4,700만 원, 8%대 상품(JEPI, 8.06%)이라면 약 1,800만 원이 필요합니다. 배당률이 높을수록 필요한 자본은 줄지만 원금 변동과 분배금 지속성 위험이 커집니다.</p></div>
         </details>
         <details>
           <summary>ISA나 연금저축에 담으면 세금이 줄어드나요?</summary>
@@ -530,9 +530,9 @@
       </div>
       <div class="tick-grid">
         <a class="tick-card" href="schd-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.03%</span></span>
+          <span class="tick-top"><span class="tick-sym">SCHD</span><span class="tick-yield">3.02%</span></span>
           <span class="tick-name">슈왑 미국 배당주 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 21,435원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 21,410원</span>
         </a>
         <a class="tick-card" href="jepi-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">JEPI</span><span class="tick-yield">8.06%</span></span>
@@ -540,47 +540,47 @@
           <span class="tick-meta">월배당 · 1,000만 원 → 월 57,058원</span>
         </a>
         <a class="tick-card" href="jepq-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.66%</span></span>
+          <span class="tick-top"><span class="tick-sym">JEPQ</span><span class="tick-yield">12.70%</span></span>
           <span class="tick-name">JP모건 나스닥 에쿼티 프리미엄 인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 89,682원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 89,941원</span>
         </a>
         <a class="tick-card" href="realty-income-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.41%</span></span>
+          <span class="tick-top"><span class="tick-sym">O</span><span class="tick-yield">5.45%</span></span>
           <span class="tick-name">리얼티인컴</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 38,351원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 38,602원</span>
         </a>
         <a class="tick-card" href="voo-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.13%</span></span>
+          <span class="tick-top"><span class="tick-sym">VOO</span><span class="tick-yield">1.14%</span></span>
           <span class="tick-name">뱅가드 S&amp;P500 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 8,031원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 8,059원</span>
         </a>
         <a class="tick-card" href="spyi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.28%</span></span>
+          <span class="tick-top"><span class="tick-sym">SPYI</span><span class="tick-yield">12.32%</span></span>
           <span class="tick-name">NEOS S&amp;P500 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 87,003원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 87,277원</span>
         </a>
         <a class="tick-card" href="qqqi-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">14.88%</span></span>
+          <span class="tick-top"><span class="tick-sym">QQQI</span><span class="tick-yield">14.95%</span></span>
           <span class="tick-name">NEOS 나스닥100 하이인컴 ETF</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 105,373원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 105,877원</span>
         </a>
         <a class="tick-card" href="main-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.20%</span></span>
+          <span class="tick-top"><span class="tick-sym">MAIN</span><span class="tick-yield">7.24%</span></span>
           <span class="tick-name">메인스트리트 캐피탈</span>
-          <span class="tick-meta">월배당 · 1,000만 원 → 월 51,031원</span>
+          <span class="tick-meta">월배당 · 1,000만 원 → 월 51,252원</span>
         </a>
         <a class="tick-card" href="vig-dividend-calculator">
           <span class="tick-top"><span class="tick-sym">VIG</span><span class="tick-yield">1.56%</span></span>
           <span class="tick-name">뱅가드 배당성장 ETF</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 11,060원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 11,063원</span>
         </a>
         <a class="tick-card" href="ko-dividend-calculator">
-          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.23%</span></span>
+          <span class="tick-top"><span class="tick-sym">KO</span><span class="tick-yield">2.24%</span></span>
           <span class="tick-name">코카콜라</span>
-          <span class="tick-meta">분기배당 · 1,000만 원 → 월 15,830원</span>
+          <span class="tick-meta">분기배당 · 1,000만 원 → 월 15,857원</span>
         </a>
       </div>
-      <p class="hint">배당률은 2026-12-28 기준값입니다. 투자 조언이 아닙니다.</p>
+      <p class="hint">배당률은 2026-12-29 기준값입니다. 투자 조언이 아닙니다.</p>
     </section>
 
   </div>
@@ -631,7 +631,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "배당 포트폴리오", "key": "hub", "slug": "", "yieldPct": 3.03, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 15.0, "price": 0, "perShare": 0, "paymentsPerYear": 4, "fx": 1339};
+window.DIVICALC_PAGE = {"ticker": "배당 포트폴리오", "key": "hub", "slug": "", "yieldPct": 3.02, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 15.0, "price": 0, "perShare": 0, "paymentsPerYear": 4, "fx": 1332};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>
