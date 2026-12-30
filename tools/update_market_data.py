@@ -95,6 +95,8 @@ MANUAL_DISTRIBUTIONS: dict[str, list[tuple[str, float]]] = {
     "QQQI": [("2026-12-16", 0.5566)],
     # Altria Group — Dec 28, 2026 $1.11 ex-date (declared Dec 16, record Dec 28, paid Jan 11, 2027)
     "MO": [("2026-12-28", 1.11)],
+    # Amplify CWP Enhanced Dividend Income — Dec 30, 2026 $0.18172 (paid Dec 31)
+    "DIVO": [("2026-12-30", 0.18172)],
 }
 
 # (json key, yahoo symbol, min, max, as-of key, label)
