@@ -97,6 +97,12 @@ MANUAL_DISTRIBUTIONS: dict[str, list[tuple[str, float]]] = {
     "MO": [("2026-12-28", 1.11)],
     # Amplify CWP Enhanced Dividend Income — Dec 30, 2026 $0.18172 (paid Dec 31)
     "DIVO": [("2026-12-30", 0.18172)],
+    # JPMorgan Equity Premium Income — Dec 31, 2026 $0.46792 ex-date (record Dec 31, paid Jan 5, 2027)
+    "JEPI": [("2026-12-31", 0.46792)],
+    # JPMorgan Nasdaq Equity Premium Income — Dec 31, 2026 $0.7266 ex-date (record Dec 31, paid Jan 5, 2027)
+    "JEPQ": [("2026-12-31", 0.7266)],
+    # Realty Income — Dec 31, 2026 $0.2745 ex-date (declared Dec 8, record Dec 31, paid Jan 15, 2027)
+    "O": [("2026-12-31", 0.2745)],
 }
 
 # (json key, yahoo symbol, min, max, as-of key, label)
