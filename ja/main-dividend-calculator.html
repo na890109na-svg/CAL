@@ -78,7 +78,7 @@
           "name": "MAINに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝162.75円なら100万円は$6,144、株価$60.13で102.19株買えます。直近12か月の分配金$4.35をそのまま当てはめると、税引前で年72,343円、特定口座（実効28.284%）なら年51,882円、月平均4,323円です。毎月配当なので1回あたり約4,323円。同じ条件を新NISA（米国10%のみ）にすると年65,109円・月5,426円で、特定口座の約1.25倍が手元に残ります。MAINの株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝162.55円なら100万円は$6,152、株価$60.13で102.31株買えます。直近12か月の分配金$4.35をそのまま当てはめると、税引前で年72,343円、特定口座（実効28.284%）なら年51,882円、月平均4,323円です。毎月配当なので1回あたり約4,323円。同じ条件を新NISA（米国10%のみ）にすると年65,109円・月5,426円で、特定口座の約1.25倍が手元に残ります。MAINの株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -173,9 +173,9 @@
     <section class="snapshot" aria-label="MAIN の現在の指標">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$60.13</span><span class="s-note" id="snap-price-date">2026-12-31 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">9,786円</span><span class="s-note" id="snap-fx">162.75円 / $1（2026-12-31）</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">9,774円</span><span class="s-note" id="snap-fx">162.55円 / $1（2027-01-01）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$4.35</span><span class="s-note">1株あたり</span></div>
-        <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">708円</span><span class="s-note">1株あたり</span></div>
+        <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">707円</span><span class="s-note">1株あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">7.23%</span><span class="s-note">直近12か月</span></div>
         <div class="snap"><span class="s-label">支払頻度</span><span class="s-value">毎月</span><span class="s-note">毎月1回＋3・6・9・12月の特別配当</span></div>
       </div>
@@ -227,11 +227,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="162.75" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="162.55" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="162.75" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-31 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="162.55" aria-label="ドル円レートのスライダー">
+              <p class="hint">2027-01-01 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -350,8 +350,8 @@
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p100-monthly">4,323円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,144（162.75円/$）</b></div>
-            <div><span>購入できる株数</span><b id="p100-shares">102.19株</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,152（162.55円/$）</b></div>
+            <div><span>購入できる株数</span><b id="p100-shares">102.31株</b></div>
             <div><span>年間分配金（税引前）</span><b id="p100-gross">72,343円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p100-net">51,882円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p100-pp">4,323円 × 12回</b></div>
@@ -361,8 +361,8 @@
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p1000-monthly">43,235円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,444（162.75円/$）</b></div>
-            <div><span>購入できる株数</span><b id="p1000-shares">1,021.85株</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,520（162.55円/$）</b></div>
+            <div><span>購入できる株数</span><b id="p1000-shares">1,023.11株</b></div>
             <div><span>年間分配金（税引前）</span><b id="p1000-gross">723,433円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p1000-net">518,817円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p1000-pp">43,235円 × 12回</b></div>
@@ -422,8 +422,8 @@
         <p>BDCはリートと同じく、課税所得の90%以上を分配する条件で法人税がかからないため、配当は厚くなります。代わりに景気後退で融資先の業績が悪化すると、分配金が削られる可能性があります。株価の変動も一般の配当株より大きい点は、理解しておく必要があります。</p>
 
         <h2 id="today">MAIN はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月31日の終値で$60.13、直近12か月の1株あたり分配金は$4.35です。割ると分配金利回りは7.23%。1ドル＝162.75円で円に直すと、1株が9,786円、1年分の分配金が708円になります。</p>
-        <p>100万円を投じると$6,144、株価$60.13で102.19株を買えます。1年間の分配金は税引前72,343円、特定口座の28.284%を引くと51,882円です。月平均で4,323円、毎月配当なので1回あたり約4,323円。</p>
+        <p>株価は2026年12月31日の終値で$60.13、直近12か月の1株あたり分配金は$4.35です。割ると分配金利回りは7.23%。1ドル＝162.55円で円に直すと、1株が9,774円、1年分の分配金が707円になります。</p>
+        <p>100万円を投じると$6,152、株価$60.13で102.31株を買えます。1年間の分配金は税引前72,343円、特定口座の28.284%を引くと51,882円です。月平均で4,323円、毎月配当なので1回あたり約4,323円。</p>
         <p>MAINに1,000万円を投じた場合は税引前723,433円、税引後518,817円、月平均43,235円です。これはMAINの株価と分配金が2026年12月31日の水準のまま続くと仮定した数字で、実際には株価・分配金・為替のすべてが動きます。</p>
 
 
@@ -477,13 +477,13 @@
 
 
         <h2 id="limits">MAIN の計算機がやっていないこと</h2>
-        <p>為替は今日の1本のレート（1ドル＝162.75円）に固定しているので、円安・円高によるMAINの円建て分配金の増減は反映していません。仮に1ドル＝160円から150円になれば、円建ての取り分は約6%目減りします。分配金の成長率と株価上昇率は過去の傾向から置いた前提で、税率は単一の値です。外国税額控除の控除限度額、住民税の均等割、国民健康保険料、為替・証券会社の手数料、MAINの減配やNISA枠の使い残しは入っていません。MAINの結果は予測ではなく、置いた前提を数字に変えたものです。</p>
+        <p>為替は今日の1本のレート（1ドル＝162.55円）に固定しているので、円安・円高によるMAINの円建て分配金の増減は反映していません。仮に1ドル＝160円から150円になれば、円建ての取り分は約6%目減りします。分配金の成長率と株価上昇率は過去の傾向から置いた前提で、税率は単一の値です。外国税額控除の控除限度額、住民税の均等割、国民健康保険料、為替・証券会社の手数料、MAINの減配やNISA枠の使い残しは入っていません。MAINの結果は予測ではなく、置いた前提を数字に変えたものです。</p>
 
 
         <h2 id="note">覚えておきたいこと</h2>
         <p>MAINは毎月の定期配当に加え、3・6・9・12月に特別配当があります。</p>
         <div class="callout">
-          <p><strong>MAIN のページは投資助言ではありません。</strong>MAIN の分配金利回り・株価・為替は2026-12-31時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>MAIN のページは投資助言ではありません。</strong>MAIN の分配金利回り・株価・為替は2027-01-01時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -497,7 +497,7 @@
       <div class="faq">
         <details open>
           <summary>MAINに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝162.75円なら100万円は$6,144、株価$60.13で102.19株買えます。直近12か月の分配金$4.35をそのまま当てはめると、税引前で年72,343円、特定口座（実効28.284%）なら年51,882円、月平均4,323円です。毎月配当なので1回あたり約4,323円。同じ条件を新NISA（米国10%のみ）にすると年65,109円・月5,426円で、特定口座の約1.25倍が手元に残ります。MAINの株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝162.55円なら100万円は$6,152、株価$60.13で102.31株買えます。直近12か月の分配金$4.35をそのまま当てはめると、税引前で年72,343円、特定口座（実効28.284%）なら年51,882円、月平均4,323円です。毎月配当なので1回あたり約4,323円。同じ条件を新NISA（米国10%のみ）にすると年65,109円・月5,426円で、特定口座の約1.25倍が手元に残ります。MAINの株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>MAINに1,000万円を投資すると月いくらになりますか？</summary>
@@ -610,7 +610,7 @@
           <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,323円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-31時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2027-01-01時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -661,7 +661,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "MAIN", "key": "main-dividend-calculator", "slug": "main-dividend-calculator", "unit": "株", "yieldPct": 7.23, "divGrowthPct": 3, "priceGrowthPct": 3, "taxPct": 28.284, "price": 60.13, "perShare": 4.35, "paymentsPerYear": 12, "frequencyJa": "毎月配当", "fx": 162.75};
+window.DIVICALC_PAGE = {"ticker": "MAIN", "key": "main-dividend-calculator", "slug": "main-dividend-calculator", "unit": "株", "yieldPct": 7.23, "divGrowthPct": 3, "priceGrowthPct": 3, "taxPct": 28.284, "price": 60.13, "perShare": 4.35, "paymentsPerYear": 12, "frequencyJa": "毎月配当", "fx": 162.55};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

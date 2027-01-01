@@ -77,7 +77,7 @@
           "name": "KO에 1,000만 원을 넣으면 월 배당금이 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $93.24로 80.64주를 살 수 있습니다. 최근 12개월 배당 $2.12를 그대로 적용하면 세전 연 227,370원, 배당소득세 15.0%를 뗀 세후 193,265원입니다. 분기배당이므로 1회 지급액은 약 48,316원, 월평균으로는 16,105원입니다. KO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
+            "text": "환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $93.24로 80.82주를 살 수 있습니다. 최근 12개월 배당 $2.12를 그대로 적용하면 세전 연 227,370원, 배당소득세 15.0%를 뗀 세후 193,265원입니다. 분기배당이므로 1회 지급액은 약 48,316원, 월평균으로는 16,105원입니다. KO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
           }
         },
         {
@@ -171,9 +171,9 @@
     <section class="snapshot" aria-label="KO 현재 지표">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$93.24</span><span class="s-note" id="snap-price-date">2026-12-31 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">124,009원</span><span class="s-note" id="snap-fx">1,330원 / $1</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">123,729원</span><span class="s-note" id="snap-fx">1,327원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$2.12</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">2,820원</span><span class="s-note">주당</span></div>
+        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">2,813원</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">2.27%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">분기</span><span class="s-note">분기 1회, 연 4회 지급</span></div>
       </div>
@@ -211,11 +211,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1330" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1327" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1330" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-31 기준 1,330.31원을 반올림한 1,330원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1327" aria-label="환율 슬라이더">
+              <p class="hint">2027-01-01 기준 1,326.80원을 반올림한 1,327원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -334,8 +334,8 @@
           <p class="pay-head"><strong>1,000만 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p10m-monthly">16,105원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p10m-usd">약 $7,519 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p10m-shares">80.64주</b></div>
+            <div><span>환산 금액</span><b id="p10m-usd">약 $7,536 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p10m-shares">80.82주</b></div>
             <div><span>연 배당금(세전)</span><b id="p10m-gross">227,370원</b></div>
             <div><span>연 배당금(세후)</span><b id="p10m-net">193,265원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p10m-pp">48,316원 × 4회</b></div>
@@ -345,8 +345,8 @@
           <p class="pay-head"><strong>1억 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p1e-monthly">161,054원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p1e-usd">약 $75,188 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p1e-shares">806.39주</b></div>
+            <div><span>환산 금액</span><b id="p1e-usd">약 $75,358 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p1e-shares">808.21주</b></div>
             <div><span>연 배당금(세전)</span><b id="p1e-gross">2,273,702원</b></div>
             <div><span>연 배당금(세후)</span><b id="p1e-net">1,932,647원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p1e-pp">483,162원 × 4회</b></div>
@@ -406,8 +406,8 @@
         <p>개별주인 만큼 ETF보다 리스크가 큽니다. 실적 부진, 환율, 건강 음료 트렌드 같은 변수 하나로 주가가 크게 움직일 수 있고, 배당도 이사회 결정으로 줄어들 수 있습니다. 그래도 '배당을 오래 받는 연습'을 하고 싶은 사람이 가장 많이 고르는 종목 중 하나입니다.</p>
 
         <h2 id="today">KO는 지금 얼마를 지급하나</h2>
-        <p>주가는 2026-12-31 종가 $93.24이고, 최근 12개월 동안 주당 $2.12를 지급했습니다. 나누면 배당률은 2.27%입니다. 원화로 바꾸면 1주에 약 124,009원, 1년 배당은 약 2,820원입니다(환율 1,330원 기준).</p>
-        <p>1,000만 원을 넣는다고 가정하면 환율 1,330원에서 $7,519이 되고, 주가 $93.24로는 80.64주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 227,370원, 배당소득세 15.0%를 떼면 193,265원입니다. 월평균으로 나누면 16,105원, 분기배당이므로 1회 지급액은 48,316원 정도입니다.</p>
+        <p>주가는 2026-12-31 종가 $93.24이고, 최근 12개월 동안 주당 $2.12를 지급했습니다. 나누면 배당률은 2.27%입니다. 원화로 바꾸면 1주에 약 123,729원, 1년 배당은 약 2,813원입니다(환율 1,327원 기준).</p>
+        <p>1,000만 원을 넣는다고 가정하면 환율 1,327원에서 $7,536이 되고, 주가 $93.24로는 80.82주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 227,370원, 배당소득세 15.0%를 떼면 193,265원입니다. 월평균으로 나누면 16,105원, 분기배당이므로 1회 지급액은 48,316원 정도입니다.</p>
         <p>KO에 1억 원을 넣으면 세전 연 2,273,702원, 세후 1,932,647원, 월평균 161,054원입니다. 다만 이 숫자는 2026-12-31의 주가와 최근 12개월 배당이 그대로 이어진다고 볼 때의 산수이므로, 실제 입금액은 계속 달라집니다.</p>
 
 
@@ -479,7 +479,7 @@
       <div class="faq">
         <details open>
           <summary>KO에 1,000만 원을 넣으면 월 배당금이 얼마인가요?</summary>
-          <div class="a"><p>환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $93.24로 80.64주를 살 수 있습니다. 최근 12개월 배당 $2.12를 그대로 적용하면 세전 연 227,370원, 배당소득세 15.0%를 뗀 세후 193,265원입니다. 분기배당이므로 1회 지급액은 약 48,316원, 월평균으로는 16,105원입니다. KO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
+          <div class="a"><p>환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $93.24로 80.82주를 살 수 있습니다. 최근 12개월 배당 $2.12를 그대로 적용하면 세전 연 227,370원, 배당소득세 15.0%를 뗀 세후 193,265원입니다. 분기배당이므로 1회 지급액은 약 48,316원, 월평균으로는 16,105원입니다. KO의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
         </details>
         <details>
           <summary>KO에 1억 원을 넣으면 월 얼마를 받나요?</summary>
@@ -643,7 +643,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "KO", "key": "ko-dividend-calculator", "slug": "ko-dividend-calculator", "yieldPct": 2.27, "divGrowthPct": 4, "priceGrowthPct": 5, "taxPct": 15.0, "price": 93.24, "perShare": 2.12, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1330};
+window.DIVICALC_PAGE = {"ticker": "KO", "key": "ko-dividend-calculator", "slug": "ko-dividend-calculator", "yieldPct": 2.27, "divGrowthPct": 4, "priceGrowthPct": 5, "taxPct": 15.0, "price": 93.24, "perShare": 2.12, "paymentsPerYear": 4, "frequencyKo": "분기배당", "fx": 1327};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

@@ -77,7 +77,7 @@
           "name": "JEPQ에 1,000만 원을 넣으면 월 배당금이 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $54.04로 139.13주를 살 수 있습니다. 최근 12개월 배당 $7.19를 그대로 적용하면 세전 연 1,330,052원, 배당소득세 15.0%를 뗀 세후 1,130,544원입니다. 월배당이므로 1회 지급액은 약 94,212원, 월평균으로는 94,212원입니다. JEPQ의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
+            "text": "환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $54.04로 139.45주를 살 수 있습니다. 최근 12개월 배당 $7.19를 그대로 적용하면 세전 연 1,330,052원, 배당소득세 15.0%를 뗀 세후 1,130,544원입니다. 월배당이므로 1회 지급액은 약 94,212원, 월평균으로는 94,212원입니다. JEPQ의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
           }
         },
         {
@@ -171,9 +171,9 @@
     <section class="snapshot" aria-label="JEPQ 현재 지표">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$54.04</span><span class="s-note" id="snap-price-date">2026-12-31 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">71,873원</span><span class="s-note" id="snap-fx">1,330원 / $1</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">71,711원</span><span class="s-note" id="snap-fx">1,327원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$7.19</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">9,560원</span><span class="s-note">주당</span></div>
+        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">9,538원</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">13.30%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">월</span><span class="s-note">매월 1회, 연 12회 지급</span></div>
       </div>
@@ -211,11 +211,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1330" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1327" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1330" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-31 기준 1,330.31원을 반올림한 1,330원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1327" aria-label="환율 슬라이더">
+              <p class="hint">2027-01-01 기준 1,326.80원을 반올림한 1,327원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -334,8 +334,8 @@
           <p class="pay-head"><strong>1,000만 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p10m-monthly">94,212원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p10m-usd">약 $7,519 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p10m-shares">139.13주</b></div>
+            <div><span>환산 금액</span><b id="p10m-usd">약 $7,536 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p10m-shares">139.45주</b></div>
             <div><span>연 배당금(세전)</span><b id="p10m-gross">1,330,052원</b></div>
             <div><span>연 배당금(세후)</span><b id="p10m-net">1,130,544원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p10m-pp">94,212원 × 12회</b></div>
@@ -345,8 +345,8 @@
           <p class="pay-head"><strong>1억 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p1e-monthly">942,120원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p1e-usd">약 $75,188 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p1e-shares">1,391.34주</b></div>
+            <div><span>환산 금액</span><b id="p1e-usd">약 $75,358 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p1e-shares">1,394.48주</b></div>
             <div><span>연 배당금(세전)</span><b id="p1e-gross">13,300,518원</b></div>
             <div><span>연 배당금(세후)</span><b id="p1e-net">11,305,440원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p1e-pp">942,120원 × 12회</b></div>
@@ -406,8 +406,8 @@
         <p>배당률이 두 자릿수인 만큼 '월 10만 원 받으려면 얼마를 넣어야 하나' 같은 역산이 잘 맞는 상품입니다. 다만 높은 분배금의 대가로 주가 상승 여력이 줄어든다는 구조를 이해하고 접근해야 합니다.</p>
 
         <h2 id="today">JEPQ는 지금 얼마를 지급하나</h2>
-        <p>주가는 2026-12-31 종가 $54.04이고, 최근 12개월 동안 주당 $7.19를 지급했습니다. 나누면 배당률은 13.30%입니다. 원화로 바꾸면 1주에 약 71,873원, 1년 배당은 약 9,560원입니다(환율 1,330원 기준).</p>
-        <p>1,000만 원을 넣는다고 가정하면 환율 1,330원에서 $7,519이 되고, 주가 $54.04로는 139.13주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 1,330,052원, 배당소득세 15.0%를 떼면 1,130,544원입니다. 월평균으로 나누면 94,212원, 월배당이므로 1회 지급액은 94,212원 정도입니다.</p>
+        <p>주가는 2026-12-31 종가 $54.04이고, 최근 12개월 동안 주당 $7.19를 지급했습니다. 나누면 배당률은 13.30%입니다. 원화로 바꾸면 1주에 약 71,711원, 1년 배당은 약 9,538원입니다(환율 1,327원 기준).</p>
+        <p>1,000만 원을 넣는다고 가정하면 환율 1,327원에서 $7,536이 되고, 주가 $54.04로는 139.45주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 1,330,052원, 배당소득세 15.0%를 떼면 1,130,544원입니다. 월평균으로 나누면 94,212원, 월배당이므로 1회 지급액은 94,212원 정도입니다.</p>
         <p>JEPQ에 1억 원을 넣으면 세전 연 13,300,518원, 세후 11,305,440원, 월평균 942,120원입니다. 다만 이 숫자는 2026-12-31의 주가와 최근 12개월 배당이 그대로 이어진다고 볼 때의 산수이므로, 실제 입금액은 계속 달라집니다.</p>
 
 
@@ -479,7 +479,7 @@
       <div class="faq">
         <details open>
           <summary>JEPQ에 1,000만 원을 넣으면 월 배당금이 얼마인가요?</summary>
-          <div class="a"><p>환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $54.04로 139.13주를 살 수 있습니다. 최근 12개월 배당 $7.19를 그대로 적용하면 세전 연 1,330,052원, 배당소득세 15.0%를 뗀 세후 1,130,544원입니다. 월배당이므로 1회 지급액은 약 94,212원, 월평균으로는 94,212원입니다. JEPQ의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
+          <div class="a"><p>환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $54.04로 139.45주를 살 수 있습니다. 최근 12개월 배당 $7.19를 그대로 적용하면 세전 연 1,330,052원, 배당소득세 15.0%를 뗀 세후 1,130,544원입니다. 월배당이므로 1회 지급액은 약 94,212원, 월평균으로는 94,212원입니다. JEPQ의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
         </details>
         <details>
           <summary>JEPQ에 1억 원을 넣으면 월 얼마를 받나요?</summary>
@@ -643,7 +643,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq-dividend-calculator", "slug": "jepq-dividend-calculator", "yieldPct": 13.3, "divGrowthPct": 2, "priceGrowthPct": 4, "taxPct": 15.0, "price": 54.04, "perShare": 7.1876, "paymentsPerYear": 12, "frequencyKo": "월배당", "fx": 1330};
+window.DIVICALC_PAGE = {"ticker": "JEPQ", "key": "jepq-dividend-calculator", "slug": "jepq-dividend-calculator", "yieldPct": 13.3, "divGrowthPct": 2, "priceGrowthPct": 4, "taxPct": 15.0, "price": 54.04, "perShare": 7.1876, "paymentsPerYear": 12, "frequencyKo": "월배당", "fx": 1327};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

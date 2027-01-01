@@ -77,7 +77,7 @@
           "name": "MAIN에 1,000만 원을 넣으면 월 배당금이 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $60.13로 125.04주를 살 수 있습니다. 최근 12개월 배당 $4.35를 그대로 적용하면 세전 연 723,433원, 배당소득세 15.0%를 뗀 세후 614,918원입니다. 월배당이므로 1회 지급액은 약 51,243원, 월평균으로는 51,243원입니다. MAIN의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
+            "text": "환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $60.13로 125.33주를 살 수 있습니다. 최근 12개월 배당 $4.35를 그대로 적용하면 세전 연 723,433원, 배당소득세 15.0%를 뗀 세후 614,918원입니다. 월배당이므로 1회 지급액은 약 51,243원, 월평균으로는 51,243원입니다. MAIN의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다."
           }
         },
         {
@@ -171,9 +171,9 @@
     <section class="snapshot" aria-label="MAIN 현재 지표">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">주가</span><span class="s-value" id="snap-price">$60.13</span><span class="s-note" id="snap-price-date">2026-12-31 종가</span></div>
-        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">79,973원</span><span class="s-note" id="snap-fx">1,330원 / $1</span></div>
+        <div class="snap"><span class="s-label">원화 환산 주가</span><span class="s-value" id="snap-price-won">79,793원</span><span class="s-note" id="snap-fx">1,327원 / $1</span></div>
         <div class="snap"><span class="s-label">12개월 배당금</span><span class="s-value" id="snap-per-share">$4.35</span><span class="s-note">주당</span></div>
-        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">5,785원</span><span class="s-note">주당</span></div>
+        <div class="snap"><span class="s-label">원화 환산 배당금</span><span class="s-value" id="snap-per-share-won">5,772원</span><span class="s-note">주당</span></div>
         <div class="snap"><span class="s-label">배당률</span><span class="s-value" id="snap-yield">7.23%</span><span class="s-note">최근 12개월</span></div>
         <div class="snap"><span class="s-label">지급 주기</span><span class="s-value">월</span><span class="s-note">매월 1회 + 3·6·9·12월 추가배당</span></div>
       </div>
@@ -211,11 +211,11 @@
             <div class="field">
               <label for="in-fx">원/달러 환율</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1330" inputmode="numeric">
+                <input id="in-fx" type="number" min="500" max="3000" step="1" value="1327" inputmode="numeric">
                 <span class="affix suffix">원</span>
               </div>
-              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1330" aria-label="환율 슬라이더">
-              <p class="hint">2026-12-31 기준 1,330.31원을 반올림한 1,330원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
+              <input id="in-fx-range" type="range" min="900" max="1800" step="1" value="1327" aria-label="환율 슬라이더">
+              <p class="hint">2027-01-01 기준 1,326.80원을 반올림한 1,327원입니다. 환율을 바꾸면 매수 주식 수와 원화 주가가 함께 바뀝니다. 원화 투자금 기준 배당금은 배당률이 정하므로 환율과 무관합니다.</p>
             </div>
             <div class="field">
               <label for="in-tax">배당소득세율</label>
@@ -334,8 +334,8 @@
           <p class="pay-head"><strong>1,000만 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p10m-monthly">51,243원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p10m-usd">약 $7,519 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p10m-shares">125.04주</b></div>
+            <div><span>환산 금액</span><b id="p10m-usd">약 $7,536 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p10m-shares">125.33주</b></div>
             <div><span>연 배당금(세전)</span><b id="p10m-gross">723,433원</b></div>
             <div><span>연 배당금(세후)</span><b id="p10m-net">614,918원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p10m-pp">51,243원 × 12회</b></div>
@@ -345,8 +345,8 @@
           <p class="pay-head"><strong>1억 원</strong><span class="tag">세후 기준</span></p>
           <div class="pay-hero"><span id="p1e-monthly">512,431원</span><small>월평균 실수령액(세후)</small></div>
           <div class="pay-rows">
-            <div><span>환산 금액</span><b id="p1e-usd">약 $75,188 (1,330원/$ 기준)</b></div>
-            <div><span>매수 주식 수</span><b id="p1e-shares">1,250.42주</b></div>
+            <div><span>환산 금액</span><b id="p1e-usd">약 $75,358 (1,327원/$ 기준)</b></div>
+            <div><span>매수 주식 수</span><b id="p1e-shares">1,253.25주</b></div>
             <div><span>연 배당금(세전)</span><b id="p1e-gross">7,234,326원</b></div>
             <div><span>연 배당금(세후)</span><b id="p1e-net">6,149,177원</b></div>
             <div><span>1회 지급액(세후)</span><b id="p1e-pp">512,431원 × 12회</b></div>
@@ -406,8 +406,8 @@
         <p>BDC는 리츠처럼 과세 소득의 90% 이상을 배당으로 넘겨야 하는 구조라 배당이 두텁습니다. 대신 경기 침체기에 대출 부실이 늘면 배당이 흔들릴 수 있고, 주가 변동성도 일반 배당주보다 큽니다.</p>
 
         <h2 id="today">MAIN는 지금 얼마를 지급하나</h2>
-        <p>주가는 2026-12-31 종가 $60.13이고, 최근 12개월 동안 주당 $4.35를 지급했습니다. 나누면 배당률은 7.23%입니다. 원화로 바꾸면 1주에 약 79,973원, 1년 배당은 약 5,785원입니다(환율 1,330원 기준).</p>
-        <p>1,000만 원을 넣는다고 가정하면 환율 1,330원에서 $7,519이 되고, 주가 $60.13로는 125.04주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 723,433원, 배당소득세 15.0%를 떼면 614,918원입니다. 월평균으로 나누면 51,243원, 월배당이므로 1회 지급액은 51,243원 정도입니다.</p>
+        <p>주가는 2026-12-31 종가 $60.13이고, 최근 12개월 동안 주당 $4.35를 지급했습니다. 나누면 배당률은 7.23%입니다. 원화로 바꾸면 1주에 약 79,793원, 1년 배당은 약 5,772원입니다(환율 1,327원 기준).</p>
+        <p>1,000만 원을 넣는다고 가정하면 환율 1,327원에서 $7,536이 되고, 주가 $60.13로는 125.33주를 살 수 있습니다. 이 주식이 1년 동안 주는 배당은 세전 723,433원, 배당소득세 15.0%를 떼면 614,918원입니다. 월평균으로 나누면 51,243원, 월배당이므로 1회 지급액은 51,243원 정도입니다.</p>
         <p>MAIN에 1억 원을 넣으면 세전 연 7,234,326원, 세후 6,149,177원, 월평균 512,431원입니다. 다만 이 숫자는 2026-12-31의 주가와 최근 12개월 배당이 그대로 이어진다고 볼 때의 산수이므로, 실제 입금액은 계속 달라집니다.</p>
 
 
@@ -479,7 +479,7 @@
       <div class="faq">
         <details open>
           <summary>MAIN에 1,000만 원을 넣으면 월 배당금이 얼마인가요?</summary>
-          <div class="a"><p>환율 1,330원 기준으로 1,000만 원은 $7,519이고, 주가 $60.13로 125.04주를 살 수 있습니다. 최근 12개월 배당 $4.35를 그대로 적용하면 세전 연 723,433원, 배당소득세 15.0%를 뗀 세후 614,918원입니다. 월배당이므로 1회 지급액은 약 51,243원, 월평균으로는 51,243원입니다. MAIN의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
+          <div class="a"><p>환율 1,327원 기준으로 1,000만 원은 $7,536이고, 주가 $60.13로 125.33주를 살 수 있습니다. 최근 12개월 배당 $4.35를 그대로 적용하면 세전 연 723,433원, 배당소득세 15.0%를 뗀 세후 614,918원입니다. 월배당이므로 1회 지급액은 약 51,243원, 월평균으로는 51,243원입니다. MAIN의 배당과 주가는 계속 움직이니 실제 입금액은 달라집니다.</p></div>
         </details>
         <details>
           <summary>MAIN에 1억 원을 넣으면 월 얼마를 받나요?</summary>
@@ -643,7 +643,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "MAIN", "key": "main-dividend-calculator", "slug": "main-dividend-calculator", "yieldPct": 7.23, "divGrowthPct": 3, "priceGrowthPct": 3, "taxPct": 15.0, "price": 60.13, "perShare": 4.35, "paymentsPerYear": 12, "frequencyKo": "월배당", "fx": 1330};
+window.DIVICALC_PAGE = {"ticker": "MAIN", "key": "main-dividend-calculator", "slug": "main-dividend-calculator", "yieldPct": 7.23, "divGrowthPct": 3, "priceGrowthPct": 3, "taxPct": 15.0, "price": 60.13, "perShare": 4.35, "paymentsPerYear": 12, "frequencyKo": "월배당", "fx": 1327};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>

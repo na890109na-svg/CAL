@@ -78,7 +78,7 @@
           "name": "SCHDに100万円を投資すると、月いくら受け取れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1ドル＝162.75円なら100万円は$6,144、株価$34.52で178.00口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,620円、特定口座（実効28.284%）なら年21,959円、月平均1,830円です。四半期分配なので1回あたり約5,490円。同じ条件を新NISA（米国10%のみ）にすると年27,558円・月2,296円で、特定口座の約1.25倍が手元に残ります。SCHDの株価・分配金・為替は動くので、これは今日のレートでの目安です。"
+            "text": "1ドル＝162.55円なら100万円は$6,152、株価$34.52で178.21口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,620円、特定口座（実効28.284%）なら年21,959円、月平均1,830円です。四半期分配なので1回あたり約5,490円。同じ条件を新NISA（米国10%のみ）にすると年27,558円・月2,296円で、特定口座の約1.25倍が手元に残ります。SCHDの株価・分配金・為替は動くので、これは今日のレートでの目安です。"
           }
         },
         {
@@ -197,7 +197,7 @@
     <section class="snapshot" aria-label="SCHD の現在の指標">
       <div class="snap-grid">
         <div class="snap"><span class="s-label">株価</span><span class="s-value" id="snap-price">$34.52</span><span class="s-note" id="snap-price-date">2026-12-31 終値</span></div>
-        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">5,618円</span><span class="s-note" id="snap-fx">162.75円 / $1（2026-12-31）</span></div>
+        <div class="snap"><span class="s-label">円換算の株価</span><span class="s-value" id="snap-price-jpy">5,611円</span><span class="s-note" id="snap-fx">162.55円 / $1（2027-01-01）</span></div>
         <div class="snap"><span class="s-label">12か月の分配金</span><span class="s-value" id="snap-per-share">$1.06</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">円換算の分配金</span><span class="s-value" id="snap-per-share-jpy">172円</span><span class="s-note">1口あたり</span></div>
         <div class="snap"><span class="s-label">分配金利回り</span><span class="s-value" id="snap-yield">3.06%</span><span class="s-note">直近12か月</span></div>
@@ -251,11 +251,11 @@
             <div class="field">
               <label for="in-fx">ドル円レート</label>
               <div class="input-shell">
-                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="162.75" inputmode="decimal">
+                <input id="in-fx" type="number" min="70" max="250" step="0.01" value="162.55" inputmode="decimal">
                 <span class="affix suffix">円</span>
               </div>
-              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="162.75" aria-label="ドル円レートのスライダー">
-              <p class="hint">2026-12-31 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
+              <input id="in-fx-range" type="range" min="90" max="250" step="0.5" value="162.55" aria-label="ドル円レートのスライダー">
+              <p class="hint">2027-01-01 時点のレートです。変えると買える株数と円換算の株価が変わります。円での投資額を基準にすると、分配金は「投資額 × 利回り」で決まるため、為替は金額そのものを変えません。</p>
             </div>
             <div class="field">
               <label for="in-tax">税率（分配金）</label>
@@ -374,8 +374,8 @@
           <p class="pay-head"><strong>100万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p100-monthly">1,830円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p100-usd">約 $6,144（162.75円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p100-shares">178.00口</b></div>
+            <div><span>円換算額</span><b id="p100-usd">約 $6,152（162.55円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p100-shares">178.21口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p100-gross">30,620円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p100-net">21,959円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p100-pp">5,490円 × 4回</b></div>
@@ -385,8 +385,8 @@
           <p class="pay-head"><strong>1,000万円</strong><span class="tag">税引後</span></p>
           <div class="pay-hero"><span id="p1000-monthly">18,299円</span><small>月平均の手取り</small></div>
           <div class="pay-rows">
-            <div><span>円換算額</span><b id="p1000-usd">約 $61,444（162.75円/$）</b></div>
-            <div><span>購入できる口数</span><b id="p1000-shares">1,779.95口</b></div>
+            <div><span>円換算額</span><b id="p1000-usd">約 $61,520（162.55円/$）</b></div>
+            <div><span>購入できる口数</span><b id="p1000-shares">1,782.14口</b></div>
             <div><span>年間分配金（税引前）</span><b id="p1000-gross">306,199円</b></div>
             <div><span>年間分配金（税引後）</span><b id="p1000-net">219,594円</b></div>
             <div><span>1回あたり（税引後）</span><b id="p1000-pp">54,898円 × 4回</b></div>
@@ -446,8 +446,8 @@
         <p>日本の投資家が米国高配当ETFを初めて買うとき、最も多く選ばれるのがこのSCHDです。利回りは3%台で、二桁台のカバードコール型より低いものの、分配金そのものが毎年増える構造を持っています。20年単位で保有したときの「受け取る金額の伸び」が、このETFの本質です。</p>
 
         <h2 id="today">SCHD はいま、いくら分配しているか</h2>
-        <p>株価は2026年12月31日の終値で$34.52、直近12か月の1口あたり分配金は$1.057です。割ると分配金利回りは3.06%。1ドル＝162.75円で円に直すと、1口が5,618円、1年分の分配金が172円になります。</p>
-        <p>100万円を投じると$6,144、株価$34.52で178.00口を買えます。1年間の分配金は税引前30,620円、特定口座の28.284%を引くと21,959円です。月平均で1,830円、四半期分配なので1回あたり約5,490円。</p>
+        <p>株価は2026年12月31日の終値で$34.52、直近12か月の1口あたり分配金は$1.057です。割ると分配金利回りは3.06%。1ドル＝162.55円で円に直すと、1口が5,611円、1年分の分配金が172円になります。</p>
+        <p>100万円を投じると$6,152、株価$34.52で178.21口を買えます。1年間の分配金は税引前30,620円、特定口座の28.284%を引くと21,959円です。月平均で1,830円、四半期分配なので1回あたり約5,490円。</p>
         <p>SCHDに1,000万円を投じた場合は税引前306,199円、税引後219,594円、月平均18,299円です。これはSCHDの株価と分配金が2026年12月31日の水準のまま続くと仮定した数字で、実際には株価・分配金・為替のすべてが動きます。</p>
 
 
@@ -537,13 +537,13 @@
         </ul>
 
         <h2 id="limits">SCHD の計算機がやっていないこと</h2>
-        <p>為替は今日の1本のレート（1ドル＝162.75円）に固定しているので、円安・円高によるSCHDの円建て分配金の増減は反映していません。仮に1ドル＝160円から150円になれば、円建ての取り分は約6%目減りします。分配金の成長率と株価上昇率は過去の傾向から置いた前提で、税率は単一の値です。外国税額控除の控除限度額、住民税の均等割、国民健康保険料、為替・証券会社の手数料、SCHDの減配やNISA枠の使い残しは入っていません。SCHDの結果は予測ではなく、置いた前提を数字に変えたものです。</p>
+        <p>為替は今日の1本のレート（1ドル＝162.55円）に固定しているので、円安・円高によるSCHDの円建て分配金の増減は反映していません。仮に1ドル＝160円から150円になれば、円建ての取り分は約6%目減りします。分配金の成長率と株価上昇率は過去の傾向から置いた前提で、税率は単一の値です。外国税額控除の控除限度額、住民税の均等割、国民健康保険料、為替・証券会社の手数料、SCHDの減配やNISA枠の使い残しは入っていません。SCHDの結果は予測ではなく、置いた前提を数字に変えたものです。</p>
 
 
         <h2 id="note">覚えておきたいこと</h2>
         <p>SCHDは2024年10月に1:3の分割を実施しました。分配金の推移を見るときは分割調整の有無を確認してください。</p>
         <div class="callout">
-          <p><strong>SCHD のページは投資助言ではありません。</strong>SCHD の分配金利回り・株価・為替は2026-12-31時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
+          <p><strong>SCHD のページは投資助言ではありません。</strong>SCHD の分配金利回り・株価・為替は2027-01-01時点で確認した値で、読む時点では変わっています。成長率と税率はこちらで置いた前提であり、計算機が出すすべての数字は前提を変えれば一緒に変わる仮定の結果です。税制と口座の条件は人によって異なるため、納税の前に税理士や証券会社の案内で確認してください。</p>
         </div>
       </div>
     </section>
@@ -557,7 +557,7 @@
       <div class="faq">
         <details open>
           <summary>SCHDに100万円を投資すると、月いくら受け取れますか？</summary>
-          <div class="a"><p>1ドル＝162.75円なら100万円は$6,144、株価$34.52で178.00口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,620円、特定口座（実効28.284%）なら年21,959円、月平均1,830円です。四半期分配なので1回あたり約5,490円。同じ条件を新NISA（米国10%のみ）にすると年27,558円・月2,296円で、特定口座の約1.25倍が手元に残ります。SCHDの株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
+          <div class="a"><p>1ドル＝162.55円なら100万円は$6,152、株価$34.52で178.21口買えます。直近12か月の分配金$1.057をそのまま当てはめると、税引前で年30,620円、特定口座（実効28.284%）なら年21,959円、月平均1,830円です。四半期分配なので1回あたり約5,490円。同じ条件を新NISA（米国10%のみ）にすると年27,558円・月2,296円で、特定口座の約1.25倍が手元に残ります。SCHDの株価・分配金・為替は動くので、これは今日のレートでの目安です。</p></div>
         </details>
         <details>
           <summary>SCHDに1,000万円を投資すると月いくらになりますか？</summary>
@@ -682,7 +682,7 @@
           <span class="tick-meta">毎月配当 ・ 100万円 → 月 4,323円</span>
         </a>
       </div>
-      <p class="hint">分配金利回りは2026-12-31時点の確認値です。投資助言ではありません。</p>
+      <p class="hint">分配金利回りは2027-01-01時点の確認値です。投資助言ではありません。</p>
     </section>
 
   </div>
@@ -733,7 +733,7 @@
 </footer>
 
 <script>
-window.DIVICALC_PAGE = {"ticker": "SCHD", "key": "schd-dividend-calculator", "slug": "schd-dividend-calculator", "unit": "口", "yieldPct": 3.06, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 34.52, "perShare": 1.057, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 162.75};
+window.DIVICALC_PAGE = {"ticker": "SCHD", "key": "schd-dividend-calculator", "slug": "schd-dividend-calculator", "unit": "口", "yieldPct": 3.06, "divGrowthPct": 5, "priceGrowthPct": 5, "taxPct": 28.284, "price": 34.52, "perShare": 1.057, "paymentsPerYear": 4, "frequencyJa": "四半期分配", "fx": 162.55};
 </script>
 <script src="../assets/js/divicalc-core.js"></script>
 <script src="../assets/js/ui.js"></script>
